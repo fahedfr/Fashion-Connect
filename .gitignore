@@ -1,0 +1,5 @@
+build/
+.qtcreator/
+*.autosave
+*.pro.user
+*.pro.user.*
