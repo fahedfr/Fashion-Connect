@@ -1,0 +1,21 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/n_accueil.png</file>
+        <file>icons/n_employes.png</file>
+        <file>icons/n_produits.png</file>
+        <file>icons/n_commandes.png</file>
+        <file>icons/n_clients.png</file>
+        <file>icons/n_fournisseurs.png</file>
+        <file>icons/n_equipements.png</file>
+        <file>icons/notification.png</file>
+        <file>icons/compte_teal.png</file>
+        <file>icons/logo_blanc.png</file>
+        <file>icons/vague.png</file>
+        <file>icons/fond.png</file>
+        <file>icons/tile_pantalon.png</file>
+        <file>icons/tile_pull.png</file>
+        <file>icons/tile_robe.png</file>
+        <file>icons/tile_jupe.png</file>
+        <file>icons/tile_kaftan.png</file>
+    </qresource>
+</RCC>

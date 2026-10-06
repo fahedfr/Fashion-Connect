@@ -2,30 +2,207 @@
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
-  <property name="geometry">
-   <rect>
-    <x>0</x>
-    <y>0</y>
-    <width>800</width>
-    <height>600</height>
-   </rect>
-  </property>
-  <property name="windowTitle">
-   <string>MainWindow</string>
-  </property>
-  <widget class="QWidget" name="centralwidget"/>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>800</width>
-     <height>25</height>
-    </rect>
-   </property>
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1280</width><height>820</height></rect></property>
+  <property name="windowTitle"><string>Dar el san3aa - Gestion des produits</string></property>
+  <property name="styleSheet"><string notr="true">QMainWindow { background-color:#FFFFFF; }</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet"><string notr="true">
+QWidget#centralwidget { background-color:#FFFFFF; font-family:"Segoe UI"; color:#164F55; }
+QFrame#sidebar { background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #0A6770,stop:1 #138A91); border:none; }
+QLabel#vague, QLabel#logoLabel { background:transparent; }
+QLabel#logoSubText { color:#D6EEEE; font-size:10px; background:transparent; }
+QPushButton#btnAccueil, QPushButton#btnEmployes, QPushButton#btnProduits, QPushButton#btnCommandes, QPushButton#btnClients, QPushButton#btnFournisseurs, QPushButton#btnEquipements { background:transparent; color:white; border:none; border-radius:8px; text-align:left; padding-left:14px; font-size:14px; }
+QPushButton#btnAccueil:hover, QPushButton#btnEmployes:hover, QPushButton#btnProduits:hover, QPushButton#btnCommandes:hover, QPushButton#btnClients:hover, QPushButton#btnFournisseurs:hover, QPushButton#btnEquipements:hover { background:#087D82; }
+QPushButton#btnAccueil:checked, QPushButton#btnEmployes:checked, QPushButton#btnProduits:checked, QPushButton#btnCommandes:checked, QPushButton#btnClients:checked, QPushButton#btnFournisseurs:checked, QPushButton#btnEquipements:checked { background:#15999A; border-left:4px solid #FF751F; }
+QFrame#topBar { background-color:#FFFFFF; border:none; border-bottom:1px solid #D8EEEE; }
+QLineEdit#topSearch { background:#F1F9FA; border:1px solid #D6ECEE; border-radius:18px; padding-left:15px; color:#49757A; }
+QPushButton#btnNotifications { background:#F1F9FA; border:none; border-radius:22px; }
+QLabel#badgeNotif { background:#FF751F; color:white; border-radius:9px; font-size:10px; font-weight:bold; }
+QFrame#profilFrame { background:#F1F9FA; border:1px solid #D6ECEE; border-radius:22px; }
+QLabel#iconCompte { background:transparent; }
+QLabel#labelNomCompte { background:transparent; color:#164F55; font-size:13px; font-weight:bold; }
+QLabel#labelStatutCompte { background:transparent; color:#2E9E6B; font-size:10px; }
+QLabel#title { color:#006B70; font-size:27px; font-weight:bold; }
+QLabel#subtitle { color:#4F7478; font-size:13px; }
+QPushButton#btnAjouter { background:#006B70; color:white; border:none; border-radius:8px; font-weight:bold; }
+QPushButton#btnPdf { background:white; color:#19767B; border:1px solid #BFE0E0; border-radius:8px; font-weight:bold; }
+QPushButton#chip1, QPushButton#chip2, QPushButton#chip3, QPushButton#chip4, QPushButton#chip5 { background:white; border:1px solid #D6E9EB; border-radius:17px; color:#386A70; font-size:12px; font-weight:bold; }
+QPushButton#chip1:checked, QPushButton#chip2:checked, QPushButton#chip3:checked, QPushButton#chip4:checked, QPushButton#chip5:checked { background:#006B70; color:white; border-color:#006B70; }
+QComboBox#comboMatiere, QComboBox#comboTaille, QComboBox#comboTri { background:white; border:1px solid #D6E9EB; border-radius:8px; padding-left:8px; color:#386A70; }
+QLabel#groupe1, QLabel#groupe2 { background:transparent; }
+QLabel#compteur { color:#5F8084; font-size:12px; background:transparent; }
+QFrame#card1, QFrame#card2, QFrame#card3, QFrame#card4, QFrame#card5 { background:white; border:1px solid #DCEEEF; border-radius:12px; }
+QLabel#nom1, QLabel#nom2, QLabel#nom3, QLabel#nom4, QLabel#nom5 { font-size:14px; font-weight:bold; color:#164F55; background:transparent; }
+QLabel#detail1, QLabel#detail2, QLabel#detail3, QLabel#detail4, QLabel#detail5 { font-size:12px; color:#456; background:transparent; }
+QLabel#ventes1, QLabel#ventes2, QLabel#ventes3, QLabel#ventes4, QLabel#ventes5 { font-size:11px; color:#6D9297; background:transparent; }
+QPushButton#btnEssayer1, QPushButton#btnEssayer2, QPushButton#btnEssayer3, QPushButton#btnEssayer4, QPushButton#btnEssayer5 { background:#E7F8F7; color:#006B70; border:none; border-radius:7px; font-size:12px; font-weight:bold; }
+QPushButton#btnModif1, QPushButton#btnModif2, QPushButton#btnModif3, QPushButton#btnModif4, QPushButton#btnModif5 { background:transparent; border:none; color:#19767B; font-size:17px; }
+QPushButton#btnSuppr1, QPushButton#btnSuppr2, QPushButton#btnSuppr3, QPushButton#btnSuppr4, QPushButton#btnSuppr5 { background:transparent; border:none; color:#D63B3B; font-size:15px; font-weight:bold; }
+QLabel#badgeTendance3 { background:#FF751F; color:white; border-radius:11px; font-size:11px; font-weight:bold; }
+QLabel#badgeSaison1 { background:rgba(255,255,255,0.88); color:#B5501A; border-radius:11px; font-size:11px; font-weight:bold; }
+QLabel#tile1 { background:#FFE6D5; border-top-left-radius:11px; border-top-right-radius:11px; }
+QLabel#dot1 { background:#2E9E5B; border:1px solid #C8D8DA; border-radius:6px; }
+QLabel#badgeSaison2 { background:rgba(255,255,255,0.88); color:#B5501A; border-radius:11px; font-size:11px; font-weight:bold; }
+QLabel#tile2 { background:#FFE6D5; border-top-left-radius:11px; border-top-right-radius:11px; }
+QLabel#dot2 { background:#7C8087; border:1px solid #C8D8DA; border-radius:6px; }
+QLabel#badgeSaison3 { background:rgba(255,255,255,0.88); color:#A66A00; border-radius:11px; font-size:11px; font-weight:bold; }
+QLabel#tile3 { background:#FFF1CC; border-top-left-radius:11px; border-top-right-radius:11px; }
+QLabel#dot3 { background:#FFFFFF; border:1px solid #C8D8DA; border-radius:6px; }
+QLabel#badgeSaison4 { background:rgba(255,255,255,0.88); color:#A66A00; border-radius:11px; font-size:11px; font-weight:bold; }
+QLabel#tile4 { background:#FFF1CC; border-top-left-radius:11px; border-top-right-radius:11px; }
+QLabel#dot4 { background:#F58A2E; border:1px solid #C8D8DA; border-radius:6px; }
+QLabel#badgeSaison5 { background:rgba(255,255,255,0.88); color:#A66A00; border-radius:11px; font-size:11px; font-weight:bold; }
+QLabel#tile5 { background:#FFF1CC; border-top-left-radius:11px; border-top-right-radius:11px; }
+QLabel#dot5 { background:#1BB5B0; border:1px solid #C8D8DA; border-radius:6px; }
+QFrame#panneau { background:white; border:1px solid #DCEEEF; border-radius:12px; }
+QLabel#trendTitre { font-size:16px; font-weight:bold; color:#006B70; background:transparent; }
+QLabel#trendSous { font-size:11px; color:#9AB4B7; background:transparent; }
+QLabel#trendNom1 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal1 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar1 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar1::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom2 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal2 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar2 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar2::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom3 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal3 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar3 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar3::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom4 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal4 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar4 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar4::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom5 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal5 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar5 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar5::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom6 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal6 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar6 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar6::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom7 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal7 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar7 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar7::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom8 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal8 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar8 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar8::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom9 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal9 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar9 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar9::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom10 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal10 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar10 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar10::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendNom11 { font-size:12px; color:#164F55; background:transparent; }
+QLabel#trendVal11 { font-size:11px; color:#6D9297; background:transparent; }
+QProgressBar#trendBar11 { border:none; background:#EAF7F8; border-radius:3px; }
+QProgressBar#trendBar11::chunk { background:#15999A; border-radius:3px; }
+QLabel#trendSection68 { font-size:12px; font-weight:bold; color:#006B70; background:transparent; }
+QLabel#trendSection276 { font-size:12px; font-weight:bold; color:#006B70; background:transparent; }
+QLabel#trendSection412 { font-size:12px; font-weight:bold; color:#006B70; background:transparent; }
+</string></property>
+   <widget class="QLabel" name="fondPage"><property name="geometry"><rect><x>190</x><y>58</y><width>1090</width><height>762</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/fond.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+   <widget class="QFrame" name="sidebar"><property name="geometry"><rect><x>0</x><y>0</y><width>190</width><height>820</height></rect></property>
+<widget class="QLabel" name="vague"><property name="geometry"><rect><x>0</x><y>590</y><width>190</width><height>230</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/vague.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="logoLabel"><property name="geometry"><rect><x>20</x><y>8</y><width>150</width><height>117</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/logo_blanc.png</pixmap></property><property name="scaledContents"><bool>true</bool></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+<widget class="QLabel" name="logoSubText"><property name="geometry"><rect><x>10</x><y>132</y><width>170</width><height>20</height></rect></property><property name="text"><string>Connecter • Produire • Réussir</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+<widget class="QPushButton" name="btnAccueil"><property name="geometry"><rect><x>10</x><y>160</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Accueil</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_accueil.png</normaloff>:/icons/n_accueil.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="btnEmployes"><property name="geometry"><rect><x>10</x><y>214</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Employés</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_employes.png</normaloff>:/icons/n_employes.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="btnProduits"><property name="geometry"><rect><x>10</x><y>268</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Produits</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_produits.png</normaloff>:/icons/n_produits.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property><property name="checked"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="btnCommandes"><property name="geometry"><rect><x>10</x><y>322</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Commandes</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_commandes.png</normaloff>:/icons/n_commandes.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="btnClients"><property name="geometry"><rect><x>10</x><y>376</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Clients</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_clients.png</normaloff>:/icons/n_clients.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="btnFournisseurs"><property name="geometry"><rect><x>10</x><y>430</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Fournisseurs</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_fournisseurs.png</normaloff>:/icons/n_fournisseurs.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="btnEquipements"><property name="geometry"><rect><x>10</x><y>484</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Équipements</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_equipements.png</normaloff>:/icons/n_equipements.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
+</widget>
+   <widget class="QFrame" name="topBar"><property name="geometry"><rect><x>190</x><y>0</y><width>1090</width><height>58</height></rect></property>
+<widget class="QLineEdit" name="topSearch"><property name="geometry"><rect><x>22</x><y>11</y><width>400</width><height>36</height></rect></property><property name="placeholderText"><string>Rechercher un article, une matière, une couleur...</string></property></widget>
+<widget class="QPushButton" name="btnNotifications"><property name="geometry"><rect><x>815</x><y>7</y><width>44</width><height>44</height></rect></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/notification.png</normaloff>:/icons/notification.png</iconset></property><property name="iconSize"><size><width>24</width><height>24</height></size></property></widget>
+<widget class="QLabel" name="badgeNotif"><property name="geometry"><rect><x>841</x><y>5</y><width>18</width><height>18</height></rect></property><property name="text"><string>2</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+<widget class="QFrame" name="profilFrame"><property name="geometry"><rect><x>873</x><y>7</y><width>195</width><height>44</height></rect></property>
+<widget class="QLabel" name="iconCompte"><property name="geometry"><rect><x>8</x><y>5</y><width>34</width><height>34</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/compte_teal.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="labelNomCompte"><property name="geometry"><rect><x>52</x><y>5</y><width>135</width><height>20</height></rect></property><property name="text"><string>Admin</string></property></widget>
+<widget class="QLabel" name="labelStatutCompte"><property name="geometry"><rect><x>52</x><y>23</y><width>135</width><height>16</height></rect></property><property name="text"><string>● Connecté</string></property></widget>
+</widget></widget>
+   <widget class="QLabel" name="title"><property name="geometry"><rect><x>214</x><y>72</y><width>600</width><height>42</height></rect></property><property name="text"><string>Gestion des produits</string></property></widget>
+<widget class="QLabel" name="subtitle"><property name="geometry"><rect><x>216</x><y>116</y><width>700</width><height>22</height></rect></property><property name="text"><string>Catalogue classé par saison, tendances de vente et essayage virtuel par IA.</string></property></widget>
+<widget class="QPushButton" name="btnPdf"><property name="geometry"><rect><x>846</x><y>76</y><width>230</width><height>38</height></rect></property><property name="text"><string>Imprimer le catalogue (PDF)</string></property></widget>
+<widget class="QPushButton" name="btnAjouter"><property name="geometry"><rect><x>1088</x><y>76</y><width>168</width><height>38</height></rect></property><property name="text"><string>+  Ajouter un article</string></property></widget>
+   <widget class="QPushButton" name="chip1"><property name="geometry"><rect><x>214</x><y>158</y><width>100</width><height>34</height></rect></property><property name="text"><string>Toutes (5)</string></property><property name="checkable"><bool>true</bool></property><property name="checked"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="chip2"><property name="geometry"><rect><x>322</x><y>158</y><width>120</width><height>34</height></rect></property><property name="text"><string>Printemps (0)</string></property><property name="checkable"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="chip3"><property name="geometry"><rect><x>450</x><y>158</y><width>86</width><height>34</height></rect></property><property name="text"><string>Été (3)</string></property><property name="checkable"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="chip4"><property name="geometry"><rect><x>544</x><y>158</y><width>116</width><height>34</height></rect></property><property name="text"><string>Automne (2)</string></property><property name="checkable"><bool>true</bool></property></widget>
+<widget class="QPushButton" name="chip5"><property name="geometry"><rect><x>668</x><y>158</y><width>96</width><height>34</height></rect></property><property name="text"><string>Hiver (0)</string></property><property name="checkable"><bool>true</bool></property></widget>
+
+   <widget class="QComboBox" name="comboMatiere"><property name="geometry"><rect><x>806</x><y>156</y><width>130</width><height>36</height></rect></property><item><property name="text"><string>Toutes matières</string></property></item><item><property name="text"><string>Lin</string></property></item><item><property name="text"><string>Laine</string></property></item><item><property name="text"><string>Coton</string></property></item><item><property name="text"><string>Soie</string></property></item></widget><widget class="QComboBox" name="comboTaille"><property name="geometry"><rect><x>946</x><y>156</y><width>130</width><height>36</height></rect></property><item><property name="text"><string>Toutes tailles</string></property></item><item><property name="text"><string>XS</string></property></item><item><property name="text"><string>S</string></property></item><item><property name="text"><string>M</string></property></item><item><property name="text"><string>L</string></property></item><item><property name="text"><string>XL</string></property></item><item><property name="text"><string>XXL</string></property></item></widget><widget class="QComboBox" name="comboTri"><property name="geometry"><rect><x>1086</x><y>156</y><width>170</width><height>36</height></rect></property><item><property name="text"><string>Trier : Nom (A → Z)</string></property></item><item><property name="text"><string>Trier : Plus vendus</string></property></item><item><property name="text"><string>Trier : Plus récents</string></property></item></widget>
+   <widget class="QLabel" name="groupe1"><property name="geometry"><rect><x>214</x><y>206</y><width>500</width><height>26</height></rect></property><property name="text"><string>&lt;span style='font-size:15px;font-weight:bold;color:#006B70;'&gt;Automne&lt;/span&gt; &amp;nbsp; &lt;span style='color:#2E9E6B;'&gt;● De saison&lt;/span&gt; &amp;nbsp; &lt;span style='color:#6D8A8E;'&gt;2 articles&lt;/span&gt;</string></property><property name="textFormat"><enum>Qt::TextFormat::RichText</enum></property></widget><widget class="QLabel" name="groupe2"><property name="geometry"><rect><x>214</x><y>486</y><width>500</width><height>26</height></rect></property><property name="text"><string>&lt;span style='font-size:15px;font-weight:bold;color:#006B70;'&gt;Été&lt;/span&gt; &amp;nbsp; &lt;span style='color:#E07A1F;'&gt;● Fin de saison&lt;/span&gt; &amp;nbsp; &lt;span style='color:#6D8A8E;'&gt;3 articles&lt;/span&gt;</string></property><property name="textFormat"><enum>Qt::TextFormat::RichText</enum></property></widget><widget class="QLabel" name="compteur"><property name="geometry"><rect><x>214</x><y>778</y><width>300</width><height>20</height></rect></property><property name="text"><string>Affichage de 5 articles</string></property></widget>
+   <widget class="QFrame" name="card1"><property name="geometry"><rect><x>214</x><y>238</y><width>226</width><height>236</height></rect></property>
+<widget class="QLabel" name="tile1"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_pantalon.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="badgeSaison1"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Automne</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+
+<widget class="QLabel" name="nom1"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Pantalon · Coton</string></property></widget>
+<widget class="QLabel" name="dot1"><property name="geometry"><rect><x>12</x><y>139</y><width>12</width><height>12</height></rect></property></widget>
+<widget class="QLabel" name="detail1"><property name="geometry"><rect><x>30</x><y>135</y><width>185</width><height>20</height></rect></property><property name="text"><string>Vert · Taille M</string></property></widget>
+<widget class="QLabel" name="ventes1"><property name="geometry"><rect><x>12</x><y>158</y><width>185</width><height>18</height></rect></property><property name="text"><string>9 ventes</string></property></widget>
+<widget class="QPushButton" name="btnEssayer1"><property name="geometry"><rect><x>12</x><y>190</y><width>134</width><height>30</height></rect></property><property name="text"><string>Essayer avec l'IA</string></property></widget>
+<widget class="QPushButton" name="btnModif1"><property name="geometry"><rect><x>152</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✎</string></property></widget>
+<widget class="QPushButton" name="btnSuppr1"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
+</widget>
+<widget class="QFrame" name="card2"><property name="geometry"><rect><x>454</x><y>238</y><width>226</width><height>236</height></rect></property>
+<widget class="QLabel" name="tile2"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_pull.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="badgeSaison2"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Automne</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+
+<widget class="QLabel" name="nom2"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Pull · Laine</string></property></widget>
+<widget class="QLabel" name="dot2"><property name="geometry"><rect><x>12</x><y>139</y><width>12</width><height>12</height></rect></property></widget>
+<widget class="QLabel" name="detail2"><property name="geometry"><rect><x>30</x><y>135</y><width>185</width><height>20</height></rect></property><property name="text"><string>Gris · Taille L</string></property></widget>
+<widget class="QLabel" name="ventes2"><property name="geometry"><rect><x>12</x><y>158</y><width>185</width><height>18</height></rect></property><property name="text"><string>6 ventes</string></property></widget>
+<widget class="QPushButton" name="btnEssayer2"><property name="geometry"><rect><x>12</x><y>190</y><width>134</width><height>30</height></rect></property><property name="text"><string>Essayer avec l'IA</string></property></widget>
+<widget class="QPushButton" name="btnModif2"><property name="geometry"><rect><x>152</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✎</string></property></widget>
+<widget class="QPushButton" name="btnSuppr2"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
+</widget>
+<widget class="QFrame" name="card3"><property name="geometry"><rect><x>214</x><y>518</y><width>226</width><height>236</height></rect></property>
+<widget class="QLabel" name="tile3"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_robe.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="badgeSaison3"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Été</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+<widget class="QLabel" name="badgeTendance3"><property name="geometry"><rect><x>138</x><y>10</y><width>76</width><height>22</height></rect></property><property name="text"><string>Tendance</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+<widget class="QLabel" name="nom3"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Robe · Lin</string></property></widget>
+<widget class="QLabel" name="dot3"><property name="geometry"><rect><x>12</x><y>139</y><width>12</width><height>12</height></rect></property></widget>
+<widget class="QLabel" name="detail3"><property name="geometry"><rect><x>30</x><y>135</y><width>185</width><height>20</height></rect></property><property name="text"><string>Blanc · Taille M</string></property></widget>
+<widget class="QLabel" name="ventes3"><property name="geometry"><rect><x>12</x><y>158</y><width>185</width><height>18</height></rect></property><property name="text"><string>24 ventes</string></property></widget>
+<widget class="QPushButton" name="btnEssayer3"><property name="geometry"><rect><x>12</x><y>190</y><width>134</width><height>30</height></rect></property><property name="text"><string>Essayer avec l'IA</string></property></widget>
+<widget class="QPushButton" name="btnModif3"><property name="geometry"><rect><x>152</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✎</string></property></widget>
+<widget class="QPushButton" name="btnSuppr3"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
+</widget>
+<widget class="QFrame" name="card4"><property name="geometry"><rect><x>454</x><y>518</y><width>226</width><height>236</height></rect></property>
+<widget class="QLabel" name="tile4"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_jupe.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="badgeSaison4"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Été</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+
+<widget class="QLabel" name="nom4"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Jupe · Soie</string></property></widget>
+<widget class="QLabel" name="dot4"><property name="geometry"><rect><x>12</x><y>139</y><width>12</width><height>12</height></rect></property></widget>
+<widget class="QLabel" name="detail4"><property name="geometry"><rect><x>30</x><y>135</y><width>185</width><height>20</height></rect></property><property name="text"><string>Orange · Taille S</string></property></widget>
+<widget class="QLabel" name="ventes4"><property name="geometry"><rect><x>12</x><y>158</y><width>185</width><height>18</height></rect></property><property name="text"><string>14 ventes</string></property></widget>
+<widget class="QPushButton" name="btnEssayer4"><property name="geometry"><rect><x>12</x><y>190</y><width>134</width><height>30</height></rect></property><property name="text"><string>Essayer avec l'IA</string></property></widget>
+<widget class="QPushButton" name="btnModif4"><property name="geometry"><rect><x>152</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✎</string></property></widget>
+<widget class="QPushButton" name="btnSuppr4"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
+</widget>
+<widget class="QFrame" name="card5"><property name="geometry"><rect><x>694</x><y>518</y><width>226</width><height>236</height></rect></property>
+<widget class="QLabel" name="tile5"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_kaftan.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="badgeSaison5"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Été</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+
+<widget class="QLabel" name="nom5"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Kaftan · Lin</string></property></widget>
+<widget class="QLabel" name="dot5"><property name="geometry"><rect><x>12</x><y>139</y><width>12</width><height>12</height></rect></property></widget>
+<widget class="QLabel" name="detail5"><property name="geometry"><rect><x>30</x><y>135</y><width>185</width><height>20</height></rect></property><property name="text"><string>Turquoise · Taille M</string></property></widget>
+<widget class="QLabel" name="ventes5"><property name="geometry"><rect><x>12</x><y>158</y><width>185</width><height>18</height></rect></property><property name="text"><string>8 ventes</string></property></widget>
+<widget class="QPushButton" name="btnEssayer5"><property name="geometry"><rect><x>12</x><y>190</y><width>134</width><height>30</height></rect></property><property name="text"><string>Essayer avec l'IA</string></property></widget>
+<widget class="QPushButton" name="btnModif5"><property name="geometry"><rect><x>152</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✎</string></property></widget>
+<widget class="QPushButton" name="btnSuppr5"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
+</widget>
+
+   <widget class="QFrame" name="panneau"><property name="geometry"><rect><x>966</x><y>206</y><width>290</width><height>566</height></rect></property><widget class="QLabel" name="trendTitre"><property name="geometry"><rect><x>16</x><y>12</y><width>250</width><height>26</height></rect></property><property name="text"><string>Tendances</string></property></widget><widget class="QLabel" name="trendSous"><property name="geometry"><rect><x>16</x><y>38</y><width>250</width><height>18</height></rect></property><property name="text"><string>D'après les articles vendus</string></property></widget><widget class="QLabel" name="trendSection68"><property name="geometry"><rect><x>16</x><y>68</y><width>250</width><height>20</height></rect></property><property name="text"><string>Articles les plus vendus</string></property></widget><widget class="QLabel" name="trendNom1"><property name="geometry"><rect><x>16</x><y>92</y><width>170</width><height>18</height></rect></property><property name="text"><string>Robe · Lin</string></property></widget><widget class="QLabel" name="trendVal1"><property name="geometry"><rect><x>186</x><y>92</y><width>88</width><height>18</height></rect></property><property name="text"><string>24 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar1"><property name="geometry"><rect><x>16</x><y>113</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>24</number></property><property name="value"><number>24</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendNom2"><property name="geometry"><rect><x>16</x><y>128</y><width>170</width><height>18</height></rect></property><property name="text"><string>Chemise · Coton</string></property></widget><widget class="QLabel" name="trendVal2"><property name="geometry"><rect><x>186</x><y>128</y><width>88</width><height>18</height></rect></property><property name="text"><string>18 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar2"><property name="geometry"><rect><x>16</x><y>149</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>24</number></property><property name="value"><number>18</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendNom3"><property name="geometry"><rect><x>16</x><y>164</y><width>170</width><height>18</height></rect></property><property name="text"><string>Jupe · Soie</string></property></widget><widget class="QLabel" name="trendVal3"><property name="geometry"><rect><x>186</x><y>164</y><width>88</width><height>18</height></rect></property><property name="text"><string>14 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar3"><property name="geometry"><rect><x>16</x><y>185</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>24</number></property><property name="value"><number>14</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendNom4"><property name="geometry"><rect><x>16</x><y>200</y><width>170</width><height>18</height></rect></property><property name="text"><string>Veste · Laine</string></property></widget><widget class="QLabel" name="trendVal4"><property name="geometry"><rect><x>186</x><y>200</y><width>88</width><height>18</height></rect></property><property name="text"><string>12 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar4"><property name="geometry"><rect><x>16</x><y>221</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>24</number></property><property name="value"><number>12</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendNom5"><property name="geometry"><rect><x>16</x><y>236</y><width>170</width><height>18</height></rect></property><property name="text"><string>Pantalon · Coton</string></property></widget><widget class="QLabel" name="trendVal5"><property name="geometry"><rect><x>186</x><y>236</y><width>88</width><height>18</height></rect></property><property name="text"><string>9 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar5"><property name="geometry"><rect><x>16</x><y>257</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>24</number></property><property name="value"><number>9</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendSection276"><property name="geometry"><rect><x>16</x><y>276</y><width>250</width><height>20</height></rect></property><property name="text"><string>Matières populaires</string></property></widget><widget class="QLabel" name="trendNom6"><property name="geometry"><rect><x>16</x><y>300</y><width>170</width><height>18</height></rect></property><property name="text"><string>Lin</string></property></widget><widget class="QLabel" name="trendVal6"><property name="geometry"><rect><x>186</x><y>300</y><width>88</width><height>18</height></rect></property><property name="text"><string>32 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar6"><property name="geometry"><rect><x>16</x><y>321</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>32</number></property><property name="value"><number>32</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendNom7"><property name="geometry"><rect><x>16</x><y>336</y><width>170</width><height>18</height></rect></property><property name="text"><string>Coton</string></property></widget><widget class="QLabel" name="trendVal7"><property name="geometry"><rect><x>186</x><y>336</y><width>88</width><height>18</height></rect></property><property name="text"><string>27 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar7"><property name="geometry"><rect><x>16</x><y>357</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>32</number></property><property name="value"><number>27</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendNom8"><property name="geometry"><rect><x>16</x><y>372</y><width>170</width><height>18</height></rect></property><property name="text"><string>Laine</string></property></widget><widget class="QLabel" name="trendVal8"><property name="geometry"><rect><x>186</x><y>372</y><width>88</width><height>18</height></rect></property><property name="text"><string>23 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar8"><property name="geometry"><rect><x>16</x><y>393</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>32</number></property><property name="value"><number>23</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendSection412"><property name="geometry"><rect><x>16</x><y>412</y><width>250</width><height>20</height></rect></property><property name="text"><string>Couleurs populaires</string></property></widget><widget class="QLabel" name="trendNom9"><property name="geometry"><rect><x>16</x><y>436</y><width>170</width><height>18</height></rect></property><property name="text"><string>Blanc</string></property></widget><widget class="QLabel" name="trendVal9"><property name="geometry"><rect><x>186</x><y>436</y><width>88</width><height>18</height></rect></property><property name="text"><string>24 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar9"><property name="geometry"><rect><x>16</x><y>457</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>24</number></property><property name="value"><number>24</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendNom10"><property name="geometry"><rect><x>16</x><y>472</y><width>170</width><height>18</height></rect></property><property name="text"><string>Bleu</string></property></widget><widget class="QLabel" name="trendVal10"><property name="geometry"><rect><x>186</x><y>472</y><width>88</width><height>18</height></rect></property><property name="text"><string>18 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar10"><property name="geometry"><rect><x>16</x><y>493</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>24</number></property><property name="value"><number>18</number></property><property name="textVisible"><bool>false</bool></property></widget><widget class="QLabel" name="trendNom11"><property name="geometry"><rect><x>16</x><y>508</y><width>170</width><height>18</height></rect></property><property name="text"><string>Orange</string></property></widget><widget class="QLabel" name="trendVal11"><property name="geometry"><rect><x>186</x><y>508</y><width>88</width><height>18</height></rect></property><property name="text"><string>14 ventes</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set></property></widget><widget class="QProgressBar" name="trendBar11"><property name="geometry"><rect><x>16</x><y>529</y><width>258</width><height>6</height></rect></property><property name="maximum"><number>24</number></property><property name="value"><number>14</number></property><property name="textVisible"><bool>false</bool></property></widget></widget>
   </widget>
-  <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources/>
+ <resources><include location="resources.qrc"/></resources>
  <connections/>
 </ui>
