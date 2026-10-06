@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
+ <class>ProduitsWindow</class>
+ <widget class="QMainWindow" name="ProduitsWindow">
   <property name="geometry"><rect><x>0</x><y>0</y><width>1280</width><height>820</height></rect></property>
   <property name="windowTitle"><string>Dar el san3aa - Gestion des produits</string></property>
   <property name="styleSheet"><string notr="true">QMainWindow { background-color:#FFFFFF; }</string></property>
@@ -105,25 +105,253 @@ QLabel#trendSection68 { font-size:12px; font-weight:bold; color:#006B70; backgro
 QLabel#trendSection276 { font-size:12px; font-weight:bold; color:#006B70; background:transparent; }
 QLabel#trendSection412 { font-size:12px; font-weight:bold; color:#006B70; background:transparent; }
 </string></property>
-   <widget class="QLabel" name="fondPage"><property name="geometry"><rect><x>190</x><y>58</y><width>1090</width><height>762</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/fond.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
-   <widget class="QFrame" name="sidebar"><property name="geometry"><rect><x>0</x><y>0</y><width>190</width><height>820</height></rect></property>
-<widget class="QLabel" name="vague"><property name="geometry"><rect><x>0</x><y>590</y><width>190</width><height>230</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/vague.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
-<widget class="QLabel" name="logoLabel"><property name="geometry"><rect><x>20</x><y>8</y><width>150</width><height>117</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/logo_blanc.png</pixmap></property><property name="scaledContents"><bool>true</bool></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
-<widget class="QLabel" name="logoSubText"><property name="geometry"><rect><x>10</x><y>132</y><width>170</width><height>20</height></rect></property><property name="text"><string>Connecter • Produire • Réussir</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
-<widget class="QPushButton" name="btnAccueil"><property name="geometry"><rect><x>10</x><y>160</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Accueil</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_accueil.png</normaloff>:/icons/n_accueil.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
-<widget class="QPushButton" name="btnEmployes"><property name="geometry"><rect><x>10</x><y>214</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Employés</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_employes.png</normaloff>:/icons/n_employes.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
-<widget class="QPushButton" name="btnProduits"><property name="geometry"><rect><x>10</x><y>268</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Produits</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_produits.png</normaloff>:/icons/n_produits.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property><property name="checked"><bool>true</bool></property></widget>
-<widget class="QPushButton" name="btnCommandes"><property name="geometry"><rect><x>10</x><y>322</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Commandes</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_commandes.png</normaloff>:/icons/n_commandes.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
-<widget class="QPushButton" name="btnClients"><property name="geometry"><rect><x>10</x><y>376</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Clients</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_clients.png</normaloff>:/icons/n_clients.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
-<widget class="QPushButton" name="btnFournisseurs"><property name="geometry"><rect><x>10</x><y>430</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Fournisseurs</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_fournisseurs.png</normaloff>:/icons/n_fournisseurs.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
-<widget class="QPushButton" name="btnEquipements"><property name="geometry"><rect><x>10</x><y>484</y><width>170</width><height>46</height></rect></property><property name="text"><string>  Équipements</string></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/n_equipements.png</normaloff>:/icons/n_equipements.png</iconset></property><property name="iconSize"><size><width>22</width><height>22</height></size></property><property name="checkable"><bool>true</bool></property></widget>
+   <widget class="QLabel" name="fondPage"><property name="geometry"><rect><x>190</x><y>58</y><width>1090</width><height>762</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/images/fond.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+   <widget class="QFrame" name="sidebar">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>190</width>
+      <height>820</height>
+     </rect>
+    </property><property name="styleSheet"><string notr="true">QFrame#sidebar{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #075F68,stop:1 #0D8389);border:none;} QPushButton[class=&quot;side&quot;]{background:transparent;color:white;border:none;border-radius:8px;text-align:left;padding-left:14px;font-size:14px;} QPushButton[class=&quot;side&quot;]:hover{background:#087D82;} QPushButton[class=&quot;side&quot;]:checked{background:#15999A;border-left:4px solid #FF751F;}</string></property>
+<widget class="QLabel" name="iconLogo"><property name="geometry"><rect><x>15</x><y>14</y><width>160</width><height>125</height></rect></property><property name="pixmap"><pixmap>:/icons/logo_blanc.png</pixmap></property><property name="scaledContents"><bool>true</bool></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+<widget class="QPushButton" name="btnAccueil">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>160</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Accueil</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_accueil.png</normaloff>:/icons/n_accueil.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnEmployes">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>214</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Employés</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_employes.png</normaloff>:/icons/n_employes.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnProduits">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>268</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Produits</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_produits.png</normaloff>:/icons/n_produits.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnCommandes">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>322</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Commandes</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_commandes.png</normaloff>:/icons/n_commandes.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnClients">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>376</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Clients</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_clients.png</normaloff>:/icons/n_clients.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnFournisseurs">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>430</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Fournisseurs</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_fournisseurs.png</normaloff>:/icons/n_fournisseurs.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnEquipements">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>484</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Équipements</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_equipements.png</normaloff>:/icons/n_equipements.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+   <widget class="QLabel" name="iconVague"><property name="geometry"><rect><x>0</x><y>590</y><width>190</width><height>230</height></rect></property><property name="pixmap"><pixmap>:/icons/vague.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
 </widget>
+
    <widget class="QFrame" name="topBar"><property name="geometry"><rect><x>190</x><y>0</y><width>1090</width><height>58</height></rect></property>
 <widget class="QLineEdit" name="topSearch"><property name="geometry"><rect><x>22</x><y>11</y><width>400</width><height>36</height></rect></property><property name="placeholderText"><string>Rechercher un article, une matière, une couleur...</string></property></widget>
-<widget class="QPushButton" name="btnNotifications"><property name="geometry"><rect><x>815</x><y>7</y><width>44</width><height>44</height></rect></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/icons/notification.png</normaloff>:/icons/notification.png</iconset></property><property name="iconSize"><size><width>24</width><height>24</height></size></property></widget>
+<widget class="QPushButton" name="btnNotifications"><property name="geometry"><rect><x>815</x><y>7</y><width>44</width><height>44</height></rect></property><property name="icon"><iconset resource="resources.qrc"><normaloff>:/images/notification.png</normaloff>:/images/notification.png</iconset></property><property name="iconSize"><size><width>24</width><height>24</height></size></property></widget>
 <widget class="QLabel" name="badgeNotif"><property name="geometry"><rect><x>841</x><y>5</y><width>18</width><height>18</height></rect></property><property name="text"><string>2</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
 <widget class="QFrame" name="profilFrame"><property name="geometry"><rect><x>873</x><y>7</y><width>195</width><height>44</height></rect></property>
-<widget class="QLabel" name="iconCompte"><property name="geometry"><rect><x>8</x><y>5</y><width>34</width><height>34</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/compte_teal.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="iconCompte"><property name="geometry"><rect><x>8</x><y>5</y><width>34</width><height>34</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/images/compte_teal.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
 <widget class="QLabel" name="labelNomCompte"><property name="geometry"><rect><x>52</x><y>5</y><width>135</width><height>20</height></rect></property><property name="text"><string>Admin</string></property></widget>
 <widget class="QLabel" name="labelStatutCompte"><property name="geometry"><rect><x>52</x><y>23</y><width>135</width><height>16</height></rect></property><property name="text"><string>● Connecté</string></property></widget>
 </widget></widget>
@@ -140,7 +368,7 @@ QLabel#trendSection412 { font-size:12px; font-weight:bold; color:#006B70; backgr
    <widget class="QComboBox" name="comboMatiere"><property name="geometry"><rect><x>806</x><y>156</y><width>130</width><height>36</height></rect></property><item><property name="text"><string>Toutes matières</string></property></item><item><property name="text"><string>Lin</string></property></item><item><property name="text"><string>Laine</string></property></item><item><property name="text"><string>Coton</string></property></item><item><property name="text"><string>Soie</string></property></item></widget><widget class="QComboBox" name="comboTaille"><property name="geometry"><rect><x>946</x><y>156</y><width>130</width><height>36</height></rect></property><item><property name="text"><string>Toutes tailles</string></property></item><item><property name="text"><string>XS</string></property></item><item><property name="text"><string>S</string></property></item><item><property name="text"><string>M</string></property></item><item><property name="text"><string>L</string></property></item><item><property name="text"><string>XL</string></property></item><item><property name="text"><string>XXL</string></property></item></widget><widget class="QComboBox" name="comboTri"><property name="geometry"><rect><x>1086</x><y>156</y><width>170</width><height>36</height></rect></property><item><property name="text"><string>Trier : Nom (A → Z)</string></property></item><item><property name="text"><string>Trier : Plus vendus</string></property></item><item><property name="text"><string>Trier : Plus récents</string></property></item></widget>
    <widget class="QLabel" name="groupe1"><property name="geometry"><rect><x>214</x><y>206</y><width>500</width><height>26</height></rect></property><property name="text"><string>&lt;span style='font-size:15px;font-weight:bold;color:#006B70;'&gt;Automne&lt;/span&gt; &amp;nbsp; &lt;span style='color:#2E9E6B;'&gt;● De saison&lt;/span&gt; &amp;nbsp; &lt;span style='color:#6D8A8E;'&gt;2 articles&lt;/span&gt;</string></property><property name="textFormat"><enum>Qt::TextFormat::RichText</enum></property></widget><widget class="QLabel" name="groupe2"><property name="geometry"><rect><x>214</x><y>486</y><width>500</width><height>26</height></rect></property><property name="text"><string>&lt;span style='font-size:15px;font-weight:bold;color:#006B70;'&gt;Été&lt;/span&gt; &amp;nbsp; &lt;span style='color:#E07A1F;'&gt;● Fin de saison&lt;/span&gt; &amp;nbsp; &lt;span style='color:#6D8A8E;'&gt;3 articles&lt;/span&gt;</string></property><property name="textFormat"><enum>Qt::TextFormat::RichText</enum></property></widget><widget class="QLabel" name="compteur"><property name="geometry"><rect><x>214</x><y>778</y><width>300</width><height>20</height></rect></property><property name="text"><string>Affichage de 5 articles</string></property></widget>
    <widget class="QFrame" name="card1"><property name="geometry"><rect><x>214</x><y>238</y><width>226</width><height>236</height></rect></property>
-<widget class="QLabel" name="tile1"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_pantalon.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="tile1"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/images/tile_pantalon.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
 <widget class="QLabel" name="badgeSaison1"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Automne</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
 
 <widget class="QLabel" name="nom1"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Pantalon · Coton</string></property></widget>
@@ -152,7 +380,7 @@ QLabel#trendSection412 { font-size:12px; font-weight:bold; color:#006B70; backgr
 <widget class="QPushButton" name="btnSuppr1"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
 </widget>
 <widget class="QFrame" name="card2"><property name="geometry"><rect><x>454</x><y>238</y><width>226</width><height>236</height></rect></property>
-<widget class="QLabel" name="tile2"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_pull.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="tile2"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/images/tile_pull.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
 <widget class="QLabel" name="badgeSaison2"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Automne</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
 
 <widget class="QLabel" name="nom2"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Pull · Laine</string></property></widget>
@@ -164,7 +392,7 @@ QLabel#trendSection412 { font-size:12px; font-weight:bold; color:#006B70; backgr
 <widget class="QPushButton" name="btnSuppr2"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
 </widget>
 <widget class="QFrame" name="card3"><property name="geometry"><rect><x>214</x><y>518</y><width>226</width><height>236</height></rect></property>
-<widget class="QLabel" name="tile3"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_robe.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="tile3"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/images/tile_robe.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
 <widget class="QLabel" name="badgeSaison3"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Été</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
 <widget class="QLabel" name="badgeTendance3"><property name="geometry"><rect><x>138</x><y>10</y><width>76</width><height>22</height></rect></property><property name="text"><string>Tendance</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
 <widget class="QLabel" name="nom3"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Robe · Lin</string></property></widget>
@@ -176,7 +404,7 @@ QLabel#trendSection412 { font-size:12px; font-weight:bold; color:#006B70; backgr
 <widget class="QPushButton" name="btnSuppr3"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
 </widget>
 <widget class="QFrame" name="card4"><property name="geometry"><rect><x>454</x><y>518</y><width>226</width><height>236</height></rect></property>
-<widget class="QLabel" name="tile4"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_jupe.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="tile4"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/images/tile_jupe.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
 <widget class="QLabel" name="badgeSaison4"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Été</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
 
 <widget class="QLabel" name="nom4"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Jupe · Soie</string></property></widget>
@@ -188,7 +416,7 @@ QLabel#trendSection412 { font-size:12px; font-weight:bold; color:#006B70; backgr
 <widget class="QPushButton" name="btnSuppr4"><property name="geometry"><rect><x>184</x><y>190</y><width>30</width><height>30</height></rect></property><property name="text"><string>✕</string></property></widget>
 </widget>
 <widget class="QFrame" name="card5"><property name="geometry"><rect><x>694</x><y>518</y><width>226</width><height>236</height></rect></property>
-<widget class="QLabel" name="tile5"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/icons/tile_kaftan.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+<widget class="QLabel" name="tile5"><property name="geometry"><rect><x>1</x><y>1</y><width>224</width><height>100</height></rect></property><property name="pixmap"><pixmap resource="resources.qrc">:/images/tile_kaftan.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
 <widget class="QLabel" name="badgeSaison5"><property name="geometry"><rect><x>10</x><y>10</y><width>78</width><height>22</height></rect></property><property name="text"><string>Été</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
 
 <widget class="QLabel" name="nom5"><property name="geometry"><rect><x>12</x><y>108</y><width>205</width><height>22</height></rect></property><property name="text"><string>Kaftan · Lin</string></property></widget>

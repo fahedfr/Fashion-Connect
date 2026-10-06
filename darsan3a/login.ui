@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Login</class>
+ <widget class="QMainWindow" name="Login">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1000</width>
+    <height>650</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Dar el san3aa - Connexion</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralwidget {
+ background-color:#F9FBFC;
+ font-family:&quot;Segoe UI&quot;;
+ color:#244B54;
+}
+QFrame#leftPanel { background-color:#FFFFFF; border:none; }
+QFrame#rightPanel { background-color:#F9FBFC; border:none; }
+QLabel#brandTag { color:#168B89; font-size:15px; font-weight:600; }
+QLabel#welcomeTitle { color:#176D78; font-size:38px; font-weight:700; }
+QLabel#welcomeSubtitle { color:#71859A; font-size:18px; }
+QLabel#questionLabel { color:#304854; font-size:16px; font-weight:600; }
+QLineEdit#usernameEdit,QLineEdit#passwordEdit {
+ background:#FFFFFF;
+ border:1px solid #CDD8E2;
+ border-radius:10px;
+ color:#314B59;
+ font-size:15px;
+}
+QLineEdit#usernameEdit { padding-left:58px; }
+QLineEdit#passwordEdit { padding-left:58px; padding-right:55px; }
+QLineEdit#usernameEdit:focus,QLineEdit#passwordEdit:focus { border:2px solid #238F91; }
+QPushButton#connectButton {
+ background:#269793;
+ color:#FFFFFF;
+ border:none;
+ border-radius:11px;
+ font-size:16px;
+ font-weight:700;
+}
+QPushButton#connectButton:hover { background:#20847F; }
+QPushButton#forgotButton {
+ background:transparent;
+ border:none;
+ color:#6C7E91;
+ font-size:13px;
+}
+QPushButton#forgotButton:hover { color:#168B89; }
+QPushButton#passwordEye {
+ background:transparent;
+ border:none;
+ color:#687A8E;
+ font-size:19px;
+}
+QLabel#brandName {
+ color:#167B7D;
+ font-family:&quot;Georgia&quot;;
+ font-size:34px;
+ font-weight:bold;
+}
+QLabel#brandTag {
+ color:#168B89;
+ font-size:15px;
+ font-weight:600;
+}
+QPushButton#roleEmployee,QPushButton#roleAtelier,QPushButton#roleCommande {
+ background:#FFFFFF;
+ border:1px solid #D5DEE7;
+ border-radius:10px;
+ color:#61748A;
+ font-size:14px;
+ font-weight:600;
+}
+QPushButton#roleEmployee:hover,QPushButton#roleAtelier:hover,QPushButton#roleCommande:hover {
+ background:#F2FAFA;
+ border:1px solid #238F91;
+ color:#197B80;
+}
+QPushButton#roleEmployee:checked,QPushButton#roleAtelier:checked,QPushButton#roleCommande:checked {
+ background:#F1FBFB;
+ border:2px solid #238F91;
+ color:#16777D;
+}
+QLabel#userIcon,QLabel#lockIcon {
+ color:#5E7387;
+ font-size:20px;
+ background:transparent;
+}
+</string>
+   </property>
+   <widget class="QFrame" name="leftPanel">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>460</width>
+      <height>800</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="topTeal">
+     <property name="geometry">
+      <rect>
+       <x>-100</x>
+       <y>-90</y>
+       <width>245</width>
+       <height>230</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color:#55B9B1;border-radius:115px;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QLabel" name="topOrange">
+     <property name="geometry">
+      <rect>
+       <x>155</x>
+       <y>-55</y>
+       <width>175</width>
+       <height>115</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color:#F79442;border-radius:58px;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QLabel" name="brandLogo">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>180</y>
+       <width>321</width>
+       <height>271</height>
+      </rect>
+     </property>
+     <property name="pixmap">
+      <pixmap resource="resources.qrc">:/images/logo.png</pixmap>
+     </property>
+     <property name="scaledContents">
+      <bool>true</bool>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="brandTag">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>380</y>
+       <width>380</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Connecter  •  Produire  •  Réussir</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="threadDecoration">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>665</y>
+       <width>420</width>
+       <height>80</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color:#78BDBA;font-size:50px;background:transparent;</string>
+     </property>
+     <property name="text">
+      <string>〰〰〰〰〰</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="bottomOrange">
+     <property name="geometry">
+      <rect>
+       <x>-90</x>
+       <y>735</y>
+       <width>180</width>
+       <height>150</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color:#F79442;border-radius:75px;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QLabel" name="bottomTeal">
+     <property name="geometry">
+      <rect>
+       <x>-130</x>
+       <y>770</y>
+       <width>310</width>
+       <height>190</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color:#269C98;border-radius:120px;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="rightPanel">
+    <property name="geometry">
+     <rect>
+      <x>380</x>
+      <y>-40</y>
+      <width>901</width>
+      <height>800</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="welcomeTitle">
+     <property name="geometry">
+      <rect>
+       <x>105</x>
+       <y>105</y>
+       <width>610</width>
+       <height>55</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Bienvenue !</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="welcomeSubtitle">
+     <property name="geometry">
+      <rect>
+       <x>108</x>
+       <y>162</y>
+       <width>650</width>
+       <height>35</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Connectez-vous pour accéder à votre espace</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="questionLabel">
+     <property name="geometry">
+      <rect>
+       <x>108</x>
+       <y>220</y>
+       <width>200</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Vous êtes :</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="roleEmployee">
+     <property name="geometry">
+      <rect>
+       <x>108</x>
+       <y>258</y>
+       <width>215</width>
+       <height>86</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>👤   Employé</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="roleAtelier">
+     <property name="geometry">
+      <rect>
+       <x>340</x>
+       <y>258</y>
+       <width>215</width>
+       <height>86</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>🏭   Responsable Atelier</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="roleCommande">
+     <property name="geometry">
+      <rect>
+       <x>572</x>
+       <y>258</y>
+       <width>201</width>
+       <height>86</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>📋   Responsable Commande</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+    </widget>
+    <widget class="QLabel" name="userIcon">
+     <property name="geometry">
+      <rect>
+       <x>125</x>
+       <y>377</y>
+       <width>30</width>
+       <height>40</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>👤</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="usernameEdit">
+     <property name="geometry">
+      <rect>
+       <x>108</x>
+       <y>365</y>
+       <width>610</width>
+       <height>58</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>Nom d'utilisateur</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lockIcon">
+     <property name="geometry">
+      <rect>
+       <x>125</x>
+       <y>452</y>
+       <width>30</width>
+       <height>40</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>🔒</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="passwordEdit">
+     <property name="geometry">
+      <rect>
+       <x>108</x>
+       <y>440</y>
+       <width>610</width>
+       <height>58</height>
+      </rect>
+     </property>
+     <property name="echoMode">
+      <enum>QLineEdit::EchoMode::Password</enum>
+     </property>
+     <property name="placeholderText">
+      <string>Mot de passe</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="passwordEye">
+     <property name="geometry">
+      <rect>
+       <x>665</x>
+       <y>450</y>
+       <width>42</width>
+       <height>38</height>
+      </rect>
+     </property>
+     <property name="toolTip">
+      <string>Afficher / masquer le mot de passe</string>
+     </property>
+     <property name="text">
+      <string>◉</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="connectButton">
+     <property name="geometry">
+      <rect>
+       <x>108</x>
+       <y>535</y>
+       <width>610</width>
+       <height>58</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>⇥   Se connecter</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="forgotButton">
+     <property name="geometry">
+      <rect>
+       <x>525</x>
+       <y>610</y>
+       <width>193</width>
+       <height>35</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>🔒  Mot de passe oublié ?</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>
