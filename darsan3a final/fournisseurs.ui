@@ -1,0 +1,2563 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>Fournisseurs</class>
+ <widget class="QMainWindow" name="Fournisseurs">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>820</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1100</width>
+    <height>680</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Smart High Fashion - Gestion des fournisseurs</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">
+QWidget#centralwidget { background-color:#F5FBFD; color:#0B5F66; font-family:"Segoe UI"; }
+QScrollArea#mainScroll, QWidget#scrollContents, QStackedWidget#stackedWidget, QWidget#pageFournisseurs, QWidget#pageAjouterFournisseur { background:transparent; border:none; }
+QScrollBar:vertical { background:transparent; width:10px; margin:0; }
+QScrollBar::handle:vertical { background:#BFDDE0; border-radius:5px; min-height:30px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }
+QScrollBar:horizontal { background:transparent; height:10px; margin:0; }
+QScrollBar::handle:horizontal { background:#BFDDE0; border-radius:5px; min-width:30px; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width:0; }
+
+/* ---------- sidebar ---------- */
+QFrame#sidebar { background:qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #075F68, stop:1 #0D8389); border:none; }
+QLabel#logoMain, QLabel#logoBottom { background:transparent; }
+QPushButton#navAccueil, QPushButton#navEmployes, QPushButton#navProduits, QPushButton#navCommandes, QPushButton#navClients, QPushButton#navFournisseurs, QPushButton#navEquipements { background:transparent; color:white; border:none; border-radius:8px; text-align:left; padding-left:14px; font-size:14px; }
+QPushButton#navAccueil:hover, QPushButton#navEmployes:hover, QPushButton#navProduits:hover, QPushButton#navCommandes:hover, QPushButton#navClients:hover, QPushButton#navFournisseurs:hover, QPushButton#navEquipements:hover { background:#087D82; }
+QPushButton#navAccueil:checked, QPushButton#navEmployes:checked, QPushButton#navProduits:checked, QPushButton#navCommandes:checked, QPushButton#navClients:checked, QPushButton#navFournisseurs:checked, QPushButton#navEquipements:checked { background:#15999A; border-left:4px solid #FF751F; }
+QPushButton#navFournisseurs { background:#15999A; border-left:4px solid #FF751F; }
+
+/* ---------- top bar ---------- */
+QFrame#topBar { background:#F5FBFD; border:none; border-bottom:1px solid #E1EEF1; }
+QLineEdit#topSearch { background:#E4F3F8; border:none; border-radius:19px; padding:0 14px; color:#0B5F66; font-size:14px; }
+QToolButton#btnNotification { background:transparent; border:none; }
+QLabel#notificationBadge { background:#F44336; color:#FFFFFF; border-radius:9px; font-size:10px; font-weight:700; }
+QLabel#adminLabel { color:#0B5F66; font-size:17px; font-weight:700; background:transparent; }
+QLabel#adminAvatar, QLabel#adminChevron { background:transparent; }
+
+/* ---------- page header ---------- */
+QLabel#pageTitle { color:#006B70; font-size:27px; font-weight:700; background:transparent; }
+QLabel#pageSubtitle { color:#6B9AA0; font-size:14px; background:transparent; }
+QLabel#truckIcon, QLabel#bannerLabel { background:transparent; }
+
+/* ---------- stat cards ---------- */
+QFrame#cardTotal   { background:#ECF9F9; border:1px solid #D4EFEC; border-radius:10px; }
+QFrame#cardActive  { background:#ECF6FD; border:1px solid #CFE5F7; border-radius:10px; }
+QFrame#cardWaiting { background:#FEF5EE; border:1px solid #FBE0C8; border-radius:10px; }
+QFrame#cardOrders  { background:#F3F1FD; border:1px solid #DCD6F6; border-radius:10px; }
+QLabel#statIcon1, QLabel#statIcon2, QLabel#statIcon3, QLabel#statIcon4 { background:transparent; border:none; }
+QLabel#statTitle1 { color:#0B6B72; font-size:14px; font-weight:700; background:transparent; border:none; }
+QLabel#statTitle2 { color:#0F7C98; font-size:14px; font-weight:700; background:transparent; border:none; }
+QLabel#statTitle3 { color:#E8861A; font-size:14px; font-weight:700; background:transparent; border:none; }
+QLabel#statTitle4 { color:#8B52D4; font-size:14px; font-weight:700; background:transparent; border:none; }
+QLabel#statValue1, QLabel#statValue2, QLabel#statValue3, QLabel#statValue4 { color:#0B5F66; font-size:32px; font-weight:700; background:transparent; border:none; }
+QLabel#statEvolution1, QLabel#statEvolution2, QLabel#statEvolution3, QLabel#statEvolution4 { color:#2F6B72; font-size:13px; background:transparent; border:none; }
+
+/* ---------- filters ---------- */
+QLineEdit#searchFournisseur { background:#FFFFFF; border:1px solid #D3E6EA; border-radius:8px; padding:0 12px; color:#0B5F66; font-size:13px; }
+QLineEdit#searchFournisseur:focus { border:1px solid #0B7F86; }
+QComboBox { background:#FFFFFF; border:1px solid #D3E6EA; border-radius:8px; padding:0 12px; color:#2F6B72; font-size:13px; }
+QComboBox::drop-down { border:none; width:30px; }
+QComboBox::down-arrow { image:url(:/images/ic_chev_down.png); width:14px; height:14px; }
+QComboBox QAbstractItemView { background:#FFFFFF; border:1px solid #D3E6EA; selection-background-color:#E4F3F8; selection-color:#0B5F66; outline:0; }
+QPushButton#btnAjouterFournisseur, QPushButton#quickAdd { background:#076F74; color:#FFFFFF; border:none; border-radius:8px; font-size:13px; font-weight:700; }
+QPushButton#btnAjouterFournisseur:hover, QPushButton#quickAdd:hover { background:#0A8A90; }
+
+/* ---------- cards ---------- */
+QFrame#supplierTableCard, QFrame#quickActionsCard, QFrame#distributionCard, QFrame#recentCard, QFrame#addSupplierCard { background:#FBFEFE; border:1px solid #DCEDF0; border-radius:12px; }
+QLabel#supplierTableIcon, QLabel#quickIcon, QLabel#distributionIcon, QLabel#recentIcon { background:transparent; border:none; }
+QLabel#supplierTableTitle, QLabel#quickTitle, QLabel#distributionTitle, QLabel#recentTitle { color:#0B5F66; font-size:17px; font-weight:700; background:transparent; border:none; }
+QLabel#sortLabel, QLabel#tableFooter { color:#5E858A; font-size:12px; background:transparent; border:none; }
+QLabel#typeLegend { color:#4C7F85; font-size:10px; background:transparent; border:none; }
+QWidget#donutHolder { background:transparent; border:none; }
+
+QPushButton#quickOrders, QPushButton#quickStats, QPushButton#quickExport { background:#FFFFFF; color:#0B6B72; border:1px solid #0B7F86; border-radius:7px; font-size:12px; font-weight:600; }
+QPushButton#quickOrders:hover, QPushButton#quickStats:hover, QPushButton#quickExport:hover { background:#EAF8F8; }
+
+QPushButton#btnPrev, QPushButton#btnNext { background:#FFFFFF; border:1px solid #BFDDE0; border-radius:6px; }
+QPushButton#btnPage1 { background:#0B6B72; color:#FFFFFF; border:1px solid #0B6B72; border-radius:6px; font-size:13px; font-weight:700; }
+
+/* ---------- table ---------- */
+QTableWidget#tableFournisseurs { background:#FFFFFF; alternate-background-color:#F4FBFC; border:none; color:#2F6B72; font-size:12px; outline:0; }
+QTableWidget#tableFournisseurs::item { border:none; padding-left:6px; }
+QTableWidget#tableFournisseurs::item:selected { background:#E3F4F5; color:#0B5F66; }
+QHeaderView::section { background:#EEF8FA; color:#0B5F66; border:none; padding:0 6px; font-weight:700; font-size:12px; }
+</string>
+   </property>
+   <layout class="QHBoxLayout" name="centralLayout" stretch="0,1">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebar">
+      <property name="minimumSize">
+       <size>
+        <width>190</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>190</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="sidebarLayout" stretch="0,0,0,0,0,0,1">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>14</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item alignment="Qt::AlignHCenter">
+        <widget class="QLabel" name="logoMain">
+         <property name="text">
+          <string />
+         </property>
+         <property name="alignment">
+          <enum>Qt::AlignCenter</enum>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>125</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>160</width>
+           <height>125</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="brandName">
+         <property name="visible">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>Dar el san3aa</string>
+         </property>
+         <property name="alignment">
+          <enum>Qt::AlignCenter</enum>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>190</width>
+           <height>34</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>190</width>
+           <height>34</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="brandTag">
+         <property name="visible">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>Connecter · Produire · Réussir</string>
+         </property>
+         <property name="alignment">
+          <enum>Qt::AlignCenter</enum>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>190</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>190</width>
+           <height>18</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sp_nav_top">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>10</width>
+           <height>25</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="navLayout">
+         <property name="spacing">
+          <number>9</number>
+         </property>
+         <property name="leftMargin">
+          <number>10</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>10</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="navAccueil">
+           <property name="text">
+            <string>  Accueil</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images/n_accueil.png</normaloff>:/images/n_accueil.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>22</width>
+             <height>22</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>46</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>46</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="navEmployes">
+           <property name="text">
+            <string>  Employés</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images/n_employes.png</normaloff>:/images/n_employes.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>22</width>
+             <height>22</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>46</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>46</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="navProduits">
+           <property name="text">
+            <string>  Produits</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images/n_produits.png</normaloff>:/images/n_produits.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>22</width>
+             <height>22</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>46</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>46</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="navCommandes">
+           <property name="text">
+            <string>  Commandes</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images/n_commandes.png</normaloff>:/images/n_commandes.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>22</width>
+             <height>22</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>46</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>46</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="navClients">
+           <property name="text">
+            <string>  Clients</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images/n_clients.png</normaloff>:/images/n_clients.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>22</width>
+             <height>22</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>46</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>46</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="navFournisseurs">
+           <property name="text">
+            <string>  Fournisseurs</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images/n_fournisseurs.png</normaloff>:/images/n_fournisseurs.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>22</width>
+             <height>22</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>46</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>46</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="navEquipements">
+           <property name="text">
+            <string>  Équipements</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/images/n_equipements.png</normaloff>:/images/n_equipements.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>22</width>
+             <height>22</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>46</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>46</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="sp_nav_bottom">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>10</width>
+           <height>10</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="logoBottom">
+         <property name="text">
+          <string />
+         </property>
+         <property name="pixmap">
+          <pixmap resource="resources.qrc">:/images/vague.png</pixmap>
+         </property>
+         <property name="scaledContents">
+          <bool>true</bool>
+         </property>
+         <property name="alignment">
+          <enum>Qt::AlignBottom|Qt::AlignHCenter</enum>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>190</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>190</width>
+           <height>230</height>
+          </size>
+         </property>
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Ignored">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="rightPane">
+      <layout class="QVBoxLayout" name="rightPaneLayout">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="topBar">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>58</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>58</height>
+          </size>
+         </property>
+         <layout class="QHBoxLayout" name="topBarLayout" stretch="1,0,0,0,0,0">
+          <property name="spacing">
+           <number>14</number>
+          </property>
+          <property name="leftMargin">
+           <number>26</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>34</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QLineEdit" name="topSearch">
+            <property name="placeholderText">
+             <string>Rechercher un fournisseur...</string>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>38</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>38</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_top">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QWidget" name="bellHolder">
+            <property name="minimumSize">
+             <size>
+              <width>46</width>
+              <height>46</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>46</width>
+              <height>46</height>
+             </size>
+            </property>
+            <widget class="QToolButton" name="btnNotification">
+             <property name="geometry">
+              <rect>
+               <x>4</x>
+               <y>9</y>
+               <width>34</width>
+               <height>34</height>
+              </rect>
+             </property>
+             <property name="icon">
+              <iconset resource="resources.qrc">
+               <normaloff>:/images/notification.png</normaloff>:/images/notification.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>24</width>
+               <height>24</height>
+              </size>
+             </property>
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+            </widget>
+            <widget class="QLabel" name="notificationBadge">
+             <property name="geometry">
+              <rect>
+               <x>24</x>
+               <y>2</y>
+               <width>18</width>
+               <height>18</height>
+              </rect>
+             </property>
+             <property name="text">
+              <string>3</string>
+             </property>
+             <property name="alignment">
+              <enum>Qt::AlignCenter</enum>
+             </property>
+            </widget>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="adminAvatar">
+            <property name="text">
+             <string />
+            </property>
+            <property name="pixmap">
+             <pixmap resource="resources.qrc">:/images/avatar.png</pixmap>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>44</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>44</width>
+              <height>44</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="adminLabel">
+            <property name="text">
+             <string>Admin</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="adminChevron">
+            <property name="text">
+             <string />
+            </property>
+            <property name="pixmap">
+             <pixmap resource="resources.qrc">:/images/ic_chev_down.png</pixmap>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>18</width>
+              <height>18</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>18</width>
+              <height>18</height>
+             </size>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QScrollArea" name="mainScroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <property name="horizontalScrollBarPolicy">
+          <enum>Qt::ScrollBarAlwaysOff</enum>
+         </property>
+         <widget class="QWidget" name="scrollContents">
+          <layout class="QVBoxLayout" name="scrollLayout">
+           <property name="spacing">
+            <number>0</number>
+           </property>
+           <property name="leftMargin">
+            <number>16</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>16</number>
+           </property>
+           <property name="bottomMargin">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QStackedWidget" name="stackedWidget">
+             <widget class="QWidget" name="pageFournisseurs">
+              <layout class="QVBoxLayout" name="page1Layout">
+               <property name="spacing">
+                <number>12</number>
+               </property>
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="headerLayout" stretch="0,0,0,1">
+                 <property name="spacing">
+                  <number>12</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item alignment="Qt::AlignVCenter">
+                  <widget class="QLabel" name="truckIcon">
+                   <property name="text">
+                    <string />
+                   </property>
+                   <property name="pixmap">
+                    <pixmap resource="resources.qrc">:/images/truck_big.png</pixmap>
+                   </property>
+                   <property name="scaledContents">
+                    <bool>true</bool>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>58</width>
+                     <height>54</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>58</width>
+                     <height>54</height>
+                    </size>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <layout class="QVBoxLayout" name="headText">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <item>
+                    <spacer name="sp_ht_top">
+                     <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>10</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="pageTitle">
+                     <property name="text">
+                      <string>Gestion des fournisseurs</string>
+                     </property>
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>40</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>40</height>
+                      </size>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="pageSubtitle">
+                     <property name="text">
+                      <string>Gérez vos fournisseurs facilement : ajoutez, modifiez, suivez et optimisez vos approvisionnements.</string>
+                     </property>
+                     <property name="minimumSize">
+                      <size>
+                       <width>0</width>
+                       <height>22</height>
+                      </size>
+                     </property>
+                     <property name="maximumSize">
+                      <size>
+                       <width>16777215</width>
+                       <height>22</height>
+                      </size>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <spacer name="sp_ht_bottom">
+                     <property name="orientation">
+                      <enum>Qt::Vertical</enum>
+                     </property>
+                     <property name="sizeHint" stdset="0">
+                      <size>
+                       <width>10</width>
+                       <height>0</height>
+                      </size>
+                     </property>
+                    </spacer>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <spacer name="sp_head">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>10</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="bannerLabel">
+                   <property name="text">
+                    <string />
+                   </property>
+                   <property name="alignment">
+                    <enum>Qt::AlignRight|Qt::AlignVCenter</enum>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>96</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>480</width>
+                     <height>96</height>
+                    </size>
+                   </property>
+                   <property name="sizePolicy">
+                    <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+                     <horstretch>0</horstretch>
+                     <verstretch>0</verstretch>
+                    </sizepolicy>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="statsLayout">
+                 <property name="spacing">
+                  <number>16</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QFrame" name="cardTotal">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>112</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>112</height>
+                    </size>
+                   </property>
+                   <layout class="QGridLayout" columnstretch="0,1" name="cardTotalLayout">
+                    <property name="horizontalSpacing">
+                     <number>14</number>
+                    </property>
+                    <property name="verticalSpacing">
+                     <number>0</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>18</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>10</number>
+                    </property>
+                    <item alignment="Qt::AlignVCenter" row="0" column="0" rowspan="3">
+                     <widget class="QLabel" name="statIcon1">
+                      <property name="text">
+                       <string />
+                      </property>
+                      <property name="pixmap">
+                       <pixmap resource="resources.qrc">:/images/stat1.png</pixmap>
+                      </property>
+                      <property name="scaledContents">
+                       <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QLabel" name="statTitle1">
+                      <property name="text">
+                       <string>Total des fournisseurs</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QLabel" name="statValue1">
+                      <property name="text">
+                       <string>12</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="1">
+                     <widget class="QLabel" name="statEvolution1">
+                      <property name="text">
+                       <string>&lt;span style="color:#12A07A;"&gt;↑&lt;/span&gt; +2 ce mois</string>
+                      </property>
+                      <property name="textFormat">
+                       <enum>Qt::RichText</enum>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="cardActive">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>112</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>112</height>
+                    </size>
+                   </property>
+                   <layout class="QGridLayout" columnstretch="0,1" name="cardActiveLayout">
+                    <property name="horizontalSpacing">
+                     <number>14</number>
+                    </property>
+                    <property name="verticalSpacing">
+                     <number>0</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>18</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>10</number>
+                    </property>
+                    <item alignment="Qt::AlignVCenter" row="0" column="0" rowspan="3">
+                     <widget class="QLabel" name="statIcon2">
+                      <property name="text">
+                       <string />
+                      </property>
+                      <property name="pixmap">
+                       <pixmap resource="resources.qrc">:/images/stat2.png</pixmap>
+                      </property>
+                      <property name="scaledContents">
+                       <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QLabel" name="statTitle2">
+                      <property name="text">
+                       <string>Fournisseurs actifs</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QLabel" name="statValue2">
+                      <property name="text">
+                       <string>10</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="1">
+                     <widget class="QLabel" name="statEvolution2">
+                      <property name="text">
+                       <string>&lt;span style="color:#12A07A;"&gt;↑&lt;/span&gt; +2 ce mois</string>
+                      </property>
+                      <property name="textFormat">
+                       <enum>Qt::RichText</enum>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="cardWaiting">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>112</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>112</height>
+                    </size>
+                   </property>
+                   <layout class="QGridLayout" columnstretch="0,1" name="cardWaitingLayout">
+                    <property name="horizontalSpacing">
+                     <number>14</number>
+                    </property>
+                    <property name="verticalSpacing">
+                     <number>0</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>18</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>10</number>
+                    </property>
+                    <item alignment="Qt::AlignVCenter" row="0" column="0" rowspan="3">
+                     <widget class="QLabel" name="statIcon3">
+                      <property name="text">
+                       <string />
+                      </property>
+                      <property name="pixmap">
+                       <pixmap resource="resources.qrc">:/images/stat3.png</pixmap>
+                      </property>
+                      <property name="scaledContents">
+                       <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QLabel" name="statTitle3">
+                      <property name="text">
+                       <string>En attente</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QLabel" name="statValue3">
+                      <property name="text">
+                       <string>2</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="1">
+                     <widget class="QLabel" name="statEvolution3">
+                      <property name="text">
+                       <string>&lt;span style="color:#F28C28;"&gt;=&lt;/span&gt; 0 ce mois</string>
+                      </property>
+                      <property name="textFormat">
+                       <enum>Qt::RichText</enum>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QFrame" name="cardOrders">
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>112</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>112</height>
+                    </size>
+                   </property>
+                   <layout class="QGridLayout" columnstretch="0,1" name="cardOrdersLayout">
+                    <property name="horizontalSpacing">
+                     <number>14</number>
+                    </property>
+                    <property name="verticalSpacing">
+                     <number>0</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>18</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>10</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>10</number>
+                    </property>
+                    <item alignment="Qt::AlignVCenter" row="0" column="0" rowspan="3">
+                     <widget class="QLabel" name="statIcon4">
+                      <property name="text">
+                       <string />
+                      </property>
+                      <property name="pixmap">
+                       <pixmap resource="resources.qrc">:/images/stat4.png</pixmap>
+                      </property>
+                      <property name="scaledContents">
+                       <bool>true</bool>
+                      </property>
+                      <property name="minimumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>56</width>
+                        <height>56</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="0" column="1">
+                     <widget class="QLabel" name="statTitle4">
+                      <property name="text">
+                       <string>Commandes en cours</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="1" column="1">
+                     <widget class="QLabel" name="statValue4">
+                      <property name="text">
+                       <string>5</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item row="2" column="1">
+                     <widget class="QLabel" name="statEvolution4">
+                      <property name="text">
+                       <string>&lt;span style="color:#12A07A;"&gt;↑&lt;/span&gt; +1 ce mois</string>
+                      </property>
+                      <property name="textFormat">
+                       <enum>Qt::RichText</enum>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="filtersLayout" stretch="31,16,20,24,25">
+                 <property name="spacing">
+                  <number>16</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QLineEdit" name="searchFournisseur">
+                   <property name="placeholderText">
+                    <string>Rechercher un fournisseur...</string>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="filterType">
+                   <property name="currentIndex">
+                    <number>0</number>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>20</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                   <property name="cursor">
+                    <cursorShape>PointingHandCursor</cursorShape>
+                   </property>
+                   <item>
+                    <property name="text">
+                     <string>Tous les types</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Tissu</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Fil</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Coton</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Accessoires</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Matières premières</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Fournitures</string>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="filterPays">
+                   <property name="currentIndex">
+                    <number>0</number>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>20</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                   <property name="cursor">
+                    <cursorShape>PointingHandCursor</cursorShape>
+                   </property>
+                   <item>
+                    <property name="text">
+                     <string>Tous les pays</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Tunisie</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>France</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Chine</string>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="filterDate">
+                   <property name="currentIndex">
+                    <number>0</number>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>20</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                   <property name="cursor">
+                    <cursorShape>PointingHandCursor</cursorShape>
+                   </property>
+                   <item>
+                    <property name="text">
+                     <string>Mai 2025</string>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="resources.qrc">
+                      <normaloff>:/images/ic_calendar.png</normaloff>:/images/ic_calendar.png</iconset>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Avril 2025</string>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="resources.qrc">
+                      <normaloff>:/images/ic_calendar.png</normaloff>:/images/ic_calendar.png</iconset>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>Mars 2025</string>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="resources.qrc">
+                      <normaloff>:/images/ic_calendar.png</normaloff>:/images/ic_calendar.png</iconset>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="btnAjouterFournisseur">
+                   <property name="text">
+                    <string>Ajouter un fournisseur</string>
+                   </property>
+                   <property name="icon">
+                    <iconset resource="resources.qrc">
+                     <normaloff>:/images/ic_plus_white.png</normaloff>:/images/ic_plus_white.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>22</width>
+                     <height>22</height>
+                    </size>
+                   </property>
+                   <property name="cursor">
+                    <cursorShape>PointingHandCursor</cursorShape>
+                   </property>
+                   <property name="minimumSize">
+                    <size>
+                     <width>0</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>16777215</width>
+                     <height>42</height>
+                    </size>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="mainRow" stretch="1,0">
+                 <property name="spacing">
+                  <number>14</number>
+                 </property>
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QFrame" name="supplierTableCard">
+                   <layout class="QVBoxLayout" name="listCardLayout">
+                    <property name="spacing">
+                     <number>8</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>14</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>16</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>12</number>
+                    </property>
+                    <item>
+                     <layout class="QHBoxLayout" name="listHeaderLayout">
+                      <property name="spacing">
+                       <number>10</number>
+                      </property>
+                      <property name="leftMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                       <number>0</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="supplierTableIcon">
+                        <property name="text">
+                         <string />
+                        </property>
+                        <property name="pixmap">
+                         <pixmap resource="resources.qrc">:/images/ic_users.png</pixmap>
+                        </property>
+                        <property name="scaledContents">
+                         <bool>true</bool>
+                        </property>
+                        <property name="minimumSize">
+                         <size>
+                          <width>28</width>
+                          <height>28</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>28</width>
+                          <height>28</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="supplierTableTitle">
+                        <property name="text">
+                         <string>Liste des fournisseurs</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="sp_listhead">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>10</width>
+                          <height>10</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="sortLabel">
+                        <property name="text">
+                         <string>Trier par :</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QComboBox" name="sortCombo">
+                        <property name="minimumSize">
+                         <size>
+                          <width>140</width>
+                          <height>38</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>140</width>
+                          <height>38</height>
+                         </size>
+                        </property>
+                        <property name="cursor">
+                         <cursorShape>PointingHandCursor</cursorShape>
+                        </property>
+                        <item>
+                         <property name="text">
+                          <string>Nom (A-Z)</string>
+                         </property>
+                        </item>
+                        <item>
+                         <property name="text">
+                          <string>Nom (Z-A)</string>
+                         </property>
+                        </item>
+                        <item>
+                         <property name="text">
+                          <string>Plus récent</string>
+                         </property>
+                        </item>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QComboBox" name="btnExporter">
+                        <property name="minimumSize">
+                         <size>
+                          <width>150</width>
+                          <height>38</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>150</width>
+                          <height>38</height>
+                         </size>
+                        </property>
+                        <property name="iconSize">
+                         <size>
+                          <width>20</width>
+                          <height>20</height>
+                         </size>
+                        </property>
+                        <property name="cursor">
+                         <cursorShape>PointingHandCursor</cursorShape>
+                        </property>
+                        <item>
+                         <property name="text">
+                          <string>Exporter</string>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="resources.qrc">
+                           <normaloff>:/images/ic_excel.png</normaloff>:/images/ic_excel.png</iconset>
+                         </property>
+                        </item>
+                        <item>
+                         <property name="text">
+                          <string>PDF</string>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="resources.qrc">
+                           <normaloff>:/images/ic_excel.png</normaloff>:/images/ic_excel.png</iconset>
+                         </property>
+                        </item>
+                        <item>
+                         <property name="text">
+                          <string>Excel</string>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="resources.qrc">
+                           <normaloff>:/images/ic_excel.png</normaloff>:/images/ic_excel.png</iconset>
+                         </property>
+                        </item>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <widget class="QTableWidget" name="tableFournisseurs">
+                      <property name="alternatingRowColors">
+                       <bool>true</bool>
+                      </property>
+                      <property name="selectionBehavior">
+                       <enum>QAbstractItemView::SelectRows</enum>
+                      </property>
+                      <property name="editTriggers">
+                       <enum>QAbstractItemView::NoEditTriggers</enum>
+                      </property>
+                      <property name="showGrid">
+                       <bool>false</bool>
+                      </property>
+                      <property name="frameShape">
+                       <enum>QFrame::NoFrame</enum>
+                      </property>
+                      <property name="horizontalScrollBarPolicy">
+                       <enum>Qt::ScrollBarAlwaysOff</enum>
+                      </property>
+                      <property name="verticalScrollBarPolicy">
+                       <enum>Qt::ScrollBarAlwaysOff</enum>
+                      </property>
+                      <property name="columnCount">
+                       <number>9</number>
+                      </property>
+                      <property name="rowCount">
+                       <number>0</number>
+                      </property>
+                      <attribute name="horizontalHeaderHighlightSections">
+                       <bool>false</bool>
+                      </attribute>
+                      <attribute name="verticalHeaderVisible">
+                       <bool>false</bool>
+                      </attribute>
+                      <column>
+                       <property name="text">
+                        <string />
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>ID</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Nom du fournisseur</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Type</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Contact</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Pays</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Statut</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Évaluation</string>
+                       </property>
+                      </column>
+                      <column>
+                       <property name="text">
+                        <string>Actions</string>
+                       </property>
+                      </column>
+                     </widget>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="footerLayout">
+                      <property name="spacing">
+                       <number>8</number>
+                      </property>
+                      <property name="leftMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                       <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                       <number>0</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="tableFooter">
+                        <property name="text">
+                         <string>Affichage de 1 à 12 sur 12 fournisseurs</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="sp_foot">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>10</width>
+                          <height>10</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                      <item>
+                       <widget class="QPushButton" name="btnPrev">
+                        <property name="minimumSize">
+                         <size>
+                          <width>34</width>
+                          <height>34</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>34</width>
+                          <height>34</height>
+                         </size>
+                        </property>
+                        <property name="cursor">
+                         <cursorShape>PointingHandCursor</cursorShape>
+                        </property>
+                        <property name="icon">
+                         <iconset resource="resources.qrc">
+                          <normaloff>:/images/ic_chev_left.png</normaloff>:/images/ic_chev_left.png</iconset>
+                        </property>
+                        <property name="iconSize">
+                         <size>
+                          <width>16</width>
+                          <height>16</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QPushButton" name="btnPage1">
+                        <property name="minimumSize">
+                         <size>
+                          <width>34</width>
+                          <height>34</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>34</width>
+                          <height>34</height>
+                         </size>
+                        </property>
+                        <property name="cursor">
+                         <cursorShape>PointingHandCursor</cursorShape>
+                        </property>
+                        <property name="text">
+                         <string>1</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QPushButton" name="btnNext">
+                        <property name="minimumSize">
+                         <size>
+                          <width>34</width>
+                          <height>34</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>34</width>
+                          <height>34</height>
+                         </size>
+                        </property>
+                        <property name="cursor">
+                         <cursorShape>PointingHandCursor</cursorShape>
+                        </property>
+                        <property name="icon">
+                         <iconset resource="resources.qrc">
+                          <normaloff>:/images/ic_chev_right.png</normaloff>:/images/ic_chev_right.png</iconset>
+                        </property>
+                        <property name="iconSize">
+                         <size>
+                          <width>16</width>
+                          <height>16</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                 <item alignment="Qt::AlignTop">
+                  <widget class="QWidget" name="rightColumnWidget">
+                   <property name="minimumSize">
+                    <size>
+                     <width>250</width>
+                     <height>0</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>250</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <layout class="QVBoxLayout" name="rightColumn">
+                    <property name="spacing">
+                     <number>12</number>
+                    </property>
+                    <property name="leftMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                     <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                     <number>0</number>
+                    </property>
+                    <item>
+                     <widget class="QFrame" name="quickActionsCard">
+                      <layout class="QVBoxLayout" name="quickLayout">
+                       <property name="spacing">
+                        <number>8</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>16</number>
+                       </property>
+                       <property name="topMargin">
+                        <number>12</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>16</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>12</number>
+                       </property>
+                       <item>
+                        <layout class="QHBoxLayout" name="quickHead">
+                         <property name="spacing">
+                          <number>8</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <widget class="QLabel" name="quickIcon">
+                           <property name="text">
+                            <string />
+                           </property>
+                           <property name="pixmap">
+                            <pixmap resource="resources.qrc">:/images/ic_truck.png</pixmap>
+                           </property>
+                           <property name="scaledContents">
+                            <bool>true</bool>
+                           </property>
+                           <property name="minimumSize">
+                            <size>
+                             <width>24</width>
+                             <height>24</height>
+                            </size>
+                           </property>
+                           <property name="maximumSize">
+                            <size>
+                             <width>24</width>
+                             <height>24</height>
+                            </size>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QLabel" name="quickTitle">
+                           <property name="text">
+                            <string>Actions rapides</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <spacer name="sp_quickHead">
+                           <property name="orientation">
+                            <enum>Qt::Horizontal</enum>
+                           </property>
+                           <property name="sizeHint" stdset="0">
+                            <size>
+                             <width>10</width>
+                             <height>10</height>
+                            </size>
+                           </property>
+                          </spacer>
+                         </item>
+                        </layout>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="quickAdd">
+                         <property name="text">
+                          <string>Ajouter un fournisseur</string>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>34</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>34</height>
+                          </size>
+                         </property>
+                         <property name="cursor">
+                          <cursorShape>PointingHandCursor</cursorShape>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="resources.qrc">
+                           <normaloff>:/images/ic_plus_white.png</normaloff>:/images/ic_plus_white.png</iconset>
+                         </property>
+                         <property name="iconSize">
+                          <size>
+                           <width>18</width>
+                           <height>18</height>
+                          </size>
+                         </property>
+                        </widget>
+                       </item><item>
+                        <widget class="QPushButton" name="quickOrders">
+                         <property name="text">
+                          <string>Gérer les commandes</string>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>34</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>34</height>
+                          </size>
+                         </property>
+                         <property name="cursor">
+                          <cursorShape>PointingHandCursor</cursorShape>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="resources.qrc">
+                           <normaloff>:/images/ic_bag.png</normaloff>:/images/ic_bag.png</iconset>
+                         </property>
+                         <property name="iconSize">
+                          <size>
+                           <width>18</width>
+                           <height>18</height>
+                          </size>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="quickStats">
+                         <property name="text">
+                          <string>Voir les statistiques</string>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>34</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>34</height>
+                          </size>
+                         </property>
+                         <property name="cursor">
+                          <cursorShape>PointingHandCursor</cursorShape>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="resources.qrc">
+                           <normaloff>:/images/ic_bars.png</normaloff>:/images/ic_bars.png</iconset>
+                         </property>
+                         <property name="iconSize">
+                          <size>
+                           <width>18</width>
+                           <height>18</height>
+                          </size>
+                         </property>
+                        </widget>
+                       </item>
+                       <item>
+                        <widget class="QPushButton" name="quickExport">
+                         <property name="text">
+                          <string>Exporter la liste (PDF/Excel)</string>
+                         </property>
+                         <property name="minimumSize">
+                          <size>
+                           <width>0</width>
+                           <height>34</height>
+                          </size>
+                         </property>
+                         <property name="maximumSize">
+                          <size>
+                           <width>16777215</width>
+                           <height>34</height>
+                          </size>
+                         </property>
+                         <property name="cursor">
+                          <cursorShape>PointingHandCursor</cursorShape>
+                         </property>
+                         <property name="icon">
+                          <iconset resource="resources.qrc">
+                           <normaloff>:/images/ic_download.png</normaloff>:/images/ic_download.png</iconset>
+                         </property>
+                         <property name="iconSize">
+                          <size>
+                           <width>18</width>
+                           <height>18</height>
+                          </size>
+                         </property>
+                        </widget>
+                       </item>
+                       
+                      </layout>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="distributionCard">
+                      <layout class="QVBoxLayout" name="distLayout">
+                       <property name="spacing">
+                        <number>4</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>14</number>
+                       </property>
+                       <property name="topMargin">
+                        <number>12</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>8</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>10</number>
+                       </property>
+                       <item>
+                        <layout class="QHBoxLayout" name="distHead">
+                         <property name="spacing">
+                          <number>8</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <widget class="QLabel" name="distributionIcon">
+                           <property name="text">
+                            <string />
+                           </property>
+                           <property name="pixmap">
+                            <pixmap resource="resources.qrc">:/images/ic_clock.png</pixmap>
+                           </property>
+                           <property name="scaledContents">
+                            <bool>true</bool>
+                           </property>
+                           <property name="minimumSize">
+                            <size>
+                             <width>24</width>
+                             <height>24</height>
+                            </size>
+                           </property>
+                           <property name="maximumSize">
+                            <size>
+                             <width>24</width>
+                             <height>24</height>
+                            </size>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QLabel" name="distributionTitle">
+                           <property name="text">
+                            <string>Répartition par type</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <spacer name="sp_distHead">
+                           <property name="orientation">
+                            <enum>Qt::Horizontal</enum>
+                           </property>
+                           <property name="sizeHint" stdset="0">
+                            <size>
+                             <width>10</width>
+                             <height>10</height>
+                            </size>
+                           </property>
+                          </spacer>
+                         </item>
+                        </layout>
+                       </item>
+                       <item>
+                        <layout class="QHBoxLayout" name="distBody">
+                         <property name="spacing">
+                          <number>4</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <widget class="QWidget" name="donutHolder">
+                           <property name="minimumSize">
+                            <size>
+                             <width>110</width>
+                             <height>110</height>
+                            </size>
+                           </property>
+                           <property name="maximumSize">
+                            <size>
+                             <width>110</width>
+                             <height>110</height>
+                            </size>
+                           </property>
+                           <layout class="QVBoxLayout" name="donutLayout">
+                            <property name="spacing">
+                             <number>0</number>
+                            </property>
+                            <property name="leftMargin">
+                             <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                             <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                             <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                             <number>0</number>
+                            </property>
+                           </layout>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QLabel" name="typeLegend">
+                           <property name="minimumSize">
+                            <size>
+                             <width>150</width>
+                             <height>0</height>
+                            </size>
+                           </property>
+                           <property name="text">
+                            <string>&lt;table width="150" cellspacing="0" cellpadding="3"&gt;&lt;tr&gt;&lt;td&gt;&lt;span style="color:#1F7A8C;"&gt;●&lt;/span&gt;&amp;nbsp;Tissu&lt;/td&gt;&lt;td align="right"&gt;33%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;span style="color:#F7931E;"&gt;●&lt;/span&gt;&amp;nbsp;Accessoires&lt;/td&gt;&lt;td align="right"&gt;25%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;span style="color:#3B82F6;"&gt;●&lt;/span&gt;&amp;nbsp;Fil&lt;/td&gt;&lt;td align="right"&gt;17%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;span style="color:#8A6BD6;"&gt;●&lt;/span&gt;&amp;nbsp;Matières premières&lt;/td&gt;&lt;td align="right"&gt;17%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;span style="color:#6E8FA6;"&gt;●&lt;/span&gt;&amp;nbsp;Fournitures&lt;/td&gt;&lt;td align="right"&gt;8%&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</string>
+                           </property>
+                           <property name="textFormat">
+                            <enum>Qt::RichText</enum>
+                           </property>
+                           <property name="alignment">
+                            <enum>Qt::AlignVCenter|Qt::AlignLeft</enum>
+                           </property>
+                          </widget>
+                         </item>
+                        </layout>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QFrame" name="recentCard">
+                      <layout class="QVBoxLayout" name="recentLayout">
+                       <property name="spacing">
+                        <number>6</number>
+                       </property>
+                       <property name="leftMargin">
+                        <number>16</number>
+                       </property>
+                       <property name="topMargin">
+                        <number>12</number>
+                       </property>
+                       <property name="rightMargin">
+                        <number>14</number>
+                       </property>
+                       <property name="bottomMargin">
+                        <number>10</number>
+                       </property>
+                       <item>
+                        <layout class="QHBoxLayout" name="recentHead">
+                         <property name="spacing">
+                          <number>8</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                         <item>
+                          <widget class="QLabel" name="recentIcon">
+                           <property name="text">
+                            <string />
+                           </property>
+                           <property name="pixmap">
+                            <pixmap resource="resources.qrc">:/images/ic_clock.png</pixmap>
+                           </property>
+                           <property name="scaledContents">
+                            <bool>true</bool>
+                           </property>
+                           <property name="minimumSize">
+                            <size>
+                             <width>24</width>
+                             <height>24</height>
+                            </size>
+                           </property>
+                           <property name="maximumSize">
+                            <size>
+                             <width>24</width>
+                             <height>24</height>
+                            </size>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <widget class="QLabel" name="recentTitle">
+                           <property name="text">
+                            <string>Activité récente</string>
+                           </property>
+                          </widget>
+                         </item>
+                         <item>
+                          <spacer name="sp_recentHead">
+                           <property name="orientation">
+                            <enum>Qt::Horizontal</enum>
+                           </property>
+                           <property name="sizeHint" stdset="0">
+                            <size>
+                             <width>10</width>
+                             <height>10</height>
+                            </size>
+                           </property>
+                          </spacer>
+                         </item>
+                        </layout>
+                       </item>
+                       <item>
+                        <layout class="QVBoxLayout" name="activityLayout">
+                         <property name="spacing">
+                          <number>2</number>
+                         </property>
+                         <property name="leftMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="topMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="rightMargin">
+                          <number>0</number>
+                         </property>
+                         <property name="bottomMargin">
+                          <number>0</number>
+                         </property>
+                        </layout>
+                       </item>
+                      </layout>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="sp_right">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>10</width>
+                        <height>10</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+             <widget class="QWidget" name="pageAjouterFournisseur">
+              <layout class="QVBoxLayout" name="page2Layout">
+               <property name="spacing">
+                <number>10</number>
+               </property>
+               <property name="leftMargin">
+                <number>20</number>
+               </property>
+               <property name="topMargin">
+                <number>20</number>
+               </property>
+               <property name="rightMargin">
+                <number>20</number>
+               </property>
+               <property name="bottomMargin">
+                <number>20</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="addPageTitle">
+                 <property name="text">
+                  <string>Ajouter un fournisseur</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">color:#0B5F66;font-size:28px;font-weight:bold;</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="addPageInfo">
+                 <property name="text">
+                  <string>Formulaire d'ajout d'un nouveau fournisseur</string>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">color:#6B9AA0;font-size:14px;</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="addSupplierCard">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>300</height>
+                  </size>
+                 </property>
+                 <layout class="QVBoxLayout" name="addCardLayout">
+                  <property name="spacing">
+                   <number>0</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>30</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>30</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>30</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>30</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="addSupplierPlaceholder">
+                    <property name="text">
+                     <string>FORMULAIRE FOURNISSEUR
+
+Nom du fournisseur
+
+Type
+
+Contact
+
+Pays
+
+Statut</string>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">color:#0B5F66;font-size:16px;</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <spacer name="sp_page2">
+                 <property name="orientation">
+                  <enum>Qt::Vertical</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>10</width>
+                   <height>10</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </widget>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources />
+ <connections />
+</ui>

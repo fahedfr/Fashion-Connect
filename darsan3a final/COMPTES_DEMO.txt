@@ -1,0 +1,26 @@
+Comptes de démonstration — connexion par identifiant + mot de passe (pas de choix de profil :
+l'application reconnaît le compte et ouvre directement son module).
+
+Identifiant   Mot de passe    Rôle                      Module d'arrivée
+molka         Molka@2026      Responsable Employés      Employés (gère comptes, rôles, droits)
+mariem        Mariem@2026     Responsable Atelier       Produits
+ranyme        Ranyme@2026     Responsable Commande      Commandes
+akrem         Akrem@2026      Responsable Fournisseur   Fournisseurs
+ali           Ali@2026        Responsable Client        Clients (liste, recherche, statistiques, export PDF)
+fahed         Fahed@2026      Responsable Équipement    Équipements
+
+Autres employés de démonstration (rôle Employé, arrivent sur l'accueil) :
+a.trabelsi   Vympy@9924
+r.nasri      Bsrys@8252
+k.hamdi      Vzfvm@9757
+l.bensalah   Cmwbv@3359
+y.ayari      Vzkty@4648
+
+Écran
+-----
+L'application s'ouvre en fenêtre agrandie (boutons réduire / agrandir / fermer ; F11 : plein écran facultatif).
+
+Connexions (compte molka, page Employés, bouton « Connexions »)
+---------------------------------------------------------------
+Pour chaque compte qui s'est connecté : nom, rôle (Responsable de quoi), module, heure de connexion et
+état (En ligne / Déconnecté). Mis à jour toutes les 5 secondes. Fichier : darsan3a_connexions.json.

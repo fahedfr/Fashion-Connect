@@ -1,0 +1,524 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>ClientsWindow</class>
+ <widget class="QMainWindow" name="ClientsWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>820</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dar el san3aa - Gestion des clients</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="styleSheet">
+    <string notr="true">
+QWidget#centralwidget {
+    background-color:#F4FAFA;
+    font-family:"Segoe UI";
+    color:#164F55;
+}
+
+QFrame#sidebar {
+    background-color:#006B70;
+    border:none;
+}
+
+QFrame#topBar {
+    background-color:#FFFFFF;
+    border:none;
+    border-bottom:1px solid #D8EEEE;
+}
+
+QLabel#pageTitle {
+    color:#006B70;
+    font-size:27px;
+    font-weight:bold;
+}
+
+QLabel#pageSubtitle {
+    color:#6D9297;
+    font-size:13px;
+}
+
+QLineEdit#topSearch {
+    background:#F1F9FA;
+    border:1px solid #D6ECEE;
+    border-radius:18px;
+    padding-left:15px;
+    color:#49757A;
+}
+
+QLineEdit#filterSearch,
+QComboBox#filterPoste,
+QComboBox#filterStatut {
+    background:white;
+    border:1px solid #D6E9EB;
+    border-radius:6px;
+    min-height:32px;
+    padding-left:8px;
+    color:#386A70;
+}
+
+QPushButton#addButton {
+    background:#008B88;
+    color:white;
+    border:none;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+QPushButton#addButton:hover {
+    background:#006F70;
+}
+
+QFrame#statCard {
+    background:#E7F8F7;
+    border:1px solid #D6E9EB;
+    border-radius:10px;
+}
+
+QLabel#statTitle {
+    color:#57858A;
+    font-size:11px;
+    font-weight:bold;
+}
+
+QLabel#statValue {
+    color:#006B70;
+    font-size:23px;
+    font-weight:bold;
+}
+
+QFrame#tableCard,
+QFrame#rightCard {
+    background:#FFFFFF;
+    border:1px solid #D6E9EB;
+    border-radius:10px;
+}
+
+QLabel#sectionTitle {
+    color:#006B70;
+    font-size:13px;
+    font-weight:bold;
+}
+
+QTableWidget#employeesTable {
+    background:white;
+    border:none;
+    gridline-color:#E5F0F1;
+    selection-background-color:#E3F4F4;
+    selection-color:#006B70;
+}
+
+QTableWidget#employeesTable QHeaderView::section {
+    background:#EAF7F8;
+    color:#176B72;
+    border:none;
+    border-bottom:1px solid #D5E9EA;
+    padding:7px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+QLabel#emptyLabel {
+    color:#9AB4B7;
+    font-size:12px;
+}
+
+QLabel#logoSubText {
+    color:#FFFFFF;
+    font-size:10px;
+}
+    
+QFrame#cardStat1{background:#E7F8F7;border:1px solid #D6E9EB;border-radius:10px;}
+QFrame#cardStat2{background:#E3F0FA;border:1px solid #D6E3EB;border-radius:10px;}
+QFrame#cardStat3{background:#E8F6EC;border:1px solid #D6EBDD;border-radius:10px;}
+QFrame#cardStat4{background:#F1ECF8;border:1px solid #E1D9EE;border-radius:10px;}
+QLabel#statIcon1,QLabel#statIcon2,QLabel#statIcon3,QLabel#statIcon4{background:white;border-radius:18px;font-size:16px;}
+QLabel#statTitle1,QLabel#statTitle2,QLabel#statTitle3,QLabel#statTitle4{color:#57858A;font-size:11px;font-weight:bold;}
+QLabel#statValue1,QLabel#statValue2,QLabel#statValue3,QLabel#statValue4{color:#006B70;font-size:23px;font-weight:bold;}
+QFrame#cardOffres,QFrame#cardCredit,QFrame#cardStats{background:#FFFFFF;border:1px solid #D6E9EB;border-radius:10px;}
+QLabel#titleList,QLabel#titleOffres,QLabel#titleCredit,QLabel#titleStats{color:#006B70;font-size:13px;font-weight:bold;}
+QLabel#lblTrier{color:#57858A;font-size:12px;}
+QComboBox#cbTri,QComboBox#cbStat{background:white;border:1px solid #D6E9EB;border-radius:6px;min-height:28px;padding-left:8px;color:#386A70;}
+QPushButton#btnOrdre,QPushButton#btnExport,QPushButton#btnVerifier{background:white;color:#008B88;border:1.5px solid #008B88;border-radius:7px;font-weight:bold;font-size:12px;}
+QPushButton#btnOrdre:hover,QPushButton#btnExport:hover,QPushButton#btnVerifier:hover{background:#E4F3F1;}
+QPushButton#btnOffre{background:#FFEBDD;color:#D9640F;border:none;border-radius:7px;font-weight:bold;font-size:11px;padding:4px 10px;}
+QPushButton#btnOffre:hover{background:#FFDDC2;}
+QTableWidget#clientsTable{background:white;border:none;gridline-color:#E5F0F1;font-size:12px;}
+QTableWidget#clientsTable QHeaderView::section{background:#EAF7F8;color:#176B72;border:none;border-bottom:1px solid #D5E9EA;padding:7px;font-size:10px;font-weight:bold;}
+QTableWidget#clientsTable::item{border-bottom:1px solid #EAF1F2;padding-left:4px;color:#164F55;}
+QProgressBar{background:#E3ECEC;border:none;border-radius:4px;max-height:8px;min-height:8px;}
+QToolButton{background:transparent;border:none;border-radius:6px;}
+QToolButton:hover{background:#E3F4F4;}
+</string>
+   </property>
+   <widget class="QLabel" name="pageBackground">
+    <property name="geometry">
+     <rect>
+      <x>190</x>
+      <y>58</y>
+      <width>1090</width>
+      <height>762</height>
+     </rect>
+    </property>
+    <property name="pixmap">
+     <pixmap>:/images/fond.png</pixmap>
+    </property>
+    <property name="scaledContents">
+     <bool>true</bool>
+    </property>
+   </widget>
+   
+   <widget class="QFrame" name="sidebar">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>190</width>
+      <height>820</height>
+     </rect>
+    </property><property name="styleSheet"><string notr="true">QFrame#sidebar{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #075F68,stop:1 #0D8389);border:none;} QPushButton[class="side"]{background:transparent;color:white;border:none;border-radius:8px;text-align:left;padding-left:14px;font-size:14px;} QPushButton[class="side"]:hover{background:#087D82;} QPushButton[class="side"]:checked{background:#15999A;border-left:4px solid #FF751F;}</string></property>
+<widget class="QLabel" name="iconLogo"><property name="geometry"><rect><x>15</x><y>14</y><width>160</width><height>125</height></rect></property><property name="pixmap"><pixmap>:/icons/logo_blanc.png</pixmap></property><property name="scaledContents"><bool>true</bool></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget>
+<widget class="QPushButton" name="btnAccueil">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>160</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Accueil</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_accueil.png</normaloff>:/icons/n_accueil.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnEmployes">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>214</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Employés</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_employes.png</normaloff>:/icons/n_employes.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnProduits">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>268</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Produits</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_produits.png</normaloff>:/icons/n_produits.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnCommandes">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>322</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Commandes</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_commandes.png</normaloff>:/icons/n_commandes.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnClients">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>376</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Clients</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_clients.png</normaloff>:/icons/n_clients.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    <property name="checked"><bool>true</bool></property></widget>
+    <widget class="QPushButton" name="btnFournisseurs">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>430</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Fournisseurs</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_fournisseurs.png</normaloff>:/icons/n_fournisseurs.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btnEquipements">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>484</y>
+       <width>170</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>  Équipements</string>
+     </property>
+     <property name="icon">
+      <iconset>
+       <normaloff>:/icons/n_equipements.png</normaloff>:/icons/n_equipements.png</iconset>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>22</width>
+       <height>22</height>
+      </size>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="autoExclusive">
+      <bool>true</bool>
+     </property>
+     <property name="class" stdset="0">
+      <string>side</string>
+     </property>
+    </widget>
+   <widget class="QLabel" name="iconVague"><property name="geometry"><rect><x>0</x><y>590</y><width>190</width><height>230</height></rect></property><property name="pixmap"><pixmap>:/icons/vague.png</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget>
+</widget>
+
+   
+   
+   <widget class="QFrame" name="topBar">
+    <property name="styleSheet">
+     <string notr="true">
+QPushButton {
+    background:transparent;
+    border:none;
+    color:#164F55;
+    font-size:13px;
+}
+     
+
+QPushButton#profileButton { text-align:left; padding-left:48px; }</string>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>190</x>
+      <y>0</y>
+      <width>1090</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <widget class="QLineEdit" name="topSearch">
+     <property name="geometry">
+      <rect>
+       <x>22</x>
+       <y>12</y>
+       <width>385</width>
+       <height>35</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>Rechercher un employé...</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="notificationButton">
+     <property name="geometry">
+      <rect>
+       <x>900</x>
+       <y>9</y>
+       <width>44</width>
+       <height>44</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string />
+     </property>
+     <widget class="QLabel" name="notificationIcon">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>24</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="pixmap">
+       <pixmap>:/images/notification.png</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QPushButton" name="profileButton">
+     <property name="geometry">
+      <rect>
+       <x>950</x>
+       <y>9</y>
+       <width>120</width>
+       <height>40</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Admin ⌄</string>
+     </property>
+     <widget class="QLabel" name="accountIcon">
+      <property name="geometry">
+       <rect>
+        <x>8</x>
+        <y>5</y>
+        <width>34</width>
+        <height>34</height>
+       </rect>
+      </property>
+      <property name="pixmap">
+       <pixmap>:/images/compte_teal.png</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignCenter</set>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   
+   <widget class="QLabel" name="pageTitle"><property name="geometry"><rect><x>220</x><y>70</y><width>520</width><height>38</height></rect></property><property name="text"><string>👥  Gestion des clients</string></property></widget><widget class="QLabel" name="pageSubtitle"><property name="geometry"><rect><x>222</x><y>110</y><width>640</width><height>22</height></rect></property><property name="text"><string>Gérez vos clients : ajoutez, modifiez et consultez leurs informations.</string></property></widget><widget class="QFrame" name="cardStat1"><property name="geometry"><rect><x>215</x><y>142</y><width>153</width><height>80</height></rect></property><widget class="QLabel" name="statIcon1"><property name="geometry"><rect><x>10</x><y>22</y><width>36</width><height>36</height></rect></property><property name="text"><string>👤</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget><widget class="QLabel" name="statTitle1"><property name="geometry"><rect><x>54</x><y>16</y><width>96</width><height>18</height></rect></property><property name="text"><string>Total des clients</string></property></widget><widget class="QLabel" name="lblTotal"><property name="geometry"><rect><x>54</x><y>36</y><width>90</width><height>32</height></rect></property><property name="text"><string>0</string></property><property name="styleSheet"><string notr="true">color:#006B70;font-size:23px;font-weight:bold;</string></property></widget></widget><widget class="QFrame" name="cardStat2"><property name="geometry"><rect><x>379</x><y>142</y><width>153</width><height>80</height></rect></property><widget class="QLabel" name="statIcon2"><property name="geometry"><rect><x>10</x><y>22</y><width>36</width><height>36</height></rect></property><property name="text"><string>＋</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget><widget class="QLabel" name="statTitle2"><property name="geometry"><rect><x>54</x><y>16</y><width>96</width><height>18</height></rect></property><property name="text"><string>Nouveaux clients</string></property></widget><widget class="QLabel" name="lblNouveaux"><property name="geometry"><rect><x>54</x><y>36</y><width>90</width><height>32</height></rect></property><property name="text"><string>0</string></property><property name="styleSheet"><string notr="true">color:#006B70;font-size:23px;font-weight:bold;</string></property></widget></widget><widget class="QFrame" name="cardStat3"><property name="geometry"><rect><x>543</x><y>142</y><width>153</width><height>80</height></rect></property><widget class="QLabel" name="statIcon3"><property name="geometry"><rect><x>10</x><y>22</y><width>36</width><height>36</height></rect></property><property name="text"><string>✔</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget><widget class="QLabel" name="statTitle3"><property name="geometry"><rect><x>54</x><y>16</y><width>96</width><height>18</height></rect></property><property name="text"><string>Clients actifs</string></property></widget><widget class="QLabel" name="lblActifs"><property name="geometry"><rect><x>54</x><y>36</y><width>90</width><height>32</height></rect></property><property name="text"><string>0</string></property><property name="styleSheet"><string notr="true">color:#006B70;font-size:23px;font-weight:bold;</string></property></widget></widget><widget class="QFrame" name="cardStat4"><property name="geometry"><rect><x>707</x><y>142</y><width>153</width><height>80</height></rect></property><widget class="QLabel" name="statIcon4"><property name="geometry"><rect><x>10</x><y>22</y><width>36</width><height>36</height></rect></property><property name="text"><string>⏸</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget><widget class="QLabel" name="statTitle4"><property name="geometry"><rect><x>54</x><y>16</y><width>96</width><height>18</height></rect></property><property name="text"><string>Clients inactifs</string></property></widget><widget class="QLabel" name="lblInactifs"><property name="geometry"><rect><x>54</x><y>36</y><width>90</width><height>32</height></rect></property><property name="text"><string>0</string></property><property name="styleSheet"><string notr="true">color:#006B70;font-size:23px;font-weight:bold;</string></property></widget></widget><widget class="QLineEdit" name="filterSearch"><property name="geometry"><rect><x>215</x><y>236</y><width>300</width><height>38</height></rect></property><property name="placeholderText"><string>Rechercher par nom, email, téléphone, ville...</string></property></widget><widget class="QComboBox" name="filterStatut"><property name="geometry"><rect><x>525</x><y>236</y><width>140</width><height>38</height></rect></property><item><property name="text"><string>Tous les clients</string></property></item><item><property name="text"><string>Actif</string></property></item><item><property name="text"><string>Inactif</string></property></item></widget><widget class="QPushButton" name="addButton"><property name="geometry"><rect><x>675</x><y>236</y><width>185</width><height>38</height></rect></property><property name="text"><string>＋  Ajouter un client</string></property></widget><widget class="QFrame" name="tableCard"><property name="geometry"><rect><x>215</x><y>288</y><width>645</width><height>517</height></rect></property><widget class="QLabel" name="titleList"><property name="geometry"><rect><x>18</x><y>14</y><width>170</width><height>22</height></rect></property><property name="text"><string>▣  Liste des clients</string></property></widget><widget class="QLabel" name="lblTrier"><property name="geometry"><rect><x>196</x><y>14</y><width>62</width><height>22</height></rect></property><property name="text"><string>Trier par :</string></property></widget><widget class="QComboBox" name="cbTri"><property name="geometry"><rect><x>260</x><y>9</y><width>112</width><height>32</height></rect></property></widget><widget class="QPushButton" name="btnOrdre"><property name="geometry"><rect><x>378</x><y>9</y><width>120</width><height>32</height></rect></property><property name="text"><string>↑ Croissant</string></property></widget><widget class="QPushButton" name="btnExport"><property name="geometry"><rect><x>503</x><y>9</y><width>130</width><height>32</height></rect></property><property name="text"><string>↓ Exporter PDF</string></property></widget><widget class="QTableWidget" name="clientsTable"><property name="geometry"><rect><x>10</x><y>48</y><width>625</width><height>428</height></rect></property></widget><widget class="QLabel" name="emptyLabel"><property name="geometry"><rect><x>18</x><y>484</y><width>420</width><height>25</height></rect></property><property name="text"><string>Affichage de 0 client</string></property></widget></widget><widget class="QFrame" name="cardOffres"><property name="geometry"><rect><x>875</x><y>74</y><width>390</width><height>180</height></rect></property><widget class="QLabel" name="titleOffres"><property name="geometry"><rect><x>16</x><y>10</y><width>350</width><height>24</height></rect></property><property name="text"><string>🎂  Anniversaires &amp; offres</string></property></widget><widget class="QWidget" name="wOffres"><property name="geometry"><rect><x>16</x><y>42</y><width>358</width><height>132</height></rect></property><layout class="QVBoxLayout" name="lyOffres"><property name="spacing"><number>0</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property></layout></widget></widget><widget class="QFrame" name="cardCredit"><property name="geometry"><rect><x>875</x><y>264</y><width>390</width><height>300</height></rect></property><widget class="QLabel" name="titleCredit"><property name="geometry"><rect><x>16</x><y>10</y><width>350</width><height>24</height></rect></property><property name="text"><string>💳  Plafond de crédit</string></property></widget><widget class="QWidget" name="wCredit"><property name="geometry"><rect><x>16</x><y>40</y><width>358</width><height>206</height></rect></property><layout class="QVBoxLayout" name="lyCredit"><property name="spacing"><number>0</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property></layout></widget><widget class="QPushButton" name="btnVerifier"><property name="geometry"><rect><x>16</x><y>252</y><width>358</width><height>36</height></rect></property><property name="text"><string>Vérifier une commande à crédit</string></property></widget></widget><widget class="QFrame" name="cardStats"><property name="geometry"><rect><x>875</x><y>574</y><width>390</width><height>231</height></rect></property><widget class="QLabel" name="titleStats"><property name="geometry"><rect><x>16</x><y>10</y><width>350</width><height>24</height></rect></property><property name="text"><string>📊  Statistiques clients</string></property></widget><widget class="QComboBox" name="cbStat"><property name="geometry"><rect><x>16</x><y>40</y><width>358</width><height>32</height></rect></property></widget><widget class="QWidget" name="wStats"><property name="geometry"><rect><x>16</x><y>80</y><width>358</width><height>141</height></rect></property><layout class="QVBoxLayout" name="lyStats"><property name="spacing"><number>0</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property></layout></widget></widget></widget>
+  <widget class="QStatusBar" name="statusbar" />
+ </widget>
+ <resources />
+ <connections />
+</ui>
