@@ -1,0 +1,3513 @@
+# Dictionnaire français -> anglais de l'application Dar el San3aa (module langue/)
+# Une ligne = « texte français <TAB> traduction anglaise ». Les lignes qui commencent par # sont ignorées.
+# Majuscules / minuscules et ponctuation de début et de fin ne comptent pas.
+# Pour corriger ou ajouter une traduction : modifier ce fichier, puis recompiler (il est dans resources.qrc).
+
+! Pour l'occasion, profitez de	! For the occasion, enjoy
+! Votre bon de commande est signé, la boutique a été prévenue	! Your purchase order is signed, the shop has been notified
+! Votre commande est confirmée, nous la préparons	! Your order is confirmed, we are preparing it
+! Votre réception est confirmée, la boutique a été prévenue	! Your delivery is confirmed, the shop has been notified
+% ce mois	% this month
+% de l'image	% of the image
+% de la hauteur	% of the height
+% de remise	% discount
+% de remise sur ses commandes ce mois-ci · cliquer pour lui envoyer un SMS de vœux	% discount on their orders this month · click to send them a greeting SMS
+% des clients	% of clients
+% du parc	% of the fleet
+% du plafond utilisé	% of the limit used
+% du plafond utilisé : plafond dépassé, les commandes à crédit seront bloquées	% of the limit used: limit exceeded, credit orders will be blocked
+% du total	% of the total
+% proposée	% proposed
+%) et le timbre fiscal	%) and the tax stamp
+0 % du parc	0 % of the fleet
+0 % du plafond utilisé	0 % of the limit used
+0 ce mois	0 this month
+0 sous cadenas	0 locked
+0% des clients	0% of clients
+1 ce mois	1 this month
+12 ventes	12 sales
+14 ventes	14 sales
+18 ventes	18 sales
+2 ce mois	2 this month
+23 ventes	23 sales
+24 ventes	24 sales
+27 ventes	27 sales
+30 derniers jours	Last 30 days
+32 ventes	32 sales
+50 caractères maximum	50 characters maximum
+6 tailles vérifiées	6 sizes checked
+8 chiffres	8 digits
+8 chiffres (ex: 09876543	8 digits (e.g. 09876543
+8 chiffres (ex: 22123456	8 digits (e.g. 22123456
+9 ventes	9 sales
+999 pièces maximum par taille	999 pieces maximum per size
+a confirmé	confirmed
+a déjà	already has
+a ete annulee. Contactez-nous pour toute question	has been cancelled. Contact us with any question
+a ete livree. Merci pour votre confiance !	has been delivered. Thank you for your trust!
+a ete modifiee : total	has been modified: total
+a refusé le devis	refused the quote
+a reçu la demande : en attente de sa réponse	received the request: waiting for their answer
+a reçu le devis : en attente de sa réponse	received the quote: waiting for their answer
+a reçu sa facture signée	received their signed invoice
+a signé sur son téléphone · commande livrée	signed on their phone · order delivered
+a téléversé son cachet et sa signature · commande confirmée	uploaded their stamp and signature · order confirmed
+a été	has been
+a été ajouté à la liste	has been added to the list
+a été donné à une autre commande	has been given to another order
+a été enregistré avec succès dans Oracle	has been saved successfully in Oracle
+a été modifiée (livraison le	has been modified (delivery on
+a été modifiée avec succès dans Oracle	has been modified successfully in Oracle
+a été prévenu(e) par e-mail	has been notified by e-mail
+a été prévenu(e) par SMS	has been notified by SMS
+a été réinitialisé avec succès dans Oracle !	has been reset successfully in Oracle!
+abaya	abaya
+Absence de la clé (fichier cle_sms.txt vide ou absent	Missing key (file cle_sms.txt empty or missing
+Absences constatées	Recorded absences
+Absent	Absent
+Absents & Congés	Absent & On leave
+Absents aujourd'hui	Absent today
+accepte la demande	accepts the request
+accepter	accept
+Accepter la commande	Accept the order
+accepté	accepted
+Acceptée	Accepted
+acceptée : bon de commande	accepted: purchase order
+Acceptée par le fournisseur	Accepted by the supplier
+Accessoire	Accessory
+Accessoires	Accessories
+Accueil	Home
+Accès aux modules	Module access
+Accès rapide	Quick access
+Accès refusé	Access denied
+Accès à l'application	Access to the application
+Achat	Purchase
+achat envoyé au fournisseur	purchase sent to the supplier
+Achat et maintenance	Purchase and maintenance
+Achat introuvable	Purchase not found
+Achats	Purchases
+Achats aux fournisseurs	Supplier purchases
+Achats en cours	Purchases in progress
+achete	bought
+Acheteur	Buyer
+Actif	Active
+Actif synchronisé avec Oracle	Active, synchronized with Oracle
+Actifs / Présents	Active / Present
+Actions	Actions
+Actions rapides	Quick actions
+Activer l'adresse Internet	Enable the Internet address
+Activité récente	Recent activity
+actuel	current
+Actuellement au travail	Currently at work
+Admin	Admin
+Administrateur	Administrator
+Adresse	Address
+Adresse : livraison pas encore affectée	Address: delivery not assigned yet
+Adresse complète (ex: Tunis	Full address (e.g. Tunis
+Adresse de livraison	Delivery address
+Adresse de résidence	Home address
+Adresse e-mail invalide : «	Invalid e-mail address: «
+Adresse Internet	Internet address
+Affecter l'employé	Assign the employee
+affecté(e) à	assigned to
+Affichage de	Showing
+Affichage de 0 client	Showing 0 clients
+Affichage de 0 à 0 sur 0 employés	Showing 0 to 0 of 0 employees
+Affichage de 0 équipement	Showing 0 equipment
+Affichage de 1 à 10 sur 48 commandes	Showing 1 to 10 of 48 orders
+Affichage de 1 à 12 sur 12 fournisseurs	Showing 1 to 12 of 12 suppliers
+Affichage de 5 articles	Showing 5 items
+Afficher / masquer le mot de passe	Show / hide the password
+Afficher la fiche complète	Show the full record
+Afficher le code	Show the code
+Afficher le mot de passe	Show the password
+Afficher les commandes passées à partir de cette date	Show orders placed from this date
+Afficher seulement les commandes «	Show only the orders «
+Afficher toutes les commandes	Show all orders
+Afficher à nouveau les commandes livrées / annulées	Show delivered / cancelled orders again
+affut	sharpen
+aide	help
+Aiguille	Needle
+Aiguille droite	Right needle
+Aiguille gauche	Left needle
+Aiguilles	Needles
+aiguis	sharpen
+Aiguiseur	Sharpener
+Aiguiseurs	Sharpeners
+Aisance ajoutée	Added ease
+Ajout	Added
+Ajout échoué (email déjà utilisé ?	Add failed (e-mail already used?
+Ajoute ce modèle et ses pièces au catalogue	Adds this model and its parts to the catalogue
+Ajouter	Add
+Ajouter l'équipement	Add the equipment
+Ajouter la couleur	Add the colour
+Ajouter la TVA	Add VAT
+Ajouter un article	Add an item
+Ajouter un employé	Add an employee
+Ajouter un fournisseur	Add a supplier
+Ajouter un produit	Add a product
+Ajouter une couleur	Add a colour
+Ajouter une dimension	Add a dimension
+Ajouter une pièce	Add a part
+Ajoutez au moins un article au devis	Add at least one item to the quote
+Ajoutez au moins un article à la demande d'achat	Add at least one item to the purchase request
+Ajoutez au moins un produit à la commande	Add at least one product to the order
+Ajoutez d'abord les pièces de la machine	First add the machine's parts
+Ajoutez d'abord un article (onglet « Articles achetés »	First add an item (tab « Purchased items »
+Ajoutez la photo de l'article dans une seule couleur, puis les autres couleurs	Add the item photo in one colour, then the other colours
+Ajoutez ou supprimez des pièces si besoin	Add or remove parts if needed
+Ajouté depuis l'atelier	Added from the workshop
+ajoutés à la commande · d'autres ordres sont encore à l'atelier	added to the order · other orders are still at the workshop
+alerte	alert
+Alertes de stock	Stock alerts
+alpaga	alpaca
+ancien	old
+anniv	birthday
+anniversaire	birthday
+Anniversaire de	Birthday of
+Anniversaire du client	Client's birthday
+Anniversaires et offres	Birthdays and offers
+annul	cancel
+Annulation impossible	Cancellation impossible
+annule	cancelled
+annulee	cancelled
+Annuler	Cancel
+Annuler la commande	Cancel the order
+Annuler la suppression	Undo the deletion
+Annulez la commande avant de la supprimer	Cancel the order before deleting it
+Annulé	Cancelled
+Annulée	Cancelled
+Annulées	Cancelled
+Année dernière	Last year
+Août	August
+apercu	preview
+Aperçu	Preview
+Aperçu de la machine	Machine preview
+Aperçu du catalogue, nombre d'exemplaires et format : PDF, PNG ou imprimante	Catalogue preview, number of copies and format: PDF, PNG or printer
+Aperçu du catalogue, nombre d'exemplaires, PDF / PNG / imprimante	Catalogue preview, number of copies, PDF / PNG / printer
+aperçu IA	AI preview
+aperçu, PDF / PNG / imprimante, envoi par e-mail	preview, PDF / PNG / printer, send by e-mail
+Apprentissage	Learning
+Après la confirmation du devis	After the quote is confirmed
+Après la fabrication	After manufacturing
+après la période	after the period
+Après la réception	After reception
+Après la réception par le client	After reception by the client
+Argent	Silver
+ariana	Ariana
+Article	Item
+Article du stock non créé	Stock item not created
+Article introuvable	Item not found
+Article n°	Item no.
+Article supprimé	Item deleted
+Article très demandé	Item in high demand
+article(s) entré(s) dans le stock · facture	item(s) added to stock · invoice
+article(s) similaire(s) en base	similar item(s) in the database
+Articles	Items
+Articles achetés	Purchased items
+Articles affichés (filtres actuels	Items shown (current filters
+Articles disponibles (en stock	Available items (in stock
+Articles du devis	Quote items
+Articles en stock	Items in stock
+Articles les plus vendus	Best-selling items
+Articles à commander	Items to order
+Atelier	Workshop
+Atelier : %s	Workshop: %s
+ATELIER DE CONFECTION	CLOTHING WORKSHOP
+Atelier de confection — vente en gros	Clothing workshop — wholesale
+attend en préparation depuis	waiting in preparation since
+attend encore la fabrication	still waiting for manufacturing
+attente	waiting
+au fournisseur sera reçu (module Stock	to the supplier is received (Stock module
+Au rythme de vente des 30 derniers jours : date à laquelle le stock sera épuisé	At the sales pace of the last 30 days: date when the stock will run out
+au total	in total
+Aucun	None
+Aucun achat : « Nouvelle demande d'achat » pour commencer	No purchases: « New purchase request » to start
+Aucun achat ne correspond à la recherche	No purchase matches the search
+Aucun anniversaire dans les 30 prochains jours	No birthdays in the next 30 days
+Aucun article	No items
+Aucun article dans ce devis	No items in this quote
+Aucun compte employé ne correspond à cet identifiant avec cet email ou ce numéro de téléphone	No employee account matches this login with this e-mail or phone number
+Aucun devis dans ce filtre	No quotes in this filter
+Aucun devis pour le moment : « + Nouveau devis » pour commencer	No quotes yet: « + New quote » to start
+Aucun employé dans la base : impossible de choisir un technicien	No employees in the database: cannot choose a technician
+Aucun employé de l'atelier dans la base	No workshop employees in the database
+Aucun employé enregistré	No employees registered
+Aucun employé enregistré dans la base Oracle	No employees registered in the Oracle database
+Aucun employé trouvé dans la base Oracle	No employees found in the Oracle database
+Aucun fichier reçu	No file received
+Aucun fournisseur	No supplier
+Aucun fournisseur évalué pour le moment	No supplier rated yet
+aucun livreur dans cette ville : le moins chargé	no delivery person in this city: the least busy one
+Aucun paquet ne correspond à votre recherche ou à vos filtres	No package matches your search or filters
+Aucun paquet pour le moment	No packages yet
+Aucun paquet à afficher	No packages to show
+Aucun produit : ajoutez d'abord des articles (page Produits	No products: first add items (Products page
+Aucun produit : ajoutez d'abord un article (page Produits	No products: first add an item (Products page
+Aucun produit ne correspond à la recherche ou au filtre	No product matches the search or filter
+aucun responsable	no manager
+Aucun texte trouvé dans l'image	No text found in the image
+Aucun équipement ne porte cet identifiant	No equipment has this ID
+Aucune	None
+Aucune activité pour le moment	No activity yet
+aucune autre livraison ce jour-là	no other delivery that day
+Aucune commande	No orders
+aucune commande en cours	no order in progress
+Aucune commande enregistrée	No orders saved
+Aucune commande pour ce client	No orders for this client
+Aucune commande pour le moment	No orders yet
+Aucune commande supprimée	No deleted orders
+Aucune demande ne correspond à la recherche ou au filtre	No request matches the search or filter
+Aucune demande pour l'instant. Dans la page Produits, ouvrez un article puis	No requests yet. On the Products page, open an item then
+Aucune description	No description
+Aucune donnée	No data
+Aucune image	No image
+Aucune maintenance prévue	No maintenance planned
+Aucune matière à vérifier	No material to check
+Aucune note	No rating
+Aucune nouvelle notification	No new notifications
+Aucune pièce : cliquez sur « + Ajouter une pièce »	No parts: click « + Add a part »
+Aucune pièce choisie	No part chosen
+Aucune statistique disponible	No statistics available
+Aucune vente	No sales
+Aucune vente : « + Nouveau devis » pour commencer	No sales: « + New quote » to start
+Aucune vente enregistrée dans les commandes	No sales saved in the orders
+Aucune vente ne correspond à la recherche	No sale matches the search
+Aucune vente pour le moment	No sales yet
+Aucune vente terminée pour l'instant	No completed sales yet
+Aucune évaluation	No rating
+Aujourd'hui	Today
+aura fini	will have finished
+Automatique (IA	Automatic (AI
+Automatique (IA) : à définir	Automatic (AI): to be defined
+automatiquement	automatically
+automatiquement après l'ajout	automatically after adding
+Automne	Autumn
+Automne (2	Autumn (2
+Autoriser le pare-feu	Allow through the firewall
+Autre	Other
+Autre couleur…	Other colour…
+autre(s) article(s	other item(s
+autre(s) livraison(s) ce jour-là	other delivery(ies) that day
+autre(s) produit(s	other product(s
+Autres	Others
+autres couleurs au maximum	other colours at most
+avant	before
+avant remise	before discount
+avec	with
+avec le stock de chaque couleur. Cliquez sur « Modifier », vérifiez le stock et	with the stock of each colour. Click « Edit », check the stock and
+avec soin	with care
+avis	reviews
+Avril	April
+Avril 2025	April 2025
+Base	Database
+Base de données	Database
+Base non connectée	Database not connected
+Beige	Beige
+beja	Beja
+ben arous	Ben Arous
+Besoin	Need
+besoin, puis « Valider cette taille »	if needed, then « Validate this size »
+Besoins de stock par couleur	Stock needs by colour
+biceps	biceps
+bientot	soon
+Bientôt à changer · encore	To change soon · still
+Bienvenue !	Welcome!
+bizerte	Bizerte
+Blanc	White
+blazer	blazer
+Bleu	Blue
+Bleu marine	Navy blue
+Bloquer «	Block «
+Bloquée par	Blocked by
+blouse	blouse
+blouson	jacket
+bobine	spool
+body	bodysuit
+BON DE COMMANDE	PURCHASE ORDER
+Bon de commande (PDF	Purchase order (PDF
+Bon de commande : cachet et signature	Purchase order: stamp and signature
+Bon de commande : merci de livrer les quantités indiquées et de joindre ce numéro	Purchase order: please deliver the quantities shown and attach this number
+Bon de commande A4 (PDF) avec le QR code de suivi et le cachet du client : celui qui est envoyé par e-mail	A4 purchase order (PDF) with the tracking QR code and the client's stamp: the one sent by e-mail
+Bon de commande BC	Purchase order BC
+Bon de commande enregistré	Purchase order saved
+Bon de commande signé	Purchase order signed
+Bon de commande signé par	Purchase order signed by
+Bon de commande signé par le client : la commande est confirmée	Purchase order signed by the client: the order is confirmed
+Bon de livraison	Delivery note
+Bon de livraison (PDF	Delivery note (PDF
+Bon de livraison A4 (PDF) avec QR code de suivi et signature du client	A4 delivery note (PDF) with tracking QR code and client signature
+Bon de livraison enregistré	Delivery note saved
+Bon de livraison prêt	Delivery note ready
+Bon de livraison signé par	Delivery note signed by
+Bon de réception	Goods received note
+Bon de réception : marchandise contrôlée et entrée dans le stock de Dar el san3aa	Goods received note: goods checked and added to Dar el San3aa stock
+Bon pour accord	Approved
+Bon état · encore	Good condition · still
+Bonjour	Hello
+Bordeaux	Burgundy
+Boucleur	Looper
+Boucleur de chaînette	Chain-stitch looper
+Boucleur inférieur	Lower looper
+Boucleur supérieur	Upper looper
+Bouton	Button
+Boutonnière automatique	Automatic buttonhole
+Boutons	Buttons
+bras	arm
+Bras collés au corps : leur largeur est retirée (≈ 28 %	Arms against the body: their width is removed (≈ 28 %
+Bretelles fines en haut : robe sans manches	Thin straps at the top: sleeveless dress
+Brodeuse	Embroidery machine
+Brodeuse 10 aiguilles	10-needle embroidery machine
+Brodeuse 6 aiguilles	6-needle embroidery machine
+Brodeuse industrielle 12 aiguilles	12-needle industrial embroidery machine
+Brodeuse industrielle 15 aiguilles	15-needle industrial embroidery machine
+Bronze	Bronze
+Brouillon	Draft
+Brouillon : à compléter puis envoyer	Draft: to complete then send
+Brouillon : à compléter puis envoyer au client	Draft: to complete then send to the client
+Brouillons	Drafts
+burnous	burnous
+Bénéfice	Profit
+c'est	it's
+C'est l'anniversaire de	It's the birthday of
+c'est un atelier	it's a workshop
+cable	cable
+cachemire	cashmere
+Cacher le code	Hide the code
+Cacher les commandes livrées / annulées	Hide delivered / cancelled orders
+Cachet de Dar el san3aa	Dar el san3aa stamp
+Cachet et signature	Stamp and signature
+cachet et signature du client	client's stamp and signature
+cachet et signature téléversés	stamp and signature uploaded
+Cadenas	Locks
+Cadre	Frame
+Cadre de broderie	Embroidery frame
+Cadres	Frames
+Cadres & Admin	Managers & Admin
+caftan	kaftan
+caftans	kaftans
+Calculé sur	Calculated on
+calculée par l'IA	calculated by the AI
+camion	truck
+Canette	Bobbin
+Canette droite	Right bobbin
+Canette gauche	Left bobbin
+cardigan	cardigan
+carrure	shoulder width
+Carrure dos	Back shoulder width
+carte	map
+carthage	Carthage
+Catalogue	Catalogue
+Catalogue classé par saison, tendances de vente et essayage virtuel par IA	Catalogue sorted by season, sales trends and AI virtual try-on
+Catalogue des produits	Product catalogue
+Catalogue disponible	Catalogue available
+Catalogue et niveaux de stock	Catalogue and stock levels
+categorie	category
+Catégorie	Category
+Catégorie contractuelle	Contract category
+Ce bon de commande est déjà signé	This purchase order is already signed
+Ce CIN est déjà utilisé par un autre employé	This ID card number is already used by another employee
+Ce devis a été refusé : faites un nouveau devis	This quote was refused: make a new quote
+Ce devis a été refusé. Contactez-nous si vous changez d'avis	This quote was refused. Contact us if you change your mind
+Ce devis est	This quote is
+Ce devis est déjà confirmé (commande	This quote is already confirmed (order
+Ce devis est valable jusqu'au	This quote is valid until
+Ce devis n'a aucun article	This quote has no items
+Ce devis n'est plus valable depuis le	This quote has not been valid since
+Ce devis n'existe plus	This quote no longer exists
+Ce devis n'existe plus. Contactez Dar el San3aa	This quote no longer exists. Contact Dar el San3aa
+Ce fichier n'est pas une image valide	This file is not a valid image
+Ce fournisseur n'a pas d'adresse e-mail dans sa fiche (module Fournisseurs, champ Contact	This supplier has no e-mail address in their record (Suppliers module, Contact field
+Ce fournisseur n'existe plus dans la liste	This supplier no longer exists in the list
+Ce modèle existe déjà dans le catalogue	This model already exists in the catalogue
+Ce mois	This month
+Ce produit n'existe plus	This product no longer exists
+Ce tissu est utilisé dans la fiche d'un produit (module Atelier) : changez d'abord la fiche	This fabric is used in a product sheet (Workshop module): change the sheet first
+ceinture	belt
+Centrale vapeur	Steam generator
+Centrale vapeur industrielle	Industrial steam generator
+certains Wi-Fi publics ou d'école bloquent quand même les échanges entre appareils : utilisez alors l'adresse Internet	some public or school Wi-Fi networks still block exchanges between devices: then use the Internet address
+Ces quantités entrent dans le	These quantities go into the
+ces tailles n'ont pas encore de fiche	these sizes don't have a sheet yet
+Cet article est très demandé	This item is in high demand
+Cet email est déjà utilisé par un autre employé	This e-mail is already used by another employee
+Cet entretien est déjà fait	This maintenance is already done
+Cet entretien n'existe plus ou est déjà fait	This maintenance no longer exists or is already done
+Cet identifiant de connexion est déjà utilisé	This login ID is already used
+Cet identifiant est déjà utilisé	This ID is already used
+Cette action supprimera également son historique de présence associé	This action will also delete their attendance history
+Cette adresse email est déjà utilisée	This e-mail address is already used
+Cette année	This year
+cette commande	this order
+Cette commande a été annulée	This order has been cancelled
+Cette commande a été refusée	This order has been refused
+Cette commande annulée est déjà payée : choisissez le paiement « Remboursé »	This cancelled order is already paid: choose the « Refunded » payment
+Cette commande est annulée : le bon de commande ne peut plus être signé	This order is cancelled: the purchase order can no longer be signed
+Cette commande est déjà marquée comme livrée	This order is already marked as delivered
+Cette commande est déjà «	This order is already «
+Cette commande est expédiée : ses produits ne changent plus	This order is shipped: its products no longer change
+Cette commande n'est plus dans la corbeille	This order is no longer in the bin
+Cette commande n'existe plus	This order no longer exists
+Cette couleur est déjà dans la liste	This colour is already in the list
+Cette couleur n'a pas de photo : l'IA a recoloré la photo d'origine	This colour has no photo: the AI recoloured the original photo
+Cette demande a été refusée	This request has been refused
+Cette demande d'achat n'existe plus. Contactez Dar el San3aa	This purchase request no longer exists. Contact Dar el San3aa
+Cette demande est déjà acceptée par le fournisseur	This request is already accepted by the supplier
+Cette demande est déjà envoyée au fournisseur : elle ne peut plus être modifiée	This request is already sent to the supplier: it can no longer be modified
+Cette demande est déjà prête : ses paquets sont dans le stock	This request is already ready: its packages are in stock
+Cette demande est en cours de fabrication : terminez-la (Prête) avant de la supprimer	This request is being manufactured: finish it (Ready) before deleting it
+Cette demande n'existe plus	This request no longer exists
+Cette image ne ressemble pas à un cachet / une signature sur papier	This image doesn't look like a stamp / signature on paper
+Cette machine a déjà une pièce «	This machine already has a part «
+Cette machine est déjà sous cadenas	This machine is already locked
+Cette machine n'existe plus	This machine no longer exists
+Cette pièce n'existe plus	This part no longer exists
+Cette semaine	This week
+chaleur	warmth
+Champ obligatoire	Required field
+Champs obligatoires	Required fields
+Champs requis	Required fields
+changée le	changed on
+Changée à chaque entretien	Changed at each maintenance
+changées à chaque entretien sont remises à neuf	changed at each maintenance are refurbished
+Chaque commande	Each order
+chaque couleur	each colour
+Chaque couleur disponible doit avoir un nom (22 caractères maximum	Each available colour must have a name (22 characters maximum
+Chaque couleur est complétée jusqu'à ce nombre de paquets en stock	Each colour is topped up to this number of packages in stock
+Chaque couleur garde son prix d'une pièce et la composition de son paquet	Each colour keeps its price per piece and its package composition
+Chaque employé fait vivre notre savoir-faire	Each employee keeps our know-how alive
+Chaque fil compte	Every thread counts
+Chaque fil, chaque point, chaque détail	Every thread, every stitch, every detail
+Chaque pièce	Each piece
+chaque pièce aussi	each piece too
+chaudiere	boiler
+Chaudière (détartrage)	Boiler (descaling)
+Chemise	Shirt
+Chemise · Coton	Shirt · Cotton
+chez	at
+chez le fournisseur : attendez sa réception (module Stock	at the supplier: wait for its reception (Stock module
+chez les fournisseurs	at the suppliers
+chiffre	figure
+Chiffre d'achats	Purchase total
+Chiffre d'achats : aujourd'hui, semaine, mois, année (comparaisons	Purchase total: today, week, month, year (comparisons
+Chiffre d'achats par mois	Purchases per month
+Chiffre d'affaires	Revenue
+Chiffre d'affaires (x 100 DT	Revenue (x 100 DT
+Chiffre d'affaires : aujourd'hui, semaine, mois, année (comparaisons	Revenue: today, week, month, year (comparisons
+chiffre d'affaires et achats par mois (l'écart = bénéfice	revenue and purchases per month (the difference = profit
+Chiffre d'affaires par mois	Revenue per month
+Chiffre d'affaires, achats et bénéfice	Revenue, purchases and profit
+chiffres pour	figures for
+Chiffres réels Oracle : effectifs, présences, départs et masse salariale	Real Oracle figures: headcount, attendance, departures and payroll
+Chine	China
+Choisi automatiquement	Chosen automatically
+Choisi automatiquement selon la ville de livraison	Chosen automatically by delivery city
+Choisi tout seul : même matière et même couleur que la demande	Chosen automatically: same material and same colour as the request
+choisir l'imprimante	choose the printer
+Choisir un article…	Choose an item…
+Choisir un client	Choose a client
+Choisir un fournisseur…	Choose a supplier…
+Choisir un livreur	Choose a delivery person
+Choisir un produit	Choose a product
+Choisir une image	Choose an image
+Choisir…	Choose…
+Choisissez l'article : couleurs, paquets, date de livraison et priorité se règlent	Choose the item: colours, packages, delivery date and priority are set
+Choisissez l'article de chaque ligne	Choose the item for each line
+Choisissez l'article de chaque ligne (ou retirez la ligne vide	Choose the item for each line (or remove the empty line
+Choisissez l'article à commander	Choose the item to order
+Choisissez l'unité (m, pièce, bobine, kg	Choose the unit (m, piece, spool, kg
+Choisissez la couleur	Choose the colour
+Choisissez le client : ses coordonnées se remplissent seules. Ajoutez les articles	Choose the client: their details fill in automatically. Add the items
+Choisissez le client de la commande	Choose the client for the order
+Choisissez le client du devis	Choose the client for the quote
+Choisissez le client, les produits (module Produits) et la livraison	Choose the client, the products (Products module) and the delivery
+Choisissez le fournisseur	Choose the supplier
+Choisissez le fournisseur : son e-mail se remplit seul. Ajoutez les articles, la remise	Choose the supplier: their e-mail fills in automatically. Add the items, the discount
+Choisissez le livreur	Choose the delivery person
+Choisissez le produit de chaque ligne	Choose the product for each line
+Choisissez le produit de chaque ligne (ou retirez la ligne vide	Choose the product for each line (or remove the empty line
+Choisissez le produit à fabriquer	Choose the product to manufacture
+Choisissez le type de l'article	Choose the item type
+Choisissez un autre paiement ou réduisez la commande	Choose another payment or reduce the order
+Choisissez un modèle	Choose a model
+Choisissez un produit	Choose a product
+Choisissez une couleur : l'IA montre l'article dans cette couleur	Choose a colour: the AI shows the item in this colour
+Choisissez une couleur dans la palette ou tapez son code	Choose a colour in the palette or type its code
+Choisissez une image (PNG, JPG, BMP	Choose an image (PNG, JPG, BMP
+Choisissez une photo	Choose a photo
+Choisissez-le dans la liste (ou ajoutez-le dans le module Clients	Choose it in the list (or add it in the Clients module
+cible	target
+CIN / Badge	ID card / Badge
+CIN / Badge (8 chiffres	ID card / Badge (8 digits
+CIN existant	Existing ID card
+CIN invalide	Invalid ID card
+cinq	five
+clair	light
+Classeur Excel (*.xlsx	Excel workbook (*.xlsx
+Clic droit sur l'icône → Quitter pour la fermer	Right-click the icon → Quit to close it
+Client	Client
+Client déjà connu	Client already known
+Client inactif	Inactive client
+Client introuvable	Client not found
+cliente	client
+Clients	Clients
+Clients actifs	Active clients
+Clients inactifs	Inactive clients
+Cliquer pour appliquer cette composition	Click to apply this composition
+Cliquez pour envoyer l'ordre de fabrication à l'atelier	Click to send the manufacturing order to the workshop
+cliquez pour lancer la fabrication	click to start manufacturing
+Cliquez pour voir et marquer payée	Click to view and mark as paid
+Cliquez pour voir les statistiques	Click to see the statistics
+Cliquez pour voir, imprimer ou envoyer	Click to view, print or send
+Cliquez sur OK pour continuer	Click OK to continue
+Cliquez sur une pièce du dessin ou de la liste	Click a part in the drawing or the list
+Cliquez sur « + Ajouter un article »	Click « + Add an item »
+Cliquez sur « Commander » dans le tableau pour en racheter	Click « Order » in the table to buy more
+Cliquez sur « Fabriquer » pour l'ordre de fabrication	Click « Manufacture » for the manufacturing order
+Cliquez sur « Générer le planning » pour répartir les entretiens	Click « Generate the schedule » to spread the maintenance
+Cliquez sur « Revérifier le stock » pour envoyer la	Click « Recheck the stock » to send the
+cloudflared.exe installé : démarrage du tunnel	cloudflared.exe installed: starting the tunnel
+cloudflared.exe à côté de l'application). Elle change à chaque démarrage de l'application : renvoyez les devis	cloudflared.exe next to the application). It changes every time the application starts: resend the quotes
+Clé non autorisée (vérifiez le fichier cle_sms.txt	Key not authorized (check the file cle_sms.txt
+cm, + 10 % de chutes	cm, + 10 % waste
+CMD-001 livrée — Amina Ben Ali	CMD-001 delivered — Amina Ben Ali
+CMD-003 en préparation — Ines Mbarek	CMD-003 in preparation — Ines Mbarek
+CMD-004 en livraison — Hichem Jouini	CMD-004 being delivered — Hichem Jouini
+Cochez quand l'atelier a vu la demande	Tick when the workshop has seen the request
+Code	Code
+Code hexadécimal	Hexadecimal code
+Code incorrect	Wrong code
+Code secret	Secret code
+Code secret du cadenas de «	Secret lock code of «
+colonne COMMANDE.PRODUITS	column COMMANDE.PRODUITS
+Commande	Order
+commande : un seul clic pour accepter ou refuser	order: one click to accept or refuse
+Commande acceptée	Order accepted
+Commande ACCEPTÉE pour	Order ACCEPTED for
+Commande ACH	Order ACH
+Commande annulée	Order cancelled
+Commande annulée : lecture seule	Order cancelled: read only
+Commande annulée : les paquets reviennent en stock	Order cancelled: the packages go back to stock
+Commande complète	Order complete
+Commande complète : le bon de livraison peut être imprimé	Order complete: the delivery note can be printed
+Commande créée	Order created
+Commande créée par l'atelier	Order created by the workshop
+commande créée quand la demande sera prête	order created when the request is ready
+Commande créée à partir du devis	Order created from the quote
+Commande du	Order of
+Commande en lecture seule	Read-only order
+Commande en préparation : tout est modifiable. Étape suivante : « En cours » (expédiée	Order in preparation: everything can be edited. Next step: « In progress » (shipped
+Commande enregistrée	Order saved
+Commande expédiée (en cours de livraison	Order shipped (being delivered
+Commande expédiée : client et produits sont verrouillés. Vous pouvez la livrer ou l'annuler	Order shipped: client and products are locked. You can deliver or cancel it
+Commande fournisseur	Supplier order
+Commande introuvable	Order not found
+Commande livrée au client	Order delivered to the client
+Commande livrée le	Order delivered on
+Commande modifiée	Order modified
+Commande non enregistrée	Order not saved
+Commande passée directement (page Commandes	Order placed directly (Orders page
+Commande refusée	Order refused
+Commande REFUSÉE pour	Order REFUSED for
+Commande remise en préparation	Order put back in preparation
+Commande restaurée	Order restored
+Commande restaurée depuis la corbeille (supprimée le	Order restored from the bin (deleted on
+Commande supprimée	Order deleted
+Commande à crédit	Credit order
+commande(s) livrée(s	order(s) delivered
+commande(s) supprimée(s) ?	order(s) deleted?
+Commander	Order
+Commander au fournisseur	Order from the supplier
+Commandes	Orders
+Commandes d'un seul client	Orders of one client
+Commandes en cours	Orders in progress
+Commandes par mois	Orders per month
+Commandes par ville · 1re ville	Orders by city · 1st city
+Commandes récentes	Recent orders
+Commandée le	Ordered on
+Comment le client a-t-il répondu ?	How did the client answer?
+Comment le fournisseur a-t-il répondu ?	How did the supplier answer?
+comparé à	compared with
+Composition	Composition
+Composition d'un paquet	Package composition
+Composition du paquet	Package composition
+composition du paquet modifiée	package composition changed
+Compris : «	Understood: «
+compte pour votre réussite	counts for your success
+confiance	trust
+Confirmation	Confirmation
+confirme le devis	confirms the quote
+Confirmer	Confirm
+Confirmer l'entretien de «	Confirm the maintenance of «
+Confirmer la commande	Confirm the order
+Confirmer la livraison de la commande	Confirm the delivery of the order
+Confirmer la réception	Confirm the reception
+Confirmer la suppression	Confirm the deletion
+Confirmer le code	Confirm the code
+Confirmer que «	Confirm that «
+Confirmez dans la fenêtre de Windows (droits d'administrateur	Confirm in the Windows window (administrator rights
+Confirmez pour lancer la commande	Confirm to place the order
+Confirmé	Confirmed
+confirmé : commande	confirmed: order
+Confirmé par le client (téléphone / e-mail	Confirmed by the client (phone / e-mail
+Confirmés	Confirmed
+congés	leave
+Congés accordés	Leave granted
+Connecter  •  Produire  •  Réussir	Connect  •  Produce  •  Succeed
+Connectez-vous pour accéder à votre espace	Sign in to access your space
+Connexion déjà ouverte	Connection already open
+Connexion Oracle	Oracle connection
+Connexion réussie	Signed in successfully
+Connexion établie avec succès via le DSN : DS_Projet2A	Connected successfully via the DSN: DS_Projet2A
+connus pour que l'IA propose une saison	known so the AI can suggest a season
+Consommation estimée par l'IA pour	Consumption estimated by the AI for
+Consommation pour une pièce	Consumption for one piece
+Consommation pour une pièce · taille	Consumption for one piece · size
+Consulter le stock	View the stock
+Consultez et gérez facilement les informations de vos employés	View and manage your employees' information easily
+Consultez les arrivées, départs, situations au travail et calculs d'assiduité Oracle	View arrivals, departures, work status and Oracle attendance calculations
+Contact	Contact
+Contact et poste	Contact and position
+contactez Dar el San3aa	contact Dar el San3aa
+Contactez-nous pour un nouveau devis	Contact us for a new quote
+Contenu	Content
+Contenu manquant	Missing content
+Contenu trop long	Content too long
+Contenu à exporter	Content to export
+Continuer ?	Continue?
+Contractuel	Contract worker
+Coordonnées	Contact details
+corbeille	bin
+Cordialement	Best regards
+corrigez si besoin, puis « Valider cette taille »	correct if needed, then « Validate this size »
+Coton	Cotton
+Couleur	Colour
+couleur de la photo	photo colour
+Couleur déjà présente	Colour already present
+Couleur incorrecte	Wrong colour
+Couleur sur la photo	Colour in the photo
+couleur(s) à produire	colour(s) to produce
+Couleurs disponibles	Available colours
+Couleurs populaires	Popular colours
+Coupe	Cut
+coupe ample traditionnelle	traditional loose cut
+coupe aérée	airy cut
+coupe chaude	warm cut
+coupe courte	short cut
+coupe couvrante	covering cut
+coupe légère	light cut
+coupe molletonnée	fleece-lined cut
+Coupe reconnue	Cut recognized
+coupe sans manches	sleeveless cut
+coupe traditionnelle	traditional cut
+Coupe, finitions, conseils d'entretien…	Cut, finishing, care tips…
+Coupe-fil	Thread cutter
+Coupeuse à lame circulaire	Round knife cutting machine
+Coupeuse à lame droite	Straight knife cutting machine
+courant	current
+Courroie	Belt
+Courroies	Belts
+Couteau	Knife
+Couteau inférieur	Lower knife
+Couteau supérieur	Upper knife
+Couteaux	Knives
+Couture	Sewing
+Couture & Atelier	Sewing & Workshop
+Couturier	Tailor
+Couturier / couturière	Tailor / seamstress
+couturiere	seamstress
+Coût d'achat des pièces vendues : paquets × pièces par paquet × prix d'achat d'une pièce	Purchase cost of the pieces sold: packages × pieces per package × purchase price of one piece
+crepe	crepe
+crochet	hook
+Crochet droit	Right hook
+Crochet gauche	Left hook
+Crochet rotatif	Rotary hook
+Création	Creation
+Crédit	Credit
+crédit actuel	current credit
+Crédit après commande	Credit after order
+Crédit client	Client credit
+Crédit client libéré	Client credit released
+CRÉDIT DISPONIBLE	AVAILABLE CREDIT
+Crédit encore disponible	Credit still available
+Crédit restant de	Remaining credit of
+Crédit réglé	Credit settled
+Crédit SMS insuffisant	Not enough SMS credit
+Crédit utilisé	Credit used
+créé	created
+créée pour	created for
+Crêpe	Crepe
+cuir	leather
+Câble d'alimentation	Power cable
+Câbles	Cables
+d'achat	purchase
+D'après	According to
+D'après les articles vendus	Based on the items sold
+d'assiduité de 100 DT s'applique si la présence mensuelle atteint 90 %	attendance of 100 DT applies if monthly attendance reaches 90 %
+d'envoi n'est pas rempli (MailLivraison::EXPEDITEUR et	sender is not filled in (MailLivraison::EXPEDITEUR and
+daim	suede
+danger	danger
+Dans	In
+dans la corbeille, cliquer pour la restaurer	in the bin, click to restore it
+dans la fenêtre suivante	in the next window
+dans les notifications	in the notifications
+dans un paquet	in a package
+DAR EL SAN3AA	DAR EL SAN3AA
+Dar el san3aa  ·  Atelier de confection — achats de matières	Dar el san3aa  ·  Clothing workshop — material purchases
+Dar el san3aa  ·  Atelier de confection — vente en paquets XS → XXL	Dar el san3aa  ·  Clothing workshop — sold in packages XS → XXL
+Dar el San3aa - Connexion	Dar el San3aa - Sign in
+Dar el san3aa - Gestion des commandes	Dar el san3aa - Order management
+DAR EL SAN3AA - Suivi de commande	DAR EL SAN3AA - Order tracking
+Dar el San3aa : Joyeux anniversaire	Dar el San3aa: Happy birthday
+Dar el San3aa : votre commande	Dar el San3aa: your order
+Dar el San3aa : votre devis	Dar el San3aa: your quote
+Dar el San3aa : votre facture	Dar el San3aa: your invoice
+Dar el San3aa souhaite commander	Dar el San3aa would like to order
+Dar el San3aa souhaite vous commander les articles ci-dessous (demande d'achat	Dar el San3aa would like to order the items below from you (purchase request
+Dar el san3aa · Atelier de confection	Dar el san3aa · Clothing workshop
+Dar el San3aa · Connexion	Dar el San3aa · Sign in
+Dar el San3aa · document généré le	Dar el San3aa · document generated on
+Dar el san3aa — Commandes	Dar el san3aa — Orders
+Dar el san3aa — Connecter • Produire • Réussir	Dar el san3aa — Connect • Produce • Succeed
+Dar el san3aa — Fiche Employé	Dar el san3aa — Employee record
+Dar el san3aa — vente en gros	Dar el san3aa — wholesale
+Date	Date
+Date d'achat	Purchase date
+Date d'embauche	Hire date
+Date de commande	Order date
+Date de la commande	Order date
+Date de livraison	Delivery date
+Date de naissance	Date of birth
+Date embauche	Hire date
+Date prévue	Planned date
+de chaque article	of each item
+de chaque couleur	of each colour
+de la base Oracle ?	from the Oracle database?
+de la couleur	of the colour
+de la photo sera enregistrée	of the photo will be saved
+de notre commande	of our order
+de retard	late
+de retard · prévue le	late · planned on
+De retour en stock	Back in stock
+de «	of «
+debardeur	tank top
+demain	tomorrow
+Demande	Request
+Demande d'achat	Purchase request
+Demande d'achat : elle devient un bon de commande dès l'accord du fournisseur	Purchase request: it becomes a purchase order as soon as the supplier agrees
+demande d'achat ACH	purchase request ACH
+demande d'achat au fournisseur	purchase request to the supplier
+Demande d'achat envoyée	Purchase request sent
+Demande d'achat envoyée au fournisseur pour une demande de production	Purchase request sent to the supplier for a production request
+Demande d'achat non créée	Purchase request not created
+Demande de production	Production request
+Demande enregistrée	Request saved
+Demande envoyée	Request sent
+Demande envoyée à l'atelier	Request sent to the workshop
+Demande introuvable	Request not found
+Demande refusée	Request refused
+Demande URGENTE	URGENT request
+Demande vue par l'atelier	Request seen by the workshop
+demande(s) d'achat envoyée(s) au	purchase request(s) sent to
+demande(s) d'achat envoyée(s) au fournisseur	purchase request(s) sent to the supplier
+DEMANDES D'ACHAT ENVOYÉES AU FOURNISSEUR	PURCHASE REQUESTS SENT TO THE SUPPLIER
+Demandes d'achat, bons de commande, réceptions et factures des fournisseurs	Purchase requests, purchase orders, receptions and supplier invoices
+Demandes de production	Production requests
+demandés à	requested on
+demarrage : e-mail	start: e-mail
+Denim	Denim
+Dentelle	Lace
+depuis le	since
+Depuis le début : CA	Since the start: revenue
+depuis Oracle	from Oracle
+dernier	last
+Derniers achats	Latest purchases
+Dernière maintenance	Last maintenance
+Description	Description
+Destination manquante	Missing destination
+Destination non autorisée	Destination not allowed
+deux	two
+Deux jambes séparées sur	Two separate legs on
+Devis	Quotes
+Devis confirmé	Quote confirmed
+Devis du	Quote of
+Devis enregistré	Quote saved
+Devis envoyé	Quote sent
+Devis envoyés aux clients (Confirmer / Refuser par e-mail) et nouveau devis	Quotes sent to clients (Confirm / Refuse by e-mail) and new quote
+Devis envoyés aux clients : réponse, confirmation, commande créée	Quotes sent to clients: answer, confirmation, order created
+Devis expiré	Quote expired
+Devis introuvable	Quote not found
+Devis pour un client (cette couleur sur la 1re ligne) : remise, PDF avec le cachet	Quote for a client (this colour on the 1st line): discount, PDF with the stamp
+Devis refusé	Quote refused
+Devis valable	Quote valid
+Devis valable jusqu'au	Quote valid until
+Dicter	Dictate
+Dicter la commande au micro, ex. : « client Amira, deux robes et un kaftan, payé »	Dictate the order into the microphone, e.g.: « client Amira, two dresses and a kaftan, paid »
+Dimanche (fermé	Sunday (closed
+directement dans la commande	directly into the order
+Disponible	Available
+disponibles à la vente	available for sale
+Distribution des notes	Rating distribution
+djellaba	djellaba
+djerba	Djerba
+Document PDF (*.pdf	PDF document (*.pdf
+documents	documents
+doit contenir au moins une pièce	must contain at least one part
+donnée	data
+dont	including
+Dossier individuel et informations contractuelles Oracle	Personal file and Oracle contract information
+Double aiguille	Twin needle
+doudoune	puffer jacket
+douze	twelve
+Drap de laine	Wool cloth
+dress	dress
+dresse	dress
+dresses	dresses
+droit	right
+droite	right
+DT  >  plafond	DT  >  limit
+DT  ·  remise fidélité	DT  ·  loyalty discount
+DT / paquet	DT / package
+DT : le paiement passe à « Payé »	DT: the payment becomes « Paid »
+DT a été mise à jour dans la fiche employé	DT has been updated in the employee record
+DT ce mois	DT this month
+DT d'achats	DT of purchases
+DT dépasse le plafond de	DT exceeds the limit of
+DT encaissés	DT collected
+DT le paquet	DT per package
+DT pour la commande	DT for the order
+DT pour le niveau	DT for the level
+DT sur	DT out of
+DT →	DT →
+DT) depuis le lien de l'e-mail	DT) from the e-mail link
+DT) en bon état	DT) in good condition
+DT) est réglée ?	DT) is paid?
+DT, livraison prevue le	DT, delivery planned on
+du catalogue, ou tapez sa référence	from the catalogue, or type its reference
+du paquet	of the package
+du paquet : l'IA détoure l'article et le recolore en gardant les plis, les ombres	of the package: the AI cuts out the item and recolours it, keeping the folds, the shadows
+Du tissu à la pièce	From fabric to garment
+Durée de vie	Lifetime
+Décembre	December
+Déconnexion	Log out
+Déductions	Deductions
+Démarrage du tunnel : l'adresse arrive dans quelques secondes	Starting the tunnel: the address arrives in a few seconds
+démarrage…	starting…
+dépasserait son plafond	would exceed their limit
+Dépassé : commandes à crédit bloquées	Exceeded: credit orders blocked
+Dépenses salariales par département	Salary costs by department
+Déplacement	Move
+Déplacement refusé	Move refused
+Détail de la commande	Order details
+Détail du calcul	Calculation details
+Détail par couleur	Details by colour
+Détails du fournisseur	Supplier details
+E-mail	E-mail
+E-mail (la demande y est envoyée	E-mail (the request is sent there
+E-mail : commande	E-mail: order
+E-mail : PowerShell ->	E-mail: PowerShell ->
+E-mail au fournisseur	E-mail to the supplier
+E-mail envoyé	E-mail sent
+E-mail non envoyé	E-mail not sent
+ecarteur	spreader
+Effacer	Clear
+elastique	elastic
+electrovanne	solenoid valve
+Elle devient un bon de commande	It becomes a purchase order
+elle ne peut plus être modifiée	it can no longer be modified
+Elle ne pourra plus être restaurée	It can no longer be restored
+elle pourra partir quand l'atelier	it can leave when the workshop
+Elle va dans la corbeille : vous pourrez la restaurer	It goes to the bin: you can restore it
+Elles ne pourront plus être restaurées	They can no longer be restored
+elles ne sont pas comptées. Saisissez les prix dans l'onglet	they are not counted. Enter the prices in the tab
+Email	E-mail
+Email existant	Existing e-mail
+Email invalide	Invalid e-mail
+Email ou N° de téléphone enregistré	Registered e-mail or phone number
+Email ou Téléphone	E-mail or phone
+Emballage	Packaging
+employe	employee
+employes	employees
+Employé	Employee
+Employé enregistré	Employee saved
+Employé qui va travailler sur cet article	Employee who will work on this item
+Employé supprimé	Employee deleted
+employé(s) ont été exportés avec succès dans le fichier CSV	employee(s) were exported successfully to the CSV file
+Employés	Employees
+Employés récents	Recent employees
+En attente	Pending
+En attente de la réponse du client · cliquez pour renvoyer	Waiting for the client's answer · click to resend
+En attente de la réponse du fournisseur · cliquez pour renvoyer ou	Waiting for the supplier's answer · click to resend or
+En attente de réponse	Waiting for an answer
+En attente → En cours (stock vérifié) → Prête : les paquets entrent dans le stock de la couleur	Pending → In progress (stock checked) → Ready: the packages go into the stock of the colour
+En congé	On leave
+En congé aujourd'hui	On leave today
+En cours	In progress
+En cours de livraison	Being delivered
+En cours de mesure	Being measured
+En fabrication	In manufacturing
+en haute qualité (A4, 300 ppp) : une par page et par	in high quality (A4, 300 dpi): one per page and per
+En livraison	Out for delivery
+En livraison 37% (18	Out for delivery 37% (18
+En livraison · le client signe à la réception (lien de suivi	Out for delivery · the client signs on reception (tracking link
+En maintenance	Under maintenance
+En panne	Broken down
+En panne / bloquées	Broken / locked
+En production	In production
+En préparation	In preparation
+En préparation depuis	In preparation since
+En retard	Late
+en retard de	late by
+en retard ou sous 7 jours	late or within 7 days
+En rupture	Out of stock
+EN STOCK	IN STOCK
+Encaisser	Collect
+Encaisser le paiement	Collect the payment
+Encolure	Neckline
+encore	still
+encore disponibles	still available
+Encore en préparation : à expédier vite	Still in preparation: ship quickly
+Enregistrement	Saving
+Enregistrement impossible	Cannot save
+Enregistrer	Save
+Enregistrer comme modèle	Save as a model
+Enregistrer en image PNG	Save as PNG image
+Enregistrer en PDF	Save as PDF
+Enregistrer l'article	Save the item
+Enregistrer l'employé	Save the employee
+Enregistrer l'étiquette	Save the label
+Enregistrer la commande	Save the order
+Enregistrer le bon de commande	Save the purchase order
+Enregistrer le bon de livraison	Save the delivery note
+Enregistrer le client	Save the client
+Enregistrer le fichier Excel	Save the Excel file
+Enregistrer le fournisseur	Save the supplier
+Enregistrer le PDF	Save the PDF
+Enregistrer les mesures	Save the measurements
+Enregistrer les modifications	Save the changes
+Enregistrer les prix d'achat	Save the purchase prices
+Enregistrer quand même ?	Save anyway?
+enregistrée	saved
+entre 0 et 999 pièces par taille	between 0 and 999 pieces per size
+Entrejambe	Inseam
+Entretien de «	Maintenance of «
+Entretien déjà fait	Maintenance already done
+Entretien fait	Maintenance done
+Entretien fait (possible à partir du	Maintenance done (possible from
+entretien placé	maintenance placed
+entretien prévu	maintenance planned
+Entretien tous les	Maintenance every
+entretiens faits	maintenance done
+entretiens placés	maintenance placed
+entretiens prévus	maintenance planned
+entrés dans le stock	added to stock
+envoi automatique	automatic sending
+envoi par e-mail avec Confirmer / Refuser	sent by e-mail with Confirm / Refuse
+Envoyer aussi par e-mail à	Also send by e-mail to
+Envoyer l'ordre de fabrication de ce qui manque à l'atelier	Send the manufacturing order for what is missing to the workshop
+Envoyer la commande	Send the order
+Envoyer la commande au fournisseur par e-mail	Send the order to the supplier by e-mail
+Envoyer la demande	Send the request
+Envoyer la signature	Send the signature
+Envoyer le bon de commande au client (e-mail	Send the purchase order to the client (e-mail
+Envoyer le devis (PDF + Confirmer / Refuser) sans l'imprimer	Send the quote (PDF + Confirm / Refuse) without printing it
+Envoyer par e-mail	Send by e-mail
+Envoyer à nouveau par e-mail	Send again by e-mail
+Envoyé	Sent
+envoyé par e-mail	sent by e-mail
+envoyé à l'atelier	sent to the workshop
+Envoyé à l'atelier pour	Sent to the workshop for
+Envoyée	Sent
+envoyée par e-mail	sent by e-mail
+envoyée à	sent to
+envoyés avant. Pour une adresse fixe, écrivez-la dans	sent before. For a fixed address, write it in
+epaule	shoulder
+equipement	equipment
+equipements	equipment
+Erreur	Error
+Erreur de confirmation	Confirmation error
+Erreur de suppression	Deletion error
+Erreur interne du serveur Tunisie SMS	Internal error of the Tunisie SMS server
+Erreur Oracle	Oracle error
+Erreur pendant l'écriture du fichier	Error while writing the file
+Essayez : « client Amira, deux robes et un kaftan, payé »	Try: « client Amira, two dresses and a kaftan, paid »
+est arrivée ?	has arrived?
+est créée dans la page Commandes	is created on the Orders page
+est dans la corbeille	is in the bin
+est dans la page Atelier (« Ordre de fabrication »	is on the Workshop page (« Manufacturing order »
+est devenu la commande	became the order
+est déjà	is already
+est déjà à l'atelier	is already at the workshop
+est en cours de livraison : annulez-la d'abord	is being delivered: cancel it first
+est en préparation	is in preparation
+est en route	is on its way
+est enregistree : total	is saved: total
+est enregistré	is saved
+est enregistrée	is saved
+est enregistrée (brouillon	is saved (draft
+est inactif. Passer quand même une commande ?	is inactive. Place an order anyway?
+est introuvable	cannot be found
+est jointe à cet e-mail (PDF), avec votre signature de réception	is attached to this e-mail (PDF), with your reception signature
+est maintenant dans le catalogue avec	is now in the catalogue with
+est maintenant «	is now «
+est prêt	is ready
+est revenue, exactement comme avant	is back, exactly as before
+est trop grand	is too big
+est une nouvelle	is a new
+est «	is «
+et la composition de son paquet	and the composition of its package
+et la facture est à payer	and the invoice is to be paid
+et la texture du tissu. Cliquez sur une vignette pour l'agrandir	and the fabric texture. Click a thumbnail to enlarge it
+et paquets à commander pour tenir encore 30 jours	and packages to order to last another 30 days
+etat	status
+Ete	Summer
+etiquette	label
+Ex	E.g.
+ex : Lin lavé, Fil polyester, Bouton nacre 12 mm	e.g. Washed linen, Polyester thread, 12 mm pearl button
+Ex : même patron que la saison dernière, finitions brodées au col…	E.g. same pattern as last season, embroidered finishing on the collar…
+Ex : Pantalon lin été	E.g. Summer linen trousers
+ex : Rose #F4A6C1	e.g. Pink #F4A6C1
+Ex : Tunis Textile	E.g. Tunis Textile
+Ex. : Coupe-fil, Plaque à aiguille…	E.g. Thread cutter, Needle plate…
+Ex. : DDL-8700	E.g. DDL-8700
+Ex. : fil électrique abîmé	E.g. damaged electric wire
+Ex. : JK-DDL8700-0413	E.g. JK-DDL8700-0413
+Ex. : Juki	E.g. Juki
+Ex. : Piqueuse plate 3	E.g. Flatbed machine 3
+exemplaire	copy
+exemplaire(s) ×	copy(ies) ×
+Expiré	Expired
+Export	Export
+Export impossible	Export impossible
+Export terminé	Export finished
+Exporter	Export
+Exporter en PDF	Export to PDF
+Exporter la liste (PDF/Excel	Export the list (PDF/Excel
+Exporter la liste affichée en PDF	Export the displayed list to PDF
+Exporter le rapport (PDF/Excel	Export the report (PDF/Excel
+Exporter les commandes	Export the orders
+Exporter les employés	Export the employees
+Exporter PDF	Export PDF
+Exporté le	Exported on
+Expédier (En cours	Ship (In progress
+Expédier la commande	Ship the order
+Expédiez la commande (page du bon de commande	Ship the order (purchase order page
+Expéditeur «	Sender «
+Expédiée	Shipped
+Exécutez	Run
+Exécutez sql/maj_sans_perte.sql	Run sql/maj_sans_perte.sql
+Exécutez sql/maj_sans_perte.sql pour garder le stock de	Run sql/maj_sans_perte.sql to keep the stock of
+Fabrication arrêtée pour cette commande : les ordres déjà à l'atelier rempliront le stock	Manufacturing stopped for this order: the orders already at the workshop will fill the stock
+fabrication commencée	manufacturing started
+Fabriquer	Manufacture
+Fabriqué	Manufactured
+Fabriqué par l'atelier	Manufactured by the workshop
+fabriqué(s) · tout est prêt pour	manufactured · everything is ready for
+fabriqués pour la commande	manufactured for the order
+Facture	Invoice
+Facture A4 avec la signature du client et le cachet	A4 invoice with the client's signature and the stamp
+Facture A4 avec le cachet (pas encore de signature du client	A4 invoice with the stamp (no client signature yet
+Facture d'achat	Purchase invoice
+Facture d'achat de la demande	Purchase invoice for the request
+Facture payée	Invoice paid
+FACTURE PRO FORMA	PRO FORMA INVOICE
+Facture pro forma, sans valeur comptable : elle devient une facture après confirmation de la commande	Pro forma invoice, no accounting value: it becomes an invoice once the order is confirmed
+Facture réglée le	Invoice paid on
+Facture à payer	Invoice to pay
+Facture à régler	Invoice to pay
+factures	invoices
+Faible	Low
+Faire signer	Get it signed
+Faire un devis	Make a quote
+fait	done
+faite avec la signature du client	done with the client's signature
+Faites-le seulement après les avoir contrôlées	Do it only after checking them
+Fer avec petite chaudière	Iron with small boiler
+Fer vapeur professionnel	Professional steam iron
+Fer à repasser	Iron
+Fermer	Close
+Fermeture	Zip
+Fermetures	Zips
+feuilles	sheets
+fibre fine et légère	fine and light fibre
+fibre fluide et légère	flowing and light fibre
+fibre isolante	insulating fibre
+fibre lisse et fraîche	smooth and cool fibre
+fibre polyvalente	versatile fibre
+fibre synthétique polyvalente	versatile synthetic fibre
+fibre très chaude	very warm fibre
+fibre très isolante	very insulating fibre
+fibre très respirante	very breathable fibre
+fibre épaisse et chaude	thick and warm fibre
+Fiche de «	Record of «
+Fiche Employé	Employee record
+Fiche modifiée	Record modified
+Fiches et historique clients	Client records and history
+Fichier	File
+Fichier enregistré	File saved
+Fichiers CSV (*.csv	CSV files (*.csv
+Fidélité	Loyalty
+Fil	Thread
+filtre	filter
+firewall	firewall
+fixée à la création	set at creation
+Fonctionnel	Working
+Fonctionnelles	Working
+foncé	dark
+Forcer	Force
+Format	Format
+Format du fichier	File format
+Formulaire d'ajout d'un nouveau fournisseur	Form to add a new supplier
+FORMULAIRE FOURNISSEUR	SUPPLIER FORM
+Fournisseur	Supplier
+Fournisseur ajouté	Supplier added
+Fournisseur du produit	Product supplier
+Fournisseur modifié	Supplier modified
+Fournisseur supprimé	Supplier deleted
+fournisseur · voir « Achats aux fournisseurs »	supplier · see « Supplier purchases »
+fournisseur à choisir	supplier to choose
+Fournisseur à préciser	Supplier to specify
+fournisseur. Dès que l'achat est reçu (module Stock), l'atelier revérifie le stock et la	supplier. As soon as the purchase is received (Stock module), the workshop rechecks the stock and the
+Fournisseurs	Suppliers
+Fournisseurs actifs	Active suppliers
+Fournisseurs par pays	Suppliers by country
+Fournitures	Supplies
+fourrure	fur
+France	France
+Fréquence d'entretien	Maintenance frequency
+Février	February
+Gabardine	Gabardine
+gabes	Gabes
+gafsa	Gafsa
+gandoura	gandoura
+gaze	gauze
+Gestion des employés	Employee management
+Gestion des fournisseurs	Supplier management
+Gestion des produits	Product management
+Gestion des présences & suivi en temps réel	Attendance management & real-time tracking
+Gestion des équipements	Equipment management
+gilet	vest
+github.com/cloudflare/cloudflared) à côté de l'application, puis le lancer ?	github.com/cloudflare/cloudflared) next to the application, then start it?
+Glisser pour déplacer · clic droit : entretien fait	Drag to move · right-click: maintenance done
+Glissez une case pour la déplacer ; clic droit pour marquer un entretien fait	Drag a box to move it; right-click to mark a maintenance as done
+Graduer	Grade
+Graduer les autres tailles	Grade the other sizes
+Griffe	Feed dog
+Griffes	Feed dogs
+Gris	Grey
+Gris clair	Light grey
+Gris foncé	Dark grey
+grombalia	Grombalia
+Générer le planning	Generate the schedule
+Gérer les commandes	Manage orders
+Gérez les articles achetés chez vos fournisseurs, vos commandes et le stock	Manage the items bought from your suppliers, your orders and the stock
+Gérez vos clients : ajoutez, modifiez et suivez leurs crédits et leurs anniversaires	Manage your clients: add, edit and follow their credit and birthdays
+Gérez vos commandes, suivez leur statut et assurez la satisfaction de vos clients	Manage your orders, follow their status and keep your clients satisfied
+Gérez vos employés, suivez les présences et calculez les salaires	Manage your employees, track attendance and calculate salaries
+Gérez vos fournisseurs facilement : ajoutez, modifiez, suivez et optimisez vos approvisionnements	Manage your suppliers easily: add, edit, follow and optimize your supplies
+habituelles du type «	usual ones like «
+hammam lif	Hammam Lif
+hammam sousse	Hammam Sousse
+hammamet	Hammamet
+hanche	hip
+Hanches	Hips
+Haut	Top
+Heure Arrivée	Arrival time
+Heure Départ	Departure time
+Hier	Yesterday
+histoire	story
+Historique	History
+Historique : ventes terminées (facture faite) et commandes supprimées	History: completed sales (invoice done) and deleted orders
+Historique de la commande	Order history
+Historique des commandes	Order history
+Hiver	Winter
+Hiver (0	Winter (0
+Horaires invalides	Invalid times
+hors dessin	outside the drawing
+Hors service	Out of service
+housse	cover
+Housse de table	Table cover
+huit	eight
+IA · à vérifier	AI · to check
+Identifiant (Login ou CIN	Login (username or ID card
+Identifiant de connexion	Login ID
+Identité non reconnue	Identity not recognized
+if(t=='OK')location.href	if(t=='OK')location.href
+Il faut	You need
+il faut l	you need l
+il manque dans le stock	missing from the stock
+Il manque encore des matières	Materials are still missing
+Il manque encore des matières. Un achat est déjà en cours	Materials are still missing. A purchase is already in progress
+il n'est plus envoyé au client	it is no longer sent to the client
+il ne peut plus être modifié	it can no longer be modified
+il reste	remaining
+il reste dans l'historique	it stays in the history
+Il y a	There are
+Il y a 1 h	1 h ago
+Il y a 12 min	12 min ago
+Il y a 3 h	3 h ago
+ils n'entrent pas dans le	they don't go into the
+Image du bon de commande	Purchase order image
+image du cachet et de la signature	image of the stamp and signature
+Image PNG (*.png	PNG image (*.png
+Image trop grande	Image too big
+Image trop lourde (2 Mo au maximum	Image too heavy (2 MB maximum
+Image trop petite : la signature doit être lisible	Image too small: the signature must be readable
+image(s) enregistrée(s) dans	image(s) saved in
+image(s) PNG	PNG image(s)
+Images (*.png *.jpg *.jpeg *.bmp	Images (*.png *.jpg *.jpeg *.bmp
+Images (*.png *.jpg *.jpeg *.bmp *.gif *.tif *.tiff	Images (*.png *.jpg *.jpeg *.bmp *.gif *.tif *.tiff
+impaye	unpaid
+Impossible d'enregistrer	Cannot save
+Impossible d'enregistrer la prime	Cannot save the bonus
+Impossible d'enregistrer le pointage	Cannot save the attendance record
+Impossible d'insérer l'employé dans la base Oracle	Cannot insert the employee into the Oracle database
+Impossible d'écrire	Cannot write
+Impossible d'écrire dans le fichier sélectionné	Cannot write to the selected file
+Impossible d'écrire le PDF (est-il ouvert dans un autre programme ?	Cannot write the PDF (is it open in another program?
+Impossible de charger l'employé #	Cannot load employee #
+Impossible de charger la fiche employé	Cannot load the employee record
+Impossible de charger les fournisseurs	Cannot load the suppliers
+Impossible de créer le fichier (est-il ouvert dans Excel ?	Cannot create the file (is it open in Excel?
+Impossible de créer le fichier PDF (est-il ouvert dans un autre programme ?	Cannot create the PDF file (is it open in another program?
+Impossible de démarrer l'impression	Cannot start printing
+Impossible de lancer PowerShell	Cannot start PowerShell
+Impossible de lire ce paquet	Cannot read this package
+Impossible de lire la base	Cannot read the database
+Impossible de lire les données depuis Oracle	Cannot read the data from Oracle
+Impossible de lire les produits	Cannot read the products
+Impossible de mettre à jour l'employé dans Oracle	Cannot update the employee in Oracle
+Impossible de supprimer cet employé de la base de données	Cannot delete this employee from the database
+Imprimante	Printer
+Imprimante — impression directe	Printer — direct printing
+Imprimer	Print
+Imprimer / envoyer  →	Print / send  →
+Imprimer / envoyer au fournisseur	Print / send to the supplier
+Imprimer / envoyer par e-mail	Print / send by e-mail
+Imprimer / envoyer · puis « Expédier la commande »	Print / send · then « Ship the order »
+Imprimer la facture pro forma	Print the pro forma invoice
+Imprimer le bon de livraison	Print the delivery note
+Imprimer le catalogue	Print the catalogue
+Imprimer le catalogue (PDF	Print the catalogue (PDF
+Imprimer maintenant ?	Print now?
+imprimez le bon de livraison	print the delivery note
+imprimé depuis la page Commandes	printed from the Orders page
+Inactif	Inactive
+Indice de chaleur	Warmth index
+Indiquez au moins un paquet dans une couleur	Enter at least one package in one colour
+Indiquez au moins une couleur avec des paquets à produire	Enter at least one colour with packages to produce
+Indiquez au moins une pièce à fabriquer	Enter at least one piece to manufacture
+Indiquez la quantité de «	Enter the quantity of «
+Indiquez le nombre de paquets de «	Enter the number of packages of «
+Indiquez le nombre de paquets que le client veut dans chaque couleur (0 = aucun	Enter the number of packages the client wants in each colour (0 = none
+Indiquez le prix d'une pièce pour la couleur	Enter the price of one piece for the colour
+Indiquez les paquets à produire dans chaque couleur (0 = rien à produire) et, si besoin	Enter the packages to produce in each colour (0 = nothing to produce) and, if needed
+info	info
+Informations	Information
+Informations de l'article	Item information
+Informations générales	General information
+Informations manquantes	Missing information
+Informations personnelles	Personal information
+Informations à jour le	Information updated on
+Installez le français ou l'anglais dans Windows	Install French or English in Windows
+instantane	instant
+Internet	Internet
+Introuvable	Not found
+J'écoute…	Listening…
+Janvier	January
+Jaune	Yellow
+Je n'ai reconnu ni client ni produit dans	I recognized neither a client nor a product in
+Je soussigné(e	I, the undersigned
+jean	jeans
+jebba	jebba
+jellaba	djellaba
+jendouba	Jendouba
+Jersey	Jersey
+jogging	tracksuit
+jour	day
+jour(s) de retard	day(s) late
+Journée terminée	Day finished
+jours	days
+Juillet	July
+Juin	June
+Jupe	Skirt
+Jupe · Soie	Skirt · Silk
+Kaftan	Kaftan
+kaftans	kaftans
+kairouan	Kairouan
+kasserine	Kasserine
+kebili	Kebili
+kelibia	Kelibia
+korba	Korba
+ksar hellal	Ksar Hellal
+l'a reçu par e-mail	received it by e-mail
+L'adresse e-mail du client n'est pas valide	The client's e-mail address is not valid
+L'adresse e-mail du fournisseur n'est pas valide	The supplier's e-mail address is not valid
+L'adresse e-mail n'est pas valide	The e-mail address is not valid
+L'adresse email n'est pas valide	The e-mail address is not valid
+L'ajout a échoué	The addition failed
+L'application démarre en mode local	The application starts in local mode
+L'application reste ouverte ici pour vous prévenir	The application stays open here to notify you
+L'article est enregistré, mais pas le stock de chaque couleur : la colonne	The item is saved, but not the stock of each colour: the column
+L'article «	The item «
+L'atelier a fabriqué ce qui manquait	The workshop made what was missing
+L'atelier est fermé le dimanche	The workshop is closed on Sundays
+L'e-mail pour	The e-mail for
+L'employé	The employee
+L'employé et ses pointages ont été supprimés avec succès d'Oracle	The employee and their attendance records were deleted successfully from Oracle
+L'enregistrement a échoué	The save failed
+l'enregistrer comme modèle dans la fenêtre Pièces	save it as a model in the Parts window
+L'envoi a été interrompu	Sending was interrupted
+L'heure de départ doit être postérieure à l'heure d'arrivée	The departure time must be after the arrival time
+l'IA la montrera dans chaque couleur	the AI will show it in each colour
+L'IA propose la saison automatiquement	The AI suggests the season automatically
+L'IA vient de prendre les mesures sur la photo (toutes les tailles) : vérifiez chaque taille	The AI has just taken the measurements from the photo (all sizes): check each size
+L'identifiant de connexion est obligatoire	The login ID is required
+L'image semble vide : aucune signature n'est visible	The image seems empty: no signature is visible
+L'opération a échoué	The operation failed
+L'ordre	The order
+L'ouvrir maintenant ?	Open it now?
+l'unité	the unit
+L'écoute a été interrompue	Listening was interrupted
+L'équipe Dar el San3aa	The Dar el San3aa team
+L'évaluation n'a pas été enregistrée	The rating was not saved
+L'évolution est donnée en points (pts) par rapport à la période précédente	The change is given in points (pts) compared with the previous period
+la base de données n'est pas connectée	the database is not connected
+La base de données Oracle n'est pas connectée	The Oracle database is not connected
+la boutique	the shop
+La catégorie est obligatoire	The category is required
+La catégorie ne doit pas dépasser 50 caractères	The category must not exceed 50 characters
+La colonne COULEURS_DISPO n'existe pas encore dans la base : seule la couleur	The column COULEURS_DISPO doesn't exist in the database yet: only the colour
+La colonne STOCK_COULEURS n'existe pas dans la table PRODUIT : exécutez	The column STOCK_COULEURS doesn't exist in the PRODUIT table: run
+La colonne STOCK_COULEURS n'existe pas encore dans la base : le stock enregistré	The column STOCK_COULEURS doesn't exist in the database yet: the stock saved
+La commande	The order
+la commande ACH	the order ACH
+La commande affiche « Fabriquer » pour lancer l'ordre de fabrication	The order shows « Manufacture » to start the manufacturing order
+La commande attend encore d'autres ordres de fabrication	The order is still waiting for other manufacturing orders
+La commande attend la fabrication : elle partira quand l'atelier aura fini	The order is waiting for manufacturing: it will leave when the workshop has finished
+La commande de	The order of
+La commande du client n'a pas pu être créée	The client's order could not be created
+La commande est complète : le	The order is complete: the
+La commande est revenue sous le numéro	The order is back under number
+La commande est « En attente » de la réponse du fournisseur	The order is « Pending » the supplier's answer
+La commande n'a pas pu être créée	The order could not be created
+La commande n'a pas pu être mise dans la corbeille	The order could not be moved to the bin
+La commande n'a pas pu être remise dans Oracle	The order could not be put back in Oracle
+la commande ne peut pas être restaurée	the order cannot be restored
+La commande part (« En cours ») : l'étape « Bon de livraison » s'ouvre	The order leaves (« In progress »): the « Delivery note » step opens
+La commande part « En attente » de la réponse du fournisseur (acceptée ou refusée	The order leaves « Pending » the supplier's answer (accepted or refused
+La commande passera à «	The order will become «
+La commande sera verrouillée (lecture seule	The order will be locked (read only
+la composition des paquets. La couleur en vert est celle que vous regardiez	the package composition. The colour in green is the one you were looking at
+La connexion à la base de données Oracle n'est pas disponible	The connection to the Oracle database is not available
+La consommation de la taille	The consumption of size
+La date d'achat ne peut pas être dans le futur	The purchase date cannot be in the future
+La date de la commande ne peut pas être dans le futur	The order date cannot be in the future
+La date de livraison doit être après la date de la commande	The delivery date must be after the order date
+La date de livraison souhaitée doit être après la date du devis	The desired delivery date must be after the quote date
+La date de naissance est dans le futur	The date of birth is in the future
+La demande	The request
+La demande apparaît dans la page Atelier et dans les notifications	The request appears on the Workshop page and in the notifications
+La dernière maintenance ne peut pas précéder la date d'achat	The last maintenance cannot be before the purchase date
+La dernière maintenance ne peut pas être dans le futur	The last maintenance cannot be in the future
+La description ne doit pas dépasser 1000 caractères	The description must not exceed 1000 characters
+La fabrication de	The manufacturing of
+La facture	The invoice
+La facture se règle après la réception	The invoice is paid after reception
+La facture signée est envoyée au client par e-mail	The signed invoice is sent to the client by e-mail
+La fenêtre de l'imprimante va s'ouvrir avec	The printer window will open with
+La fiche de	The record of
+la goulette	La Goulette
+La lecture d'image utilise l'OCR de Windows 10/11	Image reading uses the OCR of Windows 10/11
+La liste a été exportée	The list was exported
+La machine recevra les pièces habituelles d'une «	The machine will receive the usual parts of a «
+La marchandise de	The goods of
+La marchandise est arrivée : les quantités entrent dans le stock	The goods have arrived: the quantities go into the stock
+La marchandise est arrivée ?	Have the goods arrived?
+La marchandise se réceptionne quand le fournisseur a accepté la commande	The goods are received once the supplier has accepted the order
+la marsa	La Marsa
+La matière ne doit pas dépasser 50 caractères	The material must not exceed 50 characters
+la mesure «	the measurement «
+La mise à jour du mot de passe a échoué dans Oracle	The password update failed in Oracle
+La modification n'a pas été enregistrée	The change was not saved
+La prime de	The bonus of
+La pro forma reste possible ; pensez à une demande de production	The pro forma is still possible; think of a production request
+la prochaine machine de ce modèle les recevra automatiquement	the next machine of this model will receive them automatically
+la prochaine machine de ce modèle sera	the next machine of this model will be
+La production de	The production of
+La production peut commencer	Production can start
+La présence de l'employé a été réinitialisée	The employee's attendance was reset
+La quantité commandée doit être positive	The ordered quantity must be positive
+La quantité de la taille	The quantity of size
+La quantité en stock ne peut pas être négative	The quantity in stock cannot be negative
+La raison doit contenir au moins 3 caractères	The reason must contain at least 3 characters
+La remise ne peut pas dépasser 100 %	The discount cannot exceed 100 %
+La remise ne peut pas dépasser le sous-total	The discount cannot exceed the subtotal
+La remise ne peut pas dépasser le total	The discount cannot exceed the total
+La remise ne peut pas être négative	The discount cannot be negative
+la remise recalcule le total	the discount recalculates the total
+La restauration n'a pas pu être enregistrée	The restore could not be saved
+La réception ne peut être confirmée que lorsque la commande est en route (expédiée	The reception can only be confirmed when the order is on its way (shipped
+La référence doit contenir au moins 2 lettres ou chiffres	The reference must contain at least 2 letters or digits
+la réponse du client arrive	the client's answer arrives
+La saisie vocale utilise la reconnaissance vocale de Windows	Voice input uses Windows speech recognition
+La signature de	The signature of
+La signature n'a pas pu être enregistrée	The signature could not be saved
+La suppression a échoué	The deletion failed
+La table FOURNISSEUR existe-t-elle ?	Does the FOURNISSEUR table exist?
+Laine	Wool
+Laissez 0 si vous ne le connaissez pas encore	Leave 0 if you don't know it yet
+Lame	Blade
+Lames	Blades
+Lancer la production	Start production
+Lancer la production (stock vérifié	Start production (stock checked
+Langue de reconnaissance non prise en charge	Recognition language not supported
+le bardo	Le Bardo
+Le bon de commande est envoyé au client par e-mail	The purchase order is sent to the client by e-mail
+Le bon de livraison sera prêt quand l'atelier	The delivery note will be ready when the workshop
+Le bon de livraison sera prêt quand les paquets qui manquent seront fabriqués	The delivery note will be ready when the missing packages are manufactured
+Le cadenas n'a pas pu être posé	The lock could not be set
+Le cadenas n'a pas été retiré	The lock was not removed
+Le chemin de l'image est trop long (250 caractères maximum	The image path is too long (250 characters maximum
+Le client	The client
+Le client a refusé le devis	The client refused the quote
+Le client a signé le bon de commande	The client signed the purchase order
+Le client a signé sur son téléphone	The client signed on their phone
+Le client de cette commande à crédit n'existe plus	The client of this credit order no longer exists
+Le client et les produits ne pourront plus être modifiés	The client and the products can no longer be modified
+Le client n'a pas encore signé	The client has not signed yet
+Le client paie	The client pays
+Le client reçoit le devis par e-mail avec « Confirmer » / « Refuser ». S'il répond par	The client receives the quote by e-mail with « Confirm » / « Refuse ». If they answer by
+Le code de la couleur «	The code of the colour «
+Le code secret doit contenir exactement 4 chiffres	The secret code must contain exactly 4 digits
+Le compte Gmail d'envoi n'est pas rempli (MailLivraison::EXPEDITEUR et MOT_DE_PASSE	The sending Gmail account is not filled in (MailLivraison::EXPEDITEUR and MOT_DE_PASSE
+Le crédit du client n'a pas pu être mis à jour	The client's credit could not be updated
+Le devis	The quote
+Le devis devient une commande et le stock est vérifié	The quote becomes an order and the stock is checked
+Le devis reste possible : à la confirmation, la commande affichera « Fabriquer »	The quote is still possible: on confirmation, the order will show « Manufacture »
+Le document a été envoyé à l'imprimante	The document was sent to the printer
+Le fichier de la corbeille est illisible	The bin file is unreadable
+Le fichier n'a pas été créé	The file was not created
+Le fond de l'image est trop foncé : envoyez le scan ou la photo de la signature sur papier blanc	The image background is too dark: send the scan or photo of the signature on white paper
+Le fournisseur a	The supplier has
+Le fournisseur a accepté la commande	The supplier accepted the order
+Le fournisseur a refusé	The supplier refused
+Le fournisseur a refusé la commande	The supplier refused the order
+Le fournisseur a répondu par téléphone ou par e-mail	The supplier answered by phone or e-mail
+Le fournisseur n'a pas été enregistré	The supplier was not saved
+le kef	Le Kef
+Le login est proposé automatiquement (prénom.nom). Le salaire suit la grille du poste, et une prime	The login is suggested automatically (firstname.lastname). The salary follows the position's scale, and a bonus
+Le modèle	The model
+Le mot de passe de l'employé	The employee's password
+Le mot de passe doit comporter au moins 6 caractères	The password must have at least 6 characters
+Le nom de la couleur est trop long (22 caractères maximum avec le code	The colour name is too long (22 characters maximum with the code
+Le nom doit contenir au moins 2 caractères	The name must contain at least 2 characters
+Le nom doit contenir entre 2 et 50 caractères	The name must contain between 2 and 50 characters
+Le nom du produit est obligatoire	The product name is required
+Le nom du produit ne doit pas dépasser 100 caractères	The product name must not exceed 100 characters
+Le nom est obligatoire	The name is required
+Le nom ne doit contenir ni «	The name must contain neither «
+Le nombre de paquets en stock ne peut pas être négatif	The number of packages in stock cannot be negative
+Le nouveau mot de passe doit comporter au moins 6 caractères	The new password must have at least 6 characters
+Le numéro de CIN / Badge doit comporter exactement 8 chiffres	The ID card / Badge number must have exactly 8 digits
+Le numéro de série est obligatoire	The serial number is required
+Le numéro de série «	The serial number «
+Le numéro de téléphone doit comporter exactement 8 chiffres	The phone number must have exactly 8 digits
+Le numéro doit contenir	The number must contain
+Le paiement déjà reçu est marqué « Remboursé »	The payment already received is marked « Refunded »
+Le paiement « À crédit » demande un client enregistré (table CLIENTS	The « On credit » payment requires a registered client (CLIENTS table
+le paiement « À crédit » n'est pas autorisé pour ce client	the « On credit » payment is not allowed for this client
+Le paquet de la couleur	The package of the colour
+Le paquet de «	The package of «
+Le paquet doit contenir au moins une pièce	The package must contain at least one piece
+le pare-feu Windows doit laisser entrer le port du serveur	the Windows firewall must let the server port in
+Le PDF est joint avec les boutons	The PDF is attached with the buttons
+le PDF est joint à cet e-mail	the PDF is attached to this e-mail
+Le PDF n'a pas pu être créé	The PDF could not be created
+Le pointage de l'employé a été enregistré avec succès dans Oracle	The employee's attendance was saved successfully in Oracle
+Le prix d'achat doit être supérieur à 0 DT	The purchase price must be greater than 0 DT
+Le prix d'une pièce doit être supérieur à 0	The price of one piece must be greater than 0
+le prix de chaque couleur, puis « Enregistrer »	the price of each colour, then « Save »
+Le prix de «	The price of «
+Le prix du paquet de la couleur	The package price of the colour
+Le prix du paquet est trop grand	The package price is too big
+Le prix unitaire ne peut pas être négatif	The unit price cannot be negative
+Le produit PRD	The product PRD
+Le QR code du devis et les boutons des e-mails (Confirmer, Suivre ma commande) ouvrent une page servie par ce PC	The quote's QR code and the e-mail buttons (Confirm, Track my order) open a page served by this PC
+Le seuil d'alerte ne peut pas être négatif	The alert threshold cannot be negative
+Le SMS pour	The SMS for
+Le statut de la livraison («	The delivery status («
+Le stock de cette demande n'est pas encore vérifié : une demande d'achat est partie au	The stock for this request is not checked yet: a purchase request has gone to the
+Le stock de la couleur	The stock of the colour
+Le stock de tissu est vérifié tout de suite ; s'il manque, l'achat part au fournisseur	The fabric stock is checked straight away; if some is missing, the purchase goes to the supplier
+Le stock doit être vérifié avant de lancer la production	The stock must be checked before starting production
+Le stock n'est pas encore vérifié : la production pourra commencer quand l'achat	The stock is not checked yet: production can start when the purchase
+Le stock suffit maintenant : cliquez sur « Revérifier le stock » pour réserver	There is enough stock now: click « Recheck the stock » to reserve
+le stock tout seul	the stock automatically
+Le tissu est arrivé : la production de	The fabric has arrived: the production of
+Le type de tissu ne doit pas dépasser 50 caractères	The fabric type must not exceed 50 characters
+Le téléphone doit contenir au moins 8 chiffres	The phone must contain at least 8 digits
+Lecture des pièces impossible	Cannot read the parts
+Lecture du bon	Reading the order form
+Lecture du bon de commande en cours…	Reading the purchase order…
+lecture seule	read only
+Lecture…	Reading…
+legende	legend
+Les achats déjà envoyés au fournisseur restent dans le module Stock	The purchases already sent to the supplier stay in the Stock module
+Les ajouts, modifications et suppressions apparaîtront ici	Additions, changes and deletions will appear here
+Les commandes supprimées apparaîtront ici	Deleted orders will appear here
+Les demandes de production arrivent de la page Produits : le stock de tissu est	Production requests come from the Products page: the fabric stock is
+Les deux codes ne sont pas identiques	The two codes are not the same
+Les deux mots de passe saisis ne correspondent pas	The two passwords entered don't match
+les entretiens faits sont gardés). Continuer ?	the maintenance already done is kept). Continue?
+Les entretiens pas encore faits vont être recalculés	The maintenance not done yet will be recalculated
+Les livreurs sont les employés dont le poste est « Livreur »	Delivery people are the employees whose position is « Delivery person »
+les matières et lancer la production	the materials and start production
+Les matières réservées reviennent dans le stock	The reserved materials go back to stock
+Les matières réservées sont utilisées par l'atelier (fabrication en cours	The reserved materials are used by the workshop (manufacturing in progress
+Les mesures actuelles des autres tailles sont remplacées et marquées « à vérifier »	The current measurements of the other sizes are replaced and marked « to check »
+Les paquets commandés sont remis en stock (ils seront repris si vous la restaurez	The ordered packages are put back in stock (they will be taken again if you restore it
+Les paquets reviennent dans le stock. Cette action est définitive	The packages go back to stock. This action is final
+Les pièces	The parts
+Les quantités de	The quantities of
+les téléphones du Wi-Fi peuvent être bloqués	phones on the Wi-Fi may be blocked
+Les ventes arrivées à la facture apparaîtront ici	Sales that reached the invoice will appear here
+Les ventes sont lues dans CONTENIR (ou COMMANDE.PRODUITS	Sales are read from CONTENIR (or COMMANDE.PRODUITS
+libelle	label
+Lien	Link
+LIEN ACTUEL	CURRENT LINK
+Lien de la demande d'achat invalide. Ouvrez à nouveau le lien de l'e-mail	Invalid purchase request link. Open the e-mail link again
+Lien de suivi invalide. Scannez à nouveau le QR code de votre étiquette	Invalid tracking link. Scan the QR code on your label again
+Lien du devis invalide. Ouvrez à nouveau le lien de l'e-mail	Invalid quote link. Open the e-mail link again
+Lien pour le téléphone	Link for the phone
+Lien pour le téléphone du client	Link for the client's phone
+Lien téléphone	Phone link
+ligne(s) sans prix d'achat	line(s) without a purchase price
+lignes	lines
+Lin	Linen
+Lire la photo d'un bon de commande (vous pouvez aussi glisser l'image sur la page	Read the photo of a purchase order (you can also drag the image onto the page
+Lire un bon	Read an order form
+Liste des clients	Client list
+Liste des commandes	Order list
+liste des devis	quote list
+Liste des employés	Employee list
+Liste des fournisseurs	Supplier list
+Liste des équipements	Equipment list
+Livraison	Delivery
+livraison attendue le	delivery expected on
+Livraison de	Delivery of
+Livraison demain	Delivery tomorrow
+Livraison en retard	Late delivery
+livraison en retard de	delivery late by
+Livraison prevue le	Delivery planned on
+Livraison prévue demain	Delivery planned tomorrow
+Livraison prévue le	Delivery planned on
+Livraison souhaitée	Desired delivery
+Livraison souhaitée le	Desired delivery on
+livre	delivered
+livree	delivered
+livrees	delivered
+Livreur	Delivery person
+Livreur choisi à la main	Delivery person chosen by hand
+Livreur à affecter	Delivery person to assign
+Livrée	Delivered
+Livrée le	Delivered on
+livrée mais pas encore payée	delivered but not paid yet
+Livrée sans signature enregistrée	Delivered without a saved signature
+Livrée · cliquez pour voir, imprimer ou envoyer	Delivered · click to view, print or send
+Livrée, pas encore payée	Delivered, not paid yet
+Livrées	Delivered
+Livrées 42% (20	Delivered 42% (20
+Login	Login
+Login existant	Existing login
+Login manquant	Missing login
+Longueur	Length
+Longueur de manche	Sleeve length
+Longueur totale	Total length
+Lui envoyer ce SMS de vœux	Send them this greeting SMS
+Lui envoyer la commande par e-mail maintenant ?	Send them the order by e-mail now?
+lycra	lycra
+m de tissu	m of fabric
+Machine	Machine
+Machine bloquée	Machine locked
+Machine point d'arrêt	Bartack machine
+Machine à boutons	Button machine
+Machine à coudre	Sewing machine
+machines	machines
+Machines et maintenance	Machines and maintenance
+madame	madam
+magasin	store
+Magasinier	Storekeeper
+mahdia	Mahdia
+mahres	Mahres
+Mai	May
+Mai 2025	May 2025
+mail	mail
+Maille	Knit
+maille fine	fine knit
+maillot	swimsuit
+Maintenance	Maintenance
+Maintenance bientôt	Maintenance soon
+Maintenance en retard	Maintenance late
+manche	sleeve
+manches courtes	short sleeves
+Manches détachées du corps sur	Sleeves apart from the body on
+manouba	Manouba
+manque	missing
+Manque pour l'atelier	Missing for the workshop
+manteau	coat
+Manuelle	Manual
+Marchandise reçue	Goods received
+Marchandise reçue le	Goods received on
+Marge	Margin
+Marque	Brand
+Marque de la machine	Machine brand
+Marquer la facture payée	Mark the invoice as paid
+Marquer livrée	Mark as delivered
+Marquer payée	Mark as paid
+Marquer prête	Mark as ready
+Marquer prête : les paquets entrent en stock	Mark as ready: the packages go into stock
+marquée	marked
+Marron	Brown
+Mars	March
+Mars 2025	March 2025
+Masquer le mot de passe	Hide the password
+Masquer les terminées	Hide finished
+Masse Salariale	Payroll
+Matière	Material
+matière chaude et épaisse	warm and thick material
+matière coupe-vent	windproof material
+matière isolante	insulating material
+matière très chaude	very warm material
+Matières populaires	Popular materials
+Matières premières	Raw materials
+mauve	mauve
+medenine	Medenine
+megrine	Megrine
+Meilleurs fournisseurs	Best suppliers
+menzel bourguiba	Menzel Bourguiba
+menzel temime	Menzel Temime
+Merci	Thank you
+merci ! Votre	thank you! Your
+Merci ! Votre accord est enregistré : la commande est confirmée	Thank you! Your agreement is saved: the order is confirmed
+Merci ! Votre commande	Thank you! Your order
+Merci d'avoir accepté notre demande	Thank you for accepting our request
+Merci de confirmer cette demande (lien, e-mail ou téléphone	Please confirm this request (link, e-mail or phone
+Merci de le	Please
+Merci de nous confirmer si vous acceptez cette commande (référence ACH	Please confirm whether you accept this order (reference ACH
+Merci de signer ce bon de commande (cachet et signature) depuis le lien « Suivre ma commande »	Please sign this purchase order (stamp and signature) from the « Track my order » link
+merci pour votre confiance	thank you for your trust
+Merci pour votre demande. Voici votre devis	Thank you for your request. Here is your quote
+message	message
+Mesurer avec l'IA	Measure with AI
+Mesures	Measurements
+Mesures des produits	Product measurements
+Mesures enregistrées	Measurements saved
+Mesures proposées par l'IA à partir de la photo : contrôlez-les sur une pièce, corrigez si	Measurements suggested by the AI from the photo: check them on a piece, correct if
+Mesures vérifiées	Measurements checked
+Mesures vérifiées par l'atelier	Measurements checked by the workshop
+Mesures · taille	Measurements · size
+Mettez un expéditeur de la page « Personnaliser Expéditeur »	Set a sender on the « Customize Sender » page
+Mettez à jour les informations de	Update the information of
+Mettre à jour l'employé	Update the employee
+Mettre à la corbeille	Move to the bin
+Minimum 6 caractères	Minimum 6 characters
+Mo	MB
+mobile	mobile
+modele	model
+Modification	Edit
+Modification impossible	Cannot edit
+Modification échouée (email déjà utilisé ?	Edit failed (e-mail already used?
+Modifier	Edit
+Modifier cet employé	Edit this employee
+Modifier l'article	Edit the item
+Modifier l'employé	Edit the employee
+Modifier la commande	Edit the order
+Modifier la fiche	Edit the record
+Modifier le client	Edit the client
+Modifier le fournisseur	Edit the supplier
+Modifiez les coordonnées, le poste ou la rémunération pour Oracle	Edit the contact details, position or pay for Oracle
+Modifiez les informations de la machine puis enregistrez	Edit the machine information then save
+modifiée	modified
+module	module
+Module Client : base Oracle non connectée	Client module: Oracle database not connected
+module Stock	Stock module
+Modèle	Model
+Modèle enregistré depuis «	Model saved from «
+Modèle et responsable	Model and manager
+Modèle inconnu	Unknown model
+Modèle inconnu : la machine a reçu les	Unknown model: the machine received the
+mohair	mohair
+Mois	Month
+Mois d'anniversaire	Birthday month
+Mois dernier	Last month
+moknine	Moknine
+Molleton	Fleece
+monastir	Monastir
+monsieur	sir
+Montant	Amount
+Montant (DT	Amount (DT
+MONTANT CONFIRMÉ	CONFIRMED AMOUNT
+MONTANT DE LA COMMANDE	ORDER AMOUNT
+Montant total (DT	Total amount (DT
+Mot de passe	Password
+Mot de passe (min 6 caractères	Password (min 6 characters
+Mot de passe court	Short password
+Mot de passe oublié — Réinitialisation	Forgotten password — Reset
+Mot de passe réinitialisé	Password reset
+Mot de passe trop court	Password too short
+Moteur	Motor
+Moteur d'aspiration	Suction motor
+Moteurs	Motors
+mourouj	Mourouj
+Mousseline	Muslin
+msaken	Msaken
+même produit ou même catégorie), ramené à	same product or same category), brought back to
+même région	same region
+même ville	same city
+n'a pas d'adresse e-mail valide	has no valid e-mail address
+n'a pas d'adresse e-mail valide (table CLIENTS, colonne EMAIL : «	has no valid e-mail address (CLIENTS table, EMAIL column: «
+n'a pas d'e-mail : imprimez la facture depuis la commande	has no e-mail: print the invoice from the order
+n'a pas d'e-mail : imprimez-le depuis l'onglet Ventes	has no e-mail: print it from the Sales tab
+n'a pas de numéro de mobile valide (table CLIENTS, colonne TEL : «	has no valid mobile number (CLIENTS table, TEL column: «
+n'a pas de plafond de crédit (CLIENTS.PLAFOND = 0	has no credit limit (CLIENTS.PLAFOND = 0
+n'a pas pu être envoyé	could not be sent
+n'a pas pu être envoyé à	could not be sent to
+n'a pas pu être envoyée à	could not be sent to
+n'a pas pu être réservé	could not be reserved
+n'a pas été prévenu par e-mail : le compte Gmail	was not notified by e-mail: the Gmail account
+n'a pas été prévenu par SMS : la clé (fichier cle_sms.txt) ou SENDER manque	was not notified by SMS: the key (file cle_sms.txt) or SENDER is missing
+n'a rien à fabriquer	has nothing to manufacture
+n'est pas dans le catalogue : la machine a reçu les pièces	is not in the catalogue: the machine received the parts
+n'existe plus	no longer exists
+n'existe plus dans la base	no longer exists in the database
+nabeul	Nabeul
+Naissance	Birth
+ne peut pas être négatif	cannot be negative
+ne peut pas être négative	cannot be negative
+ne peuvent pas être arrêtées le même jour	cannot be stopped on the same day
+Net calculé	Calculated net
+neuf	new
+niveau maximum	maximum level
+Noir	Black
+Nom	Name
+Nom (A-Z	Name (A-Z
+Nom (ex	Name (e.g.
+Nom (ex : Bordeaux	Name (e.g. Burgundy
+Nom (Z-A	Name (Z-A
+Nom complet	Full name
+Nom d'utilisateur	Username
+Nom d'utilisateur ou mot de passe incorrect	Wrong username or password
+Nom de famille	Last name
+Nom de la	Name of the
+Nom de la couleur	Colour name
+Nom de la pièce	Part name
+Nom du fournisseur	Supplier name
+Nom du produit	Product name
+Nom et prénom	Full name
+Nombre d'exemplaires	Number of copies
+Nombre de commandes	Number of orders
+Nombre de commandes par mois	Number of orders per month
+Nombre de commandes par statut (total	Number of orders by status (total
+Nombre de paquets	Number of packages
+Nombre de pièces en taille	Number of pieces in size
+NON configure	NOT configured
+non envoyé	not sent
+non envoyée	not sent
+non paye	not paid
+non payé	not paid
+Non planifiées	Not planned
+Non renseignée	Not filled in
+Non vérifié	Not checked
+Non vérifié · achat	Not checked · purchase
+Non évalué	Not rated
+Normale	Normal
+Note	Note
+Note de la page Produits	Note from the Products page
+Note moyenne	Average rating
+Note moyenne par type	Average rating by type
+Note pour l'atelier	Note for the workshop
+Note pour le client (facultatif	Note for the client (optional
+Note pour le fournisseur (facultatif	Note for the supplier (optional
+noter sa réponse	record their answer
+Notifications	Notifications
+Notifications : rien de nouveau	Notifications: nothing new
+Nous avons bien reçu la marchandise	We have received the goods
+Nouveau	New
+Nouveau client	New client
+Nouveau devis	New quote
+NOUVEAU FOURNISSEUR	NEW SUPPLIER
+Nouveau fournisseur ajouté	New supplier added
+Nouveau mot de passe	New password
+Nouveau produit	New product
+Nouveaux articles	New items
+Nouveaux clients	New clients
+Nouvel article	New item
+Nouvel employé	New employee
+Nouvel équipement	New equipment
+Nouvelle	New
+Nouvelle commande	New order
+Nouvelle commande pour ce client	New order for this client
+Nouvelle couleur de l'article	New colour for the item
+Nouvelle demande	New request
+Nouvelle demande d'achat	New purchase request
+Nouvelle demande de production	New production request
+Nouvelle dimension	New dimension
+nouvelle(s) notification(s	new notification(s
+Nouvelles (non vues	New (unseen
+Nouvelles demandes	New requests
+nouvelles notifications	new notifications
+Novembre	November
+Numéro de téléphone	Phone number
+N° BC	PO no.
+N° commande	Order no.
+N° de livraison	Delivery no.
+N° de série	Serial no.
+Octobre	October
+Offre	Offer
+Offre d'anniversaire envoyée à	Birthday offer sent to
+On ne peut pas planifier un entretien dans le passé	You cannot plan maintenance in the past
+onglet	tab
+onglet « Prix d'achat des articles »	tab « Item purchase prices »
+onze	eleven
+Opération non effectuée dans Oracle	Operation not done in Oracle
+Or	Gold
+Orange	Orange
+order	order
+Ordre	Order
+Ordre de fabrication	Manufacturing order
+Ordre de fabrication envoyé	Manufacturing order sent
+Ordre de fabrication OF	Manufacturing order OF
+Ordre de fabrication pour la commande	Manufacturing order for the order
+Ordre de fabrication terminé	Manufacturing order finished
+Ordre OF	Order OF
+Origine	Origin
+ou créer une nouvelle commande ?	or create a new order?
+ou répondez à l'e-mail / appelez-nous	or reply to the e-mail / call us
+ouverture	opening
+Ouverture bas	Bottom opening
+ouvrez « Suivre ma commande » et téléversez l'image de votre	open « Track my order » and upload the image of your
+Ouvrir / modifier le devis	Open / edit the quote
+Ouvrir Clients	Open Clients
+Ouvrir Commandes	Open Orders
+Ouvrir Employés	Open Employees
+Ouvrir Fournisseurs	Open Suppliers
+Ouvrir l'application	Open the application
+Ouvrir la fiche de mesures de	Open the measurement sheet of
+Ouvrir la gestion des employés	Open employee management
+Ouvrir le dossier ?	Open the folder?
+Ouvrir le fichier ?	Open the file?
+Ouvrir le lien	Open the link
+Ouvrir le module Commandes	Open the Orders module
+Ouvrir le module Employés	Open the Employees module
+Ouvrir le module Produits	Open the Products module
+Ouvrir Produits	Open Products
+Ouvrir Équipements	Open Equipment
+Où en est ma commande ?	Where is my order?
+pack	pack
+packs	packs
+Page	Page
+page Commandes	Orders page
+page Produits	Products page
+Page Stock	Stock page
+page(s) A4	A4 page(s)
+paie	pay
+Paiement	Payment
+Paiement en attente	Payment pending
+Paiement encaissé	Payment collected
+paiement « Payé »	« Paid » payment
+Palette	Palette
+panneau	panel
+Pantalon	Trousers
+Pantalon plié ou jambes collées : la longueur vient surtout du tableau des tailles	Folded trousers or legs together: the length comes mainly from the size chart
+Pantalon · Coton	Trousers · Cotton
+pants	trousers
+paquet	package
+paquet de	package of
+Paquet standard	Standard package
+Paquet XS → XXL	Package XS → XXL
+paquet(s)   ·   prix en dinars tunisiens (DT	package(s)   ·   prices in Tunisian dinars (DT
+paquet(s) au fournisseur	package(s) to the supplier
+paquet(s) au total	package(s) in total
+paquet(s) dans le stock	package(s) in stock
+paquet(s) de	package(s) of
+paquet(s) en stock	package(s) in stock
+paquet(s) personnalisé(s	custom package(s
+paquet(s) personnalisé(s) déjà commandé(s) par ce client	custom package(s) already ordered by this client
+paquet(s) pour restaurer la commande	package(s) to restore the order
+paquet(s) sur	package(s) out of
+paquet(s) vendu(s) en 30 jours	package(s) sold in 30 days
+paquet(s) · commandée le	package(s) · ordered on
+paquet(s)/jour · commander	package(s)/day · order
+Paquets	Packages
+Paquets de toutes les tailles XS → XXL	Packages of all sizes XS → XXL
+PAQUETS EN STOCK	PACKAGES IN STOCK
+Paquets en stock (couleur choisie	Packages in stock (chosen colour
+Paquets en stock (toutes les couleurs	Packages in stock (all colours
+paquets entrés en stock	packages added to stock
+paquets vendus en 30 jours · stock	packages sold in 30 days · stock
+PAQUETS VOULUS	PACKAGES WANTED
+paquets voulus dans chaque couleur	packages wanted in each colour
+Paquets voulus par couleur	Packages wanted per colour
+PAQUETS À PRODUIRE	PACKAGES TO PRODUCE
+par défaut	by default
+Par e-mail	By e-mail
+par e-mail ou par téléphone	by e-mail or by phone
+par le client (lien de l'e-mail	by the client (e-mail link
+par le lien de l'e-mail	through the e-mail link
+par mois	per month
+Par statut	By status
+Par téléphone	By phone
+Par ville	By city
+Parc de l'atelier	Workshop fleet
+Parc machines de l'atelier : état, maintenance, pièces d'usure et sécurité	Workshop machine fleet: status, maintenance, wear parts and safety
+Pare-feu : la règle n'a pas été ajoutée	Firewall: the rule was not added
+Pare-feu : règle ajoutée	Firewall: rule added
+Pare-feu Windows	Windows firewall
+Parlez maintenant, ex. : « client Amira, deux robes et un kaftan, payé »	Speak now, e.g.: « client Amira, two dresses and a kaftan, paid »
+parmi les	among the
+part	share
+part à l'atelier	goes to the workshop
+Partenaires et approvisionnement	Partners and supply
+partie e-mail de commande.cpp (mot de passe d'application Google, pas le mot de passe normal	e-mail part of commande.cpp (Google app password, not the normal password
+partie SMS de commande.cpp	SMS part of commande.cpp
+partiel	partial
+Pas d'e-mail	No e-mail
+Pas d'e-mail pour ce client	No e-mail for this client
+Pas d'e-mail valide pour ce client	No valid e-mail for this client
+Pas d'e-mail valide pour ce fournisseur	No valid e-mail for this supplier
+pas d'entretien le dimanche · machines hors service ou sous cadenas écartées	no maintenance on Sundays · machines out of service or locked are skipped
+Pas de crédit autorisé (plafond = 0	No credit allowed (limit = 0
+Pas de photo : l'IA utilise le tableau des tailles standard	No photo: the AI uses the standard size chart
+Pas encore de mesures	No measurements yet
+Pas encore de mesures pour cette taille : ajoutez des dimensions, ou « Mesurer avec l'IA »	No measurements yet for this size: add dimensions, or « Measure with AI »
+Pas encore de signature du client (lien de suivi ou	No client signature yet (tracking link or
+pas encore payée	not paid yet
+pas paye	not paid
+pastille	badge
+paye	paid
+payee	paid
+payer	pay
+Payé	Paid
+payée	paid
+Payée le	Paid on
+payée à crédit	paid on credit
+PDF créé avec succès	PDF created successfully
+PDF joint	PDF attached
+PDF joint à cet e-mail	PDF attached to this e-mail
+PDF — un document à envoyer ou imprimer	PDF — a document to send or print
+Permanent	Permanent
+Personnalisé	Custom
+petit	small
+peut commencer	can start
+peut être	can be
+peut être imprimé	can be printed
+Photo	Photo
+Photo absente ou silhouette introuvable : mesures tirées du tableau des tailles standard	Photo missing or silhouette not found: measurements taken from the standard size chart
+Photo d'origine	Original photo
+Photo du produit	Product photo
+Photo et description	Photo and description
+Photo et lignes de mesure	Photo and measurement lines
+photo ou capture d'écran ?). Envoyez le scan ou la photo de la signature sur papier blanc	photo or screenshot?). Send the scan or photo of the signature on white paper
+Photos, saisons, compositions et prix	Photos, seasons, compositions and prices
+pieces	pieces
+pied	foot
+Pied presseur	Presser foot
+Pieds presseurs	Presser feet
+pince	dart
+Pince à bouton	Button clamp
+Piqueuse plate Nexio, coupe-fil automatique	Nexio flatbed machine, automatic thread cutter
+Piqueuse plate électronique, coupe-fil automatique	Electronic flatbed machine, automatic thread cutter
+Piqueuse plate, coupe-fil automatique	Flatbed machine, automatic thread cutter
+Piqueuse plate, moteur direct	Flatbed machine, direct-drive motor
+Piqueuse plate, moteur à courroie	Flatbed machine, belt motor
+pièce	piece
+pièce bientôt usée	part almost worn
+Pièce changée	Part changed
+pièce chaude	warm piece
+pièce d'hiver	winter piece
+pièce d'hiver traditionnelle	traditional winter piece
+pièce de dessus	outer piece
+pièce à changer	part to change
+pièce à superposer	layering piece
+pièce(s) par paquet	piece(s) per package
+pièce(s) vendue(s	piece(s) sold
+PIÈCES	PIECES
+PIÈCES / PAQUET	PIECES / PACKAGE
+pièces au total	pieces in total
+pièces bientôt usées	parts almost worn
+Pièces d'usure de la machine sélectionnée	Wear parts of the selected machine
+pièces dans un paquet	pieces in a package
+Pièces de «	Parts of «
+Pièces en bon état	Parts in good condition
+pièces habituelles du type «	usual parts of the type «
+Pièces par paquet	Pieces per package
+pièces à changer	parts to change
+PIÈCES À PRODUIRE	PIECES TO PRODUCE
+PIÈCES À PRODUIRE PAR TAILLE	PIECES TO PRODUCE PER SIZE
+pièces) produits par l'atelier	pieces) produced by the workshop
+Placez cloudflared à côté de l'application, puis réessayez	Put cloudflared next to the application, then try again
+Plafond	Limit
+Plafond de crédit	Credit limit
+Plafond de crédit dépassé pour	Credit limit exceeded for
+Planification	Planning
+Planifiée	Planned
+Planning	Schedule
+Planning d'entretien	Maintenance schedule
+Planning d'entretien automatique des 30 prochains jours	Automatic maintenance schedule for the next 30 days
+Planning d'entretien · 30 prochains jours	Maintenance schedule · next 30 days
+plateau	tray
+Plateau de base	Base plate
+plein	full
+Plein temps	Full time
+Plus aucun paquet en stock	No more packages in stock
+Plus aucun paquet · fournisseur	No more packages · supplier
+Plus que	Only
+Plus rien à fabriquer pour cette commande	Nothing more to manufacture for this order
+Plus récent	Most recent
+Plus tard	Later
+Plus valable : renvoyez un devis à jour	No longer valid: send an updated quote
+PNG — une image par page	PNG — one image per page
+poids	weight
+Pointage d'un employé	Employee attendance
+Pointage réinitialisé	Attendance reset
+Pointage validé	Attendance validated
+Poitrine	Chest
+poitrine, taille, hanches : ± 6 cm par taille ; longueur : ± 1 cm	chest, waist, hips: ± 6 cm per size; length: ± 1 cm
+polaire	fleece
+polo	polo shirt
+polyester	polyester
+pompe	pump
+Pompe à eau	Water pump
+Popeline	Poplin
+Poser le cadenas	Set the lock
+Poser ou retirer le cadenas de la machine sélectionnée	Set or remove the lock on the selected machine
+Poser un cadenas	Set a lock
+Poste	Position
+Poste & Rémunération	Position & Pay
+Poste / Fonction	Position / Job
+Pour	For
+Pour confirmer ce devis	To confirm this quote
+pour garder les autres couleurs	to keep the other colours
+pour lancer un ordre de fabrication à l'atelier	to start a manufacturing order at the workshop
+pour le	for the
+Pour le client	For the client
+Pour le stock (aucun client	For stock (no client
+Pour que le QR code et les boutons des e-mails s'ouvrent sur le téléphone du client	So that the QR code and e-mail buttons open on the client's phone
+Pour tester : exécutez sql/darsan3a_base.sql dans SQL Developer	To test: run sql/darsan3a_base.sql in SQL Developer
+Pour un paquet de	For a package of
+pour une livraison le	for a delivery on
+Pourquoi cette saison ?	Why this season?
+Pouvez-vous livrer cette commande	Can you deliver this order
+prend	takes
+prenom	first name
+preparation	preparation
+prevision	forecast
+Prime	Bonus
+Prime actuelle	Current bonus
+Prime synchronisée	Bonus synchronized
+principal	main
+Printemps	Spring
+Printemps (0	Spring (0
+Priorité	Priority
+priorité Urgente, à livrer le	Urgent priority, to deliver on
+Prix	Price
+PRIX / PAQUET	PRICE / PACKAGE
+prix convenu	agreed price
+Prix d'achat	Purchase price
+Prix d'achat (pièce	Purchase price (piece
+Prix d'achat des articles	Item purchase prices
+prix d'achat à saisir	purchase price to enter
+Prix d'un paquet	Price of a package
+PRIX D'UNE PIÈCE	PRICE OF ONE PIECE
+Prix de vente (pièce	Selling price (piece
+PRIX DU PAQUET	PACKAGE PRICE
+PRIX DU PAQUET (COULEUR CHOISIE	PACKAGE PRICE (CHOSEN COLOUR
+prix n'ont pas pu être enregistrés	prices could not be saved
+Prix paquet	Package price
+Prix payé au fournisseur pour	Price paid to the supplier for
+Prix pièce	Piece price
+Prix unitaire	Unit price
+Prochain palier	Next level
+PROCHAINE MAINTENANCE	NEXT MAINTENANCE
+Prochaines maintenances	Upcoming maintenance
+Production	Production
+Production lancée	Production started
+production peut commencer	production can start
+Production terminée	Production finished
+Production terminée : les paquets sont entrés dans le stock de la couleur	Production finished: the packages went into the stock of the colour
+Produit	Product
+Produit ajouté	Product added
+Produit introuvable	Product not found
+Produit retiré	Product removed
+PRODUIT sans COULEURS_DISPO : executez sql/darsan3a_base.sql	PRODUIT without COULEURS_DISPO: run sql/darsan3a_base.sql
+PRODUIT sans STOCK_COULEURS : executez sql/maj_sans_perte.sql	PRODUIT without STOCK_COULEURS: run sql/maj_sans_perte.sql
+PRODUIT sans TYPE_TISSU / SAISON : executez sql/darsan3a_base.sql	PRODUIT without TYPE_TISSU / SAISON: run sql/darsan3a_base.sql
+Produit supprimé (PRD	Product deleted (PRD
+Produit, couleur et nombre de paquets voulus. Chaque couleur garde son prix d'une pièce	Product, colour and number of packages wanted. Each colour keeps its price per piece
+Produits	Products
+Produits commandés (paquets	Ordered products (packages
+Produits modifiés · total	Products modified · total
+programme officiel de Cloudflare, environ 60 Mo, depuis	official Cloudflare program, about 60 MB, from
+Proposer les mesures des autres tailles à partir de la taille	Suggest the measurements of the other sizes from size
+Proposer les quantités	Suggest the quantities
+Proposées par l'IA : à vérifier	Suggested by the AI: to check
+Prénom	First name
+Préparation	Preparation
+Préparation 21% (10	Preparation 21% (10
+PRÉSENCES	ATTENDANCE
+Présences validées	Attendance validated
+Présent	Present
+Présents aujourd'hui	Present today
+Prévisions de stock	Stock forecast
+Prévu le	Planned on
+Prévue aujourd'hui	Planned today
+Prévue le	Planned on
+prêt	ready
+prêt, les paquets iront dans la commande et le bon de livraison pourra être imprimé	ready, the packages will go into the order and the delivery note can be printed
+Prête	Ready
+prête le	ready on
+prête à livrer	ready to deliver
+Prêtes	Ready
+Prêtes ce mois	Ready this month
+puis confirmation de la réception	then confirmation of reception
+puis les pièces d'usure sont créées	then the wear parts are created
+Pull	Sweater
+pullover	pullover
+QR code et boutons des e-mails sur le téléphone du client	QR code and e-mail buttons on the client's phone
+qu'elle est reçue (module Stock), l'atelier revérifie	it is received (Stock module), the workshop rechecks
+Quand elle sera prête, la commande de	When it is ready, the order of
+Quand il sera	When it is
+Quand la quantité descend à ce niveau, l'article passe en alerte « à commander »	When the quantity goes down to this level, the item goes on « to order » alert
+Quand le fournisseur aura accepté	When the supplier has accepted
+quantite	quantity
+QUANTITÉ	QUANTITY
+Quantité ajustée au stock disponible	Quantity adjusted to the available stock
+Quantité en stock	Quantity in stock
+Quantité insuffisante dans le stock	Not enough quantity in stock
+Quantité reçue	Quantity received
+quantité × dernier prix d'achat	quantity × last purchase price
+Quantité à produire	Quantity to produce
+quantités entrées dans le stock	quantities added to stock
+quatre	four
+qui tourne	that runs
+quinze	fifteen
+Quitter	Quit
+Quitter la session et revenir à la page de connexion	End the session and go back to the sign-in page
+Quota journalier dépassé	Daily quota exceeded
+raconte une	tells a
+rades	Rades
+Raison	Reason
+raisons	reasons
+rapide	fast
+ras jebel	Ras Jebel
+recalcule le total	recalculates the total
+reception	reception
+Rechercher	Search
+Rechercher par nom, email, téléphone, ville	Search by name, e-mail, phone, city
+Rechercher un achat : demande, fournisseur, article	Search a purchase: request, supplier, item
+Rechercher un article, une couleur, un fournisseur	Search an item, a colour, a supplier
+Rechercher un article, une matière, une couleur	Search an item, a material, a colour
+Rechercher un client	Search a client
+Rechercher un employé	Search an employee
+Rechercher un employé, un poste, un CIN	Search an employee, a position, an ID card
+Rechercher un fournisseur	Search a supplier
+Rechercher un produit à mesurer	Search a product to measure
+Rechercher un équipement, une marque, un n° de série	Search equipment, a brand, a serial no.
+Rechercher une commande	Search an order
+Rechercher une commande, un client	Search an order, a client
+Rechercher une commande, un client, un livreur	Search an order, a client, a delivery person
+Rechercher une demande, un produit, une couleur	Search a request, a product, a colour
+Rechercher une machine, une marque…	Search a machine, a brand…
+Rechercher une vente : devis, commande, client	Search a sale: quote, order, client
+reconnais avoir reçu la commande	acknowledge receiving the order
+reconnue directement	recognized directly
+Recouvreuse	Coverstitch machine
+refus	refusal
+refuse la demande	refuses the request
+refuse le devis	refuses the quote
+Refuser	Refuse
+Refuser le devis	Refuse the quote
+refusez-la et faites une nouvelle demande	refuse it and make a new request
+Refusé	Refused
+Refusé par le client	Refused by the client
+Refusée	Refused
+Refusée par le fournisseur	Refused by the supplier
+Refusés	Refused
+regles	rules
+regroupez les quantités sur une seule ligne	group the quantities on a single line
+rembours	refund
+rembourse	refunded
+Remboursé	Refunded
+remboursée	refunded
+Remise	Discount
+remise du devis	quote discount
+Remise du fournisseur	Supplier discount
+Remise fidélité	Loyalty discount
+Remise à neuf à chaque entretien du planning	Refurbished at each scheduled maintenance
+Remise, livraison et total	Discount, delivery and total
+Remplacer	Replace
+Remplacer toutes les mesures (même celles déjà vérifiées) par celles de l'IA ?	Replace all measurements (even those already checked) with the AI's?
+Remplissez d'abord les mesures de la taille	First fill in the measurements of size
+Renseignez l'article, puis le stock, la composition et le prix de chaque couleur	Fill in the item, then the stock, composition and price of each colour
+Renseignez le fournisseur : il est enregistré dans la base Oracle	Fill in the supplier: it is saved in the Oracle database
+Renseignez les coordonnées, le poste et la catégorie pour Oracle	Fill in the contact details, position and category for Oracle
+Renseignez les informations du client puis enregistrez	Fill in the client's information then save
+Requête non prise en charge	Request not supported
+reservoir	tank
+resistance	heating element
+Responsable	Manager
+Restauration	Restore
+Restauration impossible	Restore impossible
+Restauration impossible : le crédit de	Restore impossible: the credit of
+Restaurer	Restore
+resume	summary
+Retapez le nouveau mot de passe	Retype the new password
+Retard	Delay
+Retardée	Delayed
+retirees	removed
+Retirer ce produit	Remove this product
+Retirer cette dimension	Remove this dimension
+Retirer cette ligne	Remove this line
+Retirer cette notification	Remove this notification
+Retirer le cadenas	Remove the lock
+Retour	Back
+Revenir à la composition du paquet définie dans le module Produits	Go back to the package composition defined in the Products module
+reviennent dans le stock	go back to stock
+Revérifier le stock	Recheck the stock
+REÇU	RECEIVED
+Reçu et signé par le client	Received and signed by the client
+reçu(s) · stock	received · stock
+Reçue	Received
+Reçue (historique	Received (history
+Reçue le	Received on
+Reçue par le client · facture avec sa signature : imprimer ou envoyer	Received by the client · invoice with their signature: print or send
+reçus	received
+Rien à fabriquer pour cette commande	Nothing to manufacture for this order
+right	right
+Robe	Dress
+Robe · Lin	Dress · Linen
+Rose	Pink
+Rouge	Red
+roulette	wheel
+Roulettes	Wheels
+rubrique	section
+rule	rule
+Rupture	Out of stock
+Rupture de stock	Out of stock
+Rupture de stock : lancez une demande de production	Out of stock: start a production request
+Rupture de stock après la commande	Out of stock after the order
+Rupture prévue	Out of stock expected
+Rupture prévue dans	Out of stock expected in
+Rythme / jour	Pace / day
+Règle de gestion	Business rule
+règlement en cours	payment in progress
+Règles : jamais deux machines du même type arrêtées le même jour	Rules: never two machines of the same type stopped on the same day
+Réapprovisionnement	Restocking
+Réception	Reception
+Réception confirmée	Reception confirmed
+Réception confirmée et signée par	Reception confirmed and signed by
+Réceptionner	Receive
+Réceptionner : la marchandise est arrivée, elle entre dans le stock	Receive: the goods have arrived, they go into stock
+Réceptionner la marchandise	Receive the goods
+Réceptionné par	Received by
+Réf	Ref
+Réf. PRD	Ref. PRD
+Référence du modèle	Model reference
+Réglages	Settings
+Régler le crédit	Settle the credit
+Réglée le	Paid on
+Réinitialiser le mot de passe	Reset the password
+Réinitialiser le pointage	Reset the attendance
+Rémunération	Pay
+Répartition des commandes	Order distribution
+Répartition des employés	Employee distribution
+Répartition des employés par poste	Employee distribution by position
+Répartition par type	Distribution by type
+Répartition par état	Distribution by status
+répondez à l'e-mail du devis ou appelez-nous : la commande est lancée dès votre accord	reply to the quote e-mail or call us: the order starts as soon as you agree
+Réponse du client, commande, supprimer	Client's answer, order, delete
+réservés pour	reserved for
+Résistance	Heating element
+Résistances	Heating elements
+s'appelle	is called
+Sa date de dernière maintenance sera mise à jour	Its last maintenance date will be updated
+Saisie	Input
+Saisie incorrecte	Wrong input
+Saisie vocale	Voice input
+Saisissez l'adresse de livraison	Enter the delivery address
+Saisissez le nom de l'article	Enter the item name
+Saison	Season
+Saison enregistrée	Season saved
+Saison inconnue	Unknown season
+sakiet ezzit	Sakiet Ezzit
+Salaire	Salary
+Salaire de base	Base salary
+SALAIRE FIXE DU POSTE	FIXED SALARY OF THE POSITION
+Salaire Moyen	Average salary
+Salaire Net	Net salary
+Salaire Net estimé	Estimated net salary
+Sans adresse internet (cloudflared.exe ou suivi_url.txt), le lien ne marche que sur le Wi-Fi de	Without an Internet address (cloudflared.exe or suivi_url.txt), the link only works on the Wi-Fi of
+Sans devis	Without a quote
+sans fil	wireless
+sans manche	sleeveless
+Sans marque	No brand
+Sans photo : pastille seulement	No photo: badge only
+sans remise	without discount
+sarouel	sarouel
+Satin	Satin
+Sauvegarder la prime dans la fiche	Save the bonus in the record
+scan ou photo sur papier blanc	scan or photo on white paper
+Scannez : suivi de la commande	Scan: order tracking
+Scannez le QR code : suivi en direct, signature du bon de commande	Scan the QR code: live tracking, purchase order signature
+Scannez pour accepter	Scan to accept
+Scannez pour confirmer	Scan to confirm
+Se déconnecter	Log out
+secondaire	secondary
+segment	segment
+Semaine dernière	Last week
+Semelle	Sole
+Semelles	Soles
+sept	seven
+Septembre	September
+sera créée	will be created
+sera le total de toutes les couleurs, avec le prix et la composition de la	will be the total of all colours, with the price and composition of the
+sera livrée le	will be delivered on
+serge	twill
+Sergé	Twill
+Serveur de suivi	Tracking server
+Serveur de suivi : aucune adresse réseau locale (Wi-Fi / Ethernet	Tracking server: no local network address (Wi-Fi / Ethernet
+Serveur de suivi : port %d indisponible (%s	Tracking server: port %d unavailable (%s
+Serveur de suivi arrêté : l'e-mail part sans les boutons Confirmer / Refuser ; le client répond	Tracking server stopped: the e-mail goes without the Confirm / Refuse buttons; the client answers
+Ses commandes de ce mois ont automatiquement	Their orders this month automatically
+Seuil	Threshold
+Seuil d'alerte	Alert threshold
+Seul le code secret permet de le retirer	Only the secret code can remove it
+Seul un achat en attente ou refusé peut être supprimé (un achat accepté ou reçu reste dans l'historique	Only a pending or refused purchase can be deleted (an accepted or received purchase stays in the history
+Seule une commande annulée peut être remboursée	Only a cancelled order can be refunded
+Seule une demande en brouillon ou refusée peut être supprimée	Only a draft or refused request can be deleted
+Seule une demande « En cours » peut être marquée prête	Only an « In progress » request can be marked ready
+Seule une image PNG ou JPEG du cachet et de la signature est acceptée	Only a PNG or JPEG image of the stamp and signature is accepted
+Seules les images PNG ou JPEG de 2 Mo au maximum sont acceptées	Only PNG or JPEG images of 2 MB maximum are accepted
+sfax	Sfax
+short	shorts
+sidi bouzid	Sidi Bouzid
+Signature	Signature
+Signature de réception du client : incluse	Client's reception signature: included
+Signature du client	Client signature
+SIGNATURE DU CLIENT À LA RÉCEPTION	CLIENT SIGNATURE ON RECEPTION
+Signature du fournisseur	Supplier signature
+Signature enregistrée	Signature saved
+Signature à la réception	Signature on reception
+signatures	signatures
+signer	sign
+Signer le bon de commande	Sign the purchase order
+Signez avec le doigt dans le cadre, puis confirmez : la boutique est prévenue tout de suite	Sign with your finger in the box, then confirm: the shop is notified straight away
+Signez ici	Sign here
+Signé : cachet et signature reçus par la boutique	Signed: stamp and signature received by the shop
+Silhouette trouvée sur la photo	Silhouette found in the photo
+siliana	Siliana
+Simulation du Salaire Net (Employé sélectionné	Net salary simulation (selected employee
+situation	situation
+Situation en temps réel	Real-time situation
+skirt	skirt
+skirts	skirts
+SMS : commande	SMS: order
+SMS envoyé	SMS sent
+SMS non envoyé	SMS not sent
+Soie	Silk
+son ancien numéro	their old number
+Son crédit diminue de	Their credit goes down by
+Son détail va s'afficher	Its details will be shown
+sont dans la commande	are in the order
+sont dans le stock. Le bon de réception	are in stock. The goods received note
+sont de retour en stock	are back in stock
+sont en stock : imprimez le bon de livraison	are in stock: print the delivery note
+sont prêtes ?	are ready?
+sortie	exit
+Source	Source
+sous cadenas	locked
+Sous cadenas : réparation en cours	Locked: repair in progress
+sous le numéro	under number
+Sous plateau	Sub-plate
+Sous-total	Subtotal
+sousse	Sousse
+sql/maj_sans_perte.sql (connecté avec projet2a), puis Modifier → Enregistrer	sql/maj_sans_perte.sql (connected as projet2a), then Edit → Save
+sql/maj_sans_perte.sql dans SQL Developer, puis « Modifier » → « Enregistrer »	sql/maj_sans_perte.sql in SQL Developer, then « Edit » → « Save »
+Stagiaire	Intern
+Statistiques	Statistics
+Statistiques d'assiduité Oracle	Oracle attendance statistics
+Statistiques des commandes	Order statistics
+Statistiques des fournisseurs	Supplier statistics
+Statut	Status
+Statut actuel	Current status
+Statut de la commande	Order status
+Statut de la livraison	Delivery status
+Statut du compte	Account status
+Statut et crédit	Status and credit
+Statut inconnu	Unknown status
+Statut livraison	Delivery status
+Statut non modifié	Status not changed
+Stock	Stock
+Stock (paquets	Stock (packages
+Stock : %s	Stock: %s
+stock commun	shared stock
+Stock commun à toutes les couleurs : cet article n'a pas encore été enregistré	Stock shared by all colours: this item has not been saved yet
+Stock disponible	Available stock
+Stock du produit non mis à jour	Product stock not updated
+Stock et composition par couleur	Stock and composition by colour
+stock et le	stock and the
+Stock et prix	Stock and prices
+stock et prix d'une pièce : le prix du paquet de chaque couleur est calculé à droite	stock and price of one piece: the package price of each colour is calculated on the right
+Stock faible : tissu lin beige	Low stock: beige linen fabric
+Stock faible après la commande	Low stock after the order
+Stock insuffisant	Not enough stock
+Stock insuffisant : envoyer l'ordre de fabrication à l'atelier	Not enough stock: send the manufacturing order to the workshop
+Stock insuffisant : il manque	Not enough stock: missing
+Stock insuffisant pour «	Not enough stock for «
+Stock non vérifié	Stock not checked
+Stock non vérifié : en attente de l'achat	Stock not checked: waiting for the purchase
+Stock non vérifié : il manque des matières pour cette demande	Stock not checked: materials are missing for this request
+stock non vérifié, achat envoyé	stock not checked, purchase sent
+Stock par couleur	Stock by colour
+Stock par couleur et par taille	Stock by colour and size
+Stock presque épuisé	Stock almost empty
+Stock utilisé	Stock used
+Stock vérifié	Stock checked
+Stock vérifié : tous les paquets sont en stock (bon de livraison prêt	Stock checked: all packages are in stock (delivery note ready
+Stock à atteindre dans chaque couleur	Stock to reach in each colour
+Stock à recevoir	Stock to receive
+stock, crédit, livreur, historique	stock, credit, delivery person, history
+STOCK_COULEURS est introuvable dans la table PRODUIT	STOCK_COULEURS cannot be found in the PRODUIT table
+Style	Style
+Suivant : aperçu  →	Next: preview  →
+Suivez chaque étape de votre commande en direct	Follow each step of your order live
+Suivi	Tracking
+Suivi : adresse internet fixe (suivi_url.txt	Tracking: fixed Internet address (suivi_url.txt
+Suivi : démarrage du tunnel cloudflared	Tracking: starting the cloudflared tunnel
+Suivi : le tunnel cloudflared s'est arrêté	Tracking: the cloudflared tunnel stopped
+Suivi : pas de cloudflared.exe ni de suivi_url.txt -> QR codes valables sur le Wi-Fi de la boutique	Tracking: no cloudflared.exe or suivi_url.txt -> QR codes valid on the shop's Wi-Fi
+Suivi : tunnel internet prêt	Tracking: Internet tunnel ready
+Suivi de commande	Order tracking
+Suivi de la commande	Order tracking
+Suivi et statut des commandes	Order tracking and status
+Suivi par l'atelier	Followed by the workshop
+Suivre ma commande	Track my order
+Suppression	Deletion
+Suppression d'employé	Employee deletion
+Suppression impossible	Cannot delete
+Suppression impossible pour	Cannot delete for
+Suppression non effectuée dans Oracle	Deletion not done in Oracle
+Suppression échouée (le client a peut-être des commandes	Deletion failed (the client may have orders
+Supprimer	Delete
+Supprimer ce paquet définitivement ?	Delete this package permanently?
+Supprimer cet achat	Delete this purchase
+Supprimer cet employé	Delete this employee
+Supprimer définitivement	Delete permanently
+Supprimer définitivement (elle ne pourra plus être restaurée	Delete permanently (it can no longer be restored
+Supprimer définitivement la commande	Delete the order permanently
+Supprimer définitivement les	Permanently delete the
+Supprimer l'article	Delete the item
+Supprimer la commande	Delete the order
+Supprimer la demande	Delete the request
+Supprimer la pièce	Delete the part
+Supprimer le client	Delete the client
+Supprimer le devis	Delete the quote
+Supprimer le fournisseur	Delete the supplier
+Supprimer un fournisseur	Delete a supplier
+supprimée	deleted
+Supprimée le	Deleted on
+Supprimées	Deleted
+sur son téléphone	on their phone
+sur toutes vos commandes ce mois-ci. A tres bientot !	on all your orders this month. See you very soon!
+Surjeteuse	Overlock machine
+Surjeteuse 4 fils	4-thread overlock
+Surjeteuse 4 fils, moteur direct	4-thread overlock, direct-drive motor
+Surjeteuse 5 fils (avec chaînette	5-thread overlock (with chain stitch
+sweat	sweatshirt
+sweater	sweater
+sweaters	sweaters
+Synchronisé avec le statut de la commande	Synchronized with the order status
+Synchronisé avec le statut de la livraison	Synchronized with the delivery status
+Sécurité & Accès au système	Security & System access
+Sélection requise	Selection required
+Sélectionnez au moins un fournisseur avec la case à gauche du tableau	Select at least one supplier with the box on the left of the table
+Sélectionnez d'abord une machine dans le tableau	First select a machine in the table
+tabarka	Tabarka
+table	table
+table CONTENIR	CONTENIR table
+Table de coupe	Cutting table
+Table à repasser aspirante avec fer	Vacuum ironing table with iron
+Tableau de bord & Statistiques globales	Dashboard & Global statistics
+Tableau de suivi des présences	Attendance tracking table
+Taille	Size
+taille(s) vérifiée(s	size(s) checked
+Tailles à produire	Sizes to produce
+takes	takes
+Tant que le cadenas est posé, la machine ne peut être ni modifiée ni supprimée	While the lock is set, the machine can be neither edited nor deleted
+Tapez ou choisissez le modèle : la marque et le type se remplissent seuls	Type or choose the model: the brand and type fill in automatically
+Tapez ou choisissez le modèle : la marque et le type se remplissent seuls, puis les pièces d'usure sont créées	Type or choose the model: the brand and type fill in automatically, then the wear parts are created
+Tapez un code couleur valide (ex : #1A8F8A) pour la nouvelle couleur	Type a valid colour code (e.g. #1A8F8A) for the new colour
+tataouine	Tataouine
+Taux de bénéfice	Profit rate
+Taux de bénéfice : (chiffre d'affaires - achats) / chiffre d'affaires	Profit rate: (revenue - purchases) / revenue
+Taux de bénéfice = (chiffre d'affaires − chiffre d'achats) ÷ chiffre d'affaires	Profit rate = (revenue − purchases) ÷ revenue
+Technicien	Technician
+technicien inconnu	unknown technician
+teinte claire	light shade
+teinte foncée	dark shade
+teinte moyenne	medium shade
+telephone	phone
+Temps partiel	Part time
+Tendances	Trends
+Tenue ample	Loose outfit
+tenue de plage	beachwear
+terminé	finished
+Terminées masquées	Finished hidden
+texte	text
+Thermostat	Thermostat
+Thermostats	Thermostats
+three	three
+Timbre fiscal	Tax stamp
+tissage fin et léger	fine and light weave
+tissage lisse	smooth weave
+tissage serré	tight weave
+tissage serré et dense	tight and dense weave
+tissage simple et aéré	simple and airy weave
+Tissu	Fabric
+tissu ajouré	openwork fabric
+Tissu calculé sur une laize de	Fabric calculated on a width of
+tissu côtelé épais	thick ribbed fabric
+tissu de laine dense	dense wool fabric
+tissu de laine épais	thick wool fabric
+tissu extensible	stretch fabric
+tissu fluide	flowing fabric
+tissu gratté chaud	warm brushed fabric
+tissu isolant	insulating fabric
+TISSU POUR UN PAQUET	FABRIC FOR ONE PACKAGE
+Tissu préféré dans le Stock	Preferred fabric in Stock
+tissu transparent et aérien	sheer and airy fabric
+tissu très léger	very light fabric
+tissu épais à poils	thick pile fabric
+Tissus, fils, boutons, fermetures... du stock. Le prix unitaire proposé est le dernier prix d'achat	Fabrics, threads, buttons, zips... from the stock. The suggested unit price is the last purchase price
+tissus, fils, boutons, fournitures	fabrics, threads, buttons, supplies
+titre	title
+Toile	Canvas
+toile épaisse	thick canvas
+ton pastel (typique du printemps	pastel tone (typical of spring
+ton terre (typique de l'automne	earth tone (typical of autumn
+Total	Total
+TOTAL (DT	TOTAL (DT
+TOTAL / PAQUET	TOTAL / PACKAGE
+Total après remise	Total after discount
+Total avant remise	Total before discount
+TOTAL DE LA COMMANDE	ORDER TOTAL
+TOTAL DE LA DEMANDE	REQUEST TOTAL
+Total des clients	Total clients
+Total des commandes	Total orders
+Total des employés	Total employees
+Total des fournisseurs	Total suppliers
+Total des machines	Total machines
+TOTAL DU DEVIS	QUOTE TOTAL
+Total Employés	Total employees
+TOTAL HT	TOTAL EXCL. TAX
+Total TTC	Total incl. tax
+tour	circumference
+Tour de bas	Hem width
+Tour de bras	Arm circumference
+Tour de taille	Waist
+Tous	All
+Tous les clients	All clients
+Tous les devis	All quotes
+Tous les employés	All employees
+Tous les mois	Every month
+Tous les paquets de	All the packages of
+Tous les paquets sont en stock : le bon de livraison peut être imprimé	All packages are in stock: the delivery note can be printed
+Tous les paquets étaient en stock	All packages were in stock
+Tous les pays	All countries
+Tous les postes	All positions
+Tous les produits	All products
+Tous les statuts	All statuses
+Tous les types	All types
+Tous les états	All conditions
+tout est au-dessus du seuil	everything is above the threshold
+Tout est en stock : les matières sont réservées, la production	Everything is in stock: the materials are reserved, production
+Tout est à jour	Everything is up to date
+Tout le catalogue	The whole catalogue
+Tout valider	Validate all
+Toute l'application · mis à jour à	Whole application · updated at
+Toutes	All
+Toutes (5	All (5
+toutes couleurs	all colours
+Toutes les années	All years
+Toutes les catégories	All categories
+Toutes les commandes	All orders
+Toutes les dates	All dates
+Toutes les demandes	All requests
+Toutes les pièces sont en bon état	All parts are in good condition
+Toutes les ventes sont terminées : voir « Historique »	All sales are finished: see « History »
+Toutes matières	All materials
+tozeur	Tozeur
+travaille sur	works on
+Tri : Achat récent	Sort: Recent purchase
+Tri : Maintenance	Sort: Maintenance
+Tri : Nom	Sort: Name
+Tri : Prix	Sort: Price
+tricot	knit
+tricot qui garde la chaleur	knit that keeps the warmth
+Trier : Nom (A → Z	Sort: Name (A → Z
+Trier : Nom (Z → A	Sort: Name (Z → A
+Trier : Plus récents	Sort: Most recent
+Trier : Plus vendus	Sort: Best-selling
+Trier : Prix croissant	Sort: Price ascending
+Trier : Prix décroissant	Sort: Price descending
+Trier par	Sort by
+Trier par crédit	Sort by credit
+Trier par nom	Sort by name
+Trier par plafond	Sort by limit
+Trier par ville	Sort by city
+trois	three
+Trop d'articles dans un seul devis (faites-en deux	Too many items in a single quote (make two
+Trop d'articles dans une seule demande (faites-en deux	Too many items in a single request (make two
+Trop de couleurs disponibles (noms trop longs	Too many available colours (names too long
+Trop de couleurs pour enregistrer le stock de chacune	Too many colours to save the stock of each one
+Trop de dimensions : retirez-en quelques-unes (2000 caractères au maximum	Too many dimensions: remove some (2000 characters maximum
+Trop de pièces pour cette machine	Too many parts for this machine
+tshirt	T-shirt
+tunique	tunic
+tunique longue	long tunic
+tunis	Tunis
+Tunis, Tunisie	Tunis, Tunisia
+Tunisie	Tunisia
+tunnel	tunnel
+tunnel gratuit de Cloudflare	free Cloudflare tunnel
+Turquoise	Turquoise
+tuyau	hose
+Tuyau vapeur	Steam hose
+Tuyaux	Hoses
+Tweed	Tweed
+Type	Type
+Type de tissu	Fabric type
+Tél	Tel
+Téléchargement de cloudflared.exe	Downloading cloudflared.exe
+Téléchargement impossible	Download impossible
+Télécharger	Download
+Téléphone	Phone
+Téléphone en 4G ou sur un autre Wi-Fi	Phone on 4G or another Wi-Fi
+Téléphone invalide	Invalid phone
+téléphone ou par e-mail, utilisez le menu ⋯ de la ligne. Un devis confirmé devient une commande	phone or e-mail, use the ⋯ menu of the line. A confirmed quote becomes an order
+Téléphone sur le Wi-Fi de la boutique	Phone on the shop's Wi-Fi
+Téléversez l'image de votre	Upload the image of your
+Un	A
+Un achat «	A purchase «
+Un article acheté chez un fournisseur : tissu, fil, bouton, fermeture	An item bought from a supplier: fabric, thread, button, zip
+Un e-mail est déjà en cours d'envoi, réessayez dans quelques secondes	An e-mail is already being sent, try again in a few seconds
+Un employé avec ce numéro de CIN existe déjà dans Oracle	An employee with this ID card number already exists in Oracle
+Un entretien prévu dans le futur ne peut pas encore être fait	A maintenance planned in the future cannot be done yet
+Un fournisseur avec ce code existe déjà	A supplier with this code already exists
+Un seul fichier PDF de	A single PDF file of
+Une commande annulée ne peut pas être encaissée	A cancelled order cannot be collected
+Une commande en cours de livraison ne peut pas être supprimée : annulez-la d'abord	An order being delivered cannot be deleted: cancel it first
+Une commande livrée ne peut pas avoir une date de livraison dans le futur	A delivered order cannot have a delivery date in the future
+Une commande livrée reste dans l'historique	A delivered order stays in the history
+Une commande livrée reste dans l'historique : elle ne peut pas être supprimée	A delivered order stays in the history: it cannot be deleted
+Une commande «	An order «
+une couleur	a colour
+Une demande d'achat est partie au fournisseur ; dès	A purchase request has gone to the supplier; as soon as
+Une ligne par couleur : pièces de chaque taille dans un paquet, paquets déjà en	One line per colour: pieces of each size in a package, packages already in
+Une ligne par vente : devis, fabrication, bon de commande, bon de livraison, facture	One line per sale: quote, manufacturing, purchase order, delivery note, invoice
+Une machine entretenue	A maintained machine
+Une nouvelle commande commence en « Préparation » : les paquets sont réservés dans le stock	A new order starts in « Preparation »: the packages are reserved in the stock
+Une nouvelle commande commence toujours en « Préparation »	A new order always starts in « Preparation »
+une pièce	one piece
+Unité	Unit
+Urgente	Urgent
+urgente(s) à traiter	urgent to handle
+Urgentes	Urgent
+Usure	Wear
+Utilisation du crédit	Credit use
+Utiliser cette couleur	Use this colour
+Utilisé	Used
+Valable jusqu'au	Valid until
+Valeur	Value
+Valeur du stock	Stock value
+VALEUR EN STOCK	STOCK VALUE
+Valider la signature	Validate the signature
+Valider les mesures de toutes les tailles proposées par l'IA ?	Validate the measurements of all sizes suggested by the AI?
+Velours	Velvet
+velours cotele	corduroy
+Velours côtelé	Corduroy
+Vendeur	Seller
+vendus	sold
+Vendus (30 j	Sold (30 d
+Vente	Sale
+Vente & Logistique	Sales & Logistics
+vente(s) livrée(s) et facturée(s	sale(s) delivered and invoiced
+Ventes	Sales
+Ventes indisponibles	Sales unavailable
+Ventes indisponibles (lecture des commandes impossible	Sales unavailable (cannot read the orders
+Ventes terminées	Completed sales
+Ventes terminées (facture faite) : bouton « Historique »	Completed sales (invoice done): « History » button
+Ventes terminées (facture faite) et commandes supprimées	Completed sales (invoice done) and deleted orders
+Vert	Green
+Veste	Jacket
+Veste · Laine	Jacket · Wool
+Veuillez renseigner le nom et le contact du fournisseur	Please fill in the supplier's name and contact
+Veuillez renseigner le nom et le prénom de l'employé	Please fill in the employee's last and first name
+Veuillez renseigner le nom, l'email et le téléphone du fournisseur	Please fill in the supplier's name, e-mail and phone
+Veuillez renseigner votre identifiant, votre contact et votre nouveau mot de passe	Please fill in your login, your contact and your new password
+Veuillez saisir le nom d'utilisateur et le mot de passe	Please enter the username and password
+Veuillez sélectionner un employé	Please select an employee
+Veuillez vérifier les informations saisies	Please check the information entered
+veut	wants
+vide	empty
+Vider les supprimées	Empty the deleted ones
+Ville	City
+Ville, rue	City, street
+vingt	twenty
+Violet	Purple
+Viscose	Viscose
+Voici la	Here is the
+Voici le	Here is the
+Voici notre	Here is our
+Voici un aperçu de votre atelier Dar el san3aa	Here is an overview of your Dar el san3aa workshop
+Voici votre	Here is your
+Voile	Voile
+Voir	View
+Voir la commande	View the order
+Voir la couleur	View the colour
+Voir la demande	View the request
+Voir le client	View the client
+Voir le devis	View the quote
+Voir le détail	View details
+Voir le détail de cette commande	View the details of this order
+Voir le détail de l'article	View the item details
+Voir les mesures  →	View the measurements  →
+Voir les pièces	View the parts
+Voir les statistiques	View the statistics
+Voir tout →	View all →
+Voir toutes les commandes	View all orders
+Voir, imprimer ou envoyer la facture	View, print or send the invoice
+vont	will
+Votre colis est en route	Your parcel is on its way
+Votre commande	Your order
+Votre commande a été modifiée	Your order has been modified
+Votre commande a été modifiée. Voici le détail à jour : la commande	Your order has been modified. Here are the updated details: the order
+Votre commande arrive bientôt	Your order is arriving soon
+Votre commande est en préparation. Livraison prévue le	Your order is being prepared. Delivery planned on
+Votre devis	Your quote
+votre devis : un seul clic pour confirmer ou refuser	your quote: one click to confirm or refuse
+Votre facture	Your invoice
+Votre login (ex: ali.ben) ou CIN (8 chiffres	Your login (e.g. ali.ben) or ID card (8 digits
+Votre réponse est enregistrée. Merci	Your answer is saved. Thank you
+Votre réponse est enregistrée. Merci, à bientôt !	Your answer is saved. Thank you, see you soon!
+Voulez-vous modifier une commande existante (produits, livraison	Do you want to edit an existing order (products, delivery
+Voulez-vous réinitialiser le pointage de cet employé ?	Do you want to reset this employee's attendance?
+Voulez-vous vraiment supprimer	Do you really want to delete
+Voulez-vous vraiment supprimer ce fournisseur ?	Do you really want to delete this supplier?
+Vous avez bien reçu votre commande	You have received your order
+Vous avez reçu votre colis ?	Have you received your parcel?
+Vous pourrez l'imprimer et l'envoyer depuis la	You can print and send it from the
+Vous pouvez aussi répondre à cet e-mail ou nous appeler	You can also reply to this e-mail or call us
+Vous pouvez aussi répondre à cet e-mail ou nous appeler pour confirmer	You can also reply to this e-mail or call us to confirm
+Vous pouvez aussi répondre à l'e-mail ou nous appeler	You can also reply to the e-mail or call us
+Vous pouvez maintenant vous connecter avec votre identifiant	You can now sign in with your login
+vous pouvez y	you can
+Vous êtes sûr(e) de vouloir vous déconnecter ?	Are you sure you want to log out?
+Vue	Seen
+Vue d'ensemble de vos fournisseurs : répartition, pays et évaluations	Overview of your suppliers: distribution, countries and ratings
+Vérification du stock	Stock check
+Vérification impossible dans la base Oracle	Cannot check in the Oracle database
+Vérification impossible des identifiants	Cannot check the credentials
+Vérifier maintenant	Check now
+Vérifier une commande à crédit	Check a credit order
+Vérifiez MailLivraison::EXPEDITEUR et MailLivraison::MOT_DE_PASSE en haut de la	Check MailLivraison::EXPEDITEUR and MailLivraison::MOT_DE_PASSE at the top of the
+Vérifiez que le service Oracle et le DSN 64 bits sont configurés	Check that the Oracle service and the 64-bit DSN are configured
+Vérifiez votre identité à l'aide de votre identifiant (Login ou CIN) et de votre Email ou Numéro de téléphone enregistré dans Oracle	Verify your identity with your login (username or ID card) and your e-mail or phone number registered in Oracle
+Vérifié	Checked
+vérifié tout seul, les achats manquants partent au fournisseur	checked automatically, missing purchases go to the supplier
+vérifiée (onglet « Mesures des produits »	checked (tab « Product measurements »
+Wi-Fi seulement	Wi-Fi only
+x la largeur à la ceinture	x the width at the waist
+x la largeur à la poitrine ; taille	x the width at the chest; size
+« Demande de production » (ou « + Nouvelle demande » ici	« Production request » (or « + New request » here
+« Restaurer » la remet comme avant	« Restore » puts it back as before
+« À crédit » : le montant s'ajoute au crédit du client, dans la limite de son plafond	« On credit »: the amount is added to the client's credit, within their limit
+» : aucun jour libre avant le	»: no free day before
+» : il n'y a plus rien à fabriquer	»: there is nothing more to manufacture
+» : prochain entretien le	»: next maintenance on
+» a déjà un entretien prévu le	» already has a maintenance planned on
+» des pièces de cette machine ?	» from the parts of this machine?
+» doit être entre 0 et 400 cm	» must be between 0 and 400 cm
+» du	» of
+» du parc machines ?	» from the machine fleet?
+» déplacée au	» moved to
+» enregistré : sa jauge de maintenance repart à zéro et ses pièces	» saved: its maintenance gauge goes back to zero and its parts
+» entrent dans le stock	» go into the stock
+» est choisi deux fois	» is chosen twice
+» est déjà en entretien : deux machines du type «	» is already under maintenance: two machines of type «
+» est déjà utilisé par «	» is already used by «
+» est incorrect	» is wrong
+» est sous cadenas : retirez d'abord le cadenas	» is locked: remove the lock first
+» et ne pourra plus être modifiée	» and can no longer be modified
+» et ses achats ?	» and its purchases?
+» inconnu(e) de l'IA : non pris(e) en compte	» unknown to the AI: not taken into account
+» n'est pas dans la table CLIENTS	» is not in the CLIENTS table
+» n'existe plus dans le module Produits	» no longer exists in the Products module
+» ne contient aucune pièce	» contains no parts
+» ne peut pas passer à «	» cannot go to «
+» non autorisé par Tunisie SMS	» not authorized by Tunisie SMS
+» vient d'être changée aujourd'hui ?	» was just changed today?
+» — vérifiez puis enregistrez	» — check then save
+») ne correspond pas au statut de la commande («	») doesn't match the order status («
+». Vous pourrez	». You can
+». Vérifiez-les, puis cliquez sur	». Check them, then click
+à affecter	to assign
+à changer	to change
+À changer aujourd'hui	To change today
+À changer · en retard de	To change · late by
+à changer · l'œil des actions ouvre les pièces	to change · the eye in the actions opens the parts
+à cocher comme vues	to tick as seen
+À commander	To order
+À crédit	On credit
+À entretenir	To maintain
+À expédier	To ship
+à fabriquer	to manufacture
+À IMPRIMER	TO PRINT
+à l'atelier	at the workshop
+à l'atelier (OF	at the workshop (OF
+à l'atelier · cliquez pour voir l'atelier	at the workshop · click to see the workshop
+À l'instant	Just now
+À la livraison du fournisseur	On the supplier's delivery
+À la livraison, ouvrez ce lien pour signer et confirmer la réception	On delivery, open this link to sign and confirm the reception
+À livrer aujourd'hui	To deliver today
+À livrer le	To deliver on
+À mesurer	To measure
+À partir de la taille choisie, propose les mesures des autres tailles (à vérifier	From the chosen size, suggests the measurements of the other sizes (to check
+À payer	To pay
+à planifier	to plan
+À préciser	To specify
+À recevoir	To receive
+à remettre au client avant la confirmation de la commande	to give to the client before the order is confirmed
+À restocker	To restock
+à restocker pour l'atelier	to restock for the workshop
+À réparer : la production peut être ralentie	To repair: production may be slowed down
+à signer à la réception	to sign on reception
+À téléverser depuis le lien « Suivre ma commande »	To upload from the « Track my order » link
+à vérifier	to check
+À vérifier (IA	To check (AI
+Écarteur	Spreader
+Échec d'enregistrement	Save failed
+Échec de l'ouverture de la connexion Oracle (DSN: DS_Projet2A	Failed to open the Oracle connection (DSN: DS_Projet2A
+Échec de la connexion Oracle	Oracle connection failed
+Échec de modification	Edit failed
+Échec pointage	Attendance failed
+Édité le	Issued on
+Électrovanne	Solenoid valve
+Émetteur	Issuer
+Épaule	Shoulder
+Équipe, postes et planning	Team, positions and schedule
+Équipement en panne	Equipment broken down
+Équipements	Equipment
+Étapes (cliquez pour ouvrir, imprimer ou envoyer	Steps (click to open, print or send
+État	Condition
+État des liens	Link status
+Étiquette	Label
+Étiquette d'expédition	Shipping label
+Étiquette d'expédition avec code-barres (impression ou PDF	Shipping label with barcode (print or PDF
+Étiquette enregistrée	Label saved
+Été	Summer
+Été (3	Summer (3
+Évaluation	Rating
+évalués	rated
+évasé	flared
+Êtes-vous sûr de vouloir supprimer définitivement l'employé	Are you sure you want to permanently delete the employee
+… et	… and
+←  Retour au catalogue	←  Back to the catalogue
+←  Retour aux employés	←  Back to employees
+↑  +12% ce mois	↑  +12% this month
+↑  +15% ce mois	↑  +15% this month
+↑  +5% ce mois	↑  +5% this month
+↑  +8% ce mois	↑  +8% this month
+↑  Croissant	↑  Ascending
+↓  Décroissant	↓  Descending
+↺ Paquet du produit	↺ Product package
+Se connecter	Sign in
+⌕  Recherche rapide (Nom, CIN, badge	⌕  Quick search (Name, ID card, badge
+▲ 12 % ce mois	▲ 12 % this month
+▲ 12 nouveautés	▲ 12 new
+▲ quantité ≤ seuil d'alerte	▲ quantity ≤ alert threshold
+● 10 en préparation	● 10 in preparation
+● Connecté	● Connected
+● vérifiée	● checked
+⛱  Congé	⛱  Leave
+✓  Valider cette taille	✓  Validate this size
+✓ réservé	✓ reserved
+✓ Stock vérifié : la production peut commencer	✓ Stock checked: production can start
+✓ suffisant	✓ enough
+✓ Tout le tissu et les fournitures sont en stock : ils sont réservés pour cette demande	✓ All the fabric and supplies are in stock: they are reserved for this request
+Rien à signaler : stock, livraisons et commandes à jour	Nothing to report: stock, deliveries and orders up to date
+Signé électroniquement	Signed electronically
+✕ retirer	✕ remove
+✦  IA · Détection de la saison	✦  AI · Season detection
+✦  Mesurer avec l'IA (toutes les tailles	✦  Measure with AI (all sizes
+✦  Survolez les sections pour voir les pourcentages	✦  Hover over the sections to see the percentages
+✦ Aperçu généré par l'IA	✦ Preview generated by the AI
+✦ Habitude du client	✦ Client habit
+✦ IA · une seule photo pour toutes les couleurs	✦ AI · one photo for all colours
+✦ Recolorée par l'IA	✦ Recoloured by the AI
+Enregistrer le pointage	Save the attendance
+Réinitialisation du mot de passe	Password reset
+Mot de passe oublié ?	Forgot your password?
+Voulez-vous vraiment changer la langue en arabe ?	Do you really want to change the language to Arabic?
+Voulez-vous vraiment changer la langue en français ?	Do you really want to change the language to French?
+Changer la langue	Change the language
+Oui, changer	Yes, change
+Langue	Language
+Français	French
+Oui	Yes
+Non	No
+Valider	Validate
+Terminer	Finish
+Suivant	Next
+Précédent	Previous
+Ouvrir	Open
+Envoyer	Send
+janv	Jan
+févr	Feb
+avr	Apr
+juil	Jul
+oct	Oct
+nov	Nov
+déc	Dec
+lundi	Monday
+mardi	Tuesday
+mercredi	Wednesday
+jeudi	Thursday
+vendredi	Friday
+samedi	Saturday
+dimanche	Sunday
+lun	Mon
+mer	Wed
+jeu	Thu
+ven	Fri
+sam	Sat
+dim	Sun
+DT	DT
+TND	TND
+dinars	dinars
+paquet	package
+paquets	packages
+couleurs	colours
+tailles	sizes
+livraisons	deliveries
+équipement	equipment
+demandes	requests
+semaine	week
+semaines	weeks
+an	year
+ans	years
+année	year
+heure	hour
+heures	hours
+minute	minute
+minutes	minutes
+min	min
+cm	cm
+kg	kg
+nouveaux	new
+livré	delivered
+urgent	urgent
+haute	high
+reste	remaining
+restant	remaining
+restants	remaining
+manquant	missing
+manquants	missing
+disponibles	available
+vendu	sold
+vendue	sold
+vendues	sold
+commandé	ordered
+commandés	ordered
+confirmée	confirmed
+validé	validated
+sélectionné	selected
+sélectionnés	selected
+fabrication	manufacturing
+matières	materials
+tissus	fabrics
+saisons	seasons
+présents	present
+absents	absent
+actifs	active
+inactifs	inactive
+entretien	maintenance
+entretiens	maintenance
+notes	ratings
+notification	notification
+résultat	result
+résultats	results
+déjà	already
+tout	all
+plus	more
+moins	less
+après	after
+TVA	VAT
+HT	excl. tax
+TTC	incl. tax
+N°	No.
+n°	no.
+Qté	Qty
+Désignation	Description
+Total à payer	Total to pay
+Net à payer	Net to pay
+Cachet	Stamp
+de la commande	of the order
+par paquet	per package
+par taille	per size
+par couleur	per colour
+en stock · prix	in stock · price
+Déconnecté	Disconnected
+Chaque fil, chaque point, chaque détail compte pour votre réussite	Every thread, every stitch, every detail counts for your success
+Consulter	View
+est une nouvelle	is a new
+être	be
+bon	good
+peut	can
+chaque	each
+impossible	impossible
+doit	must
+choisissez	choose
+cliquez	click
+enregistré	saved
+puis	then
+cet	this
+image	image
+l'IA	the AI
+IA	AI
+caractères	characters
+trop	too
+fiche	record
+quand	when
+signé	signed
+liste	list
+ajoutez	add
+sera	will be
+numéro	number
+même	same
+réponse	answer
+seule	only
+nombre	number
+connexion	sign-in
+ligne	line
+valide	valid
+seul	only
+produire	produce
+sous	under
+sous le seuil	below the threshold
+maximum	maximum
+d'abord	first
+prévue	planned
+vérifier	check
+marchandise	goods
+lancer	start
+afficher	show
+identifiant	login
+détail	details
+document	document
+maintenant	now
+pointage	attendance
+succès	success
+avec succès	successfully
+commencer	start
+compte	account
+automatique	automatic
+tableau	table
+gestion	management
+indiquez	enter
+boutique	shop
+invalide	invalid
+dernière	last
+très	very
+vérifiez	check
+changer	change
+livrer	deliver
+marquer	mark
+colonne	column
+rien	nothing
+voici	here is
+veuillez	please
+recherche	search
+moment	moment
+pour le moment	for now
+pour l'instant	for now
+l'instant	now
+Aucun achat pour l'instant	No purchases for now
+Aucun article sous le seuil	No items below the threshold
+Lecture de la base impossible	Cannot read the database
+bientôt	soon
+valable	valid
+obligatoire	required
+aussi	also
+devient	becomes
+pourra	will be able to
+serveur	server
+lire	read
+ici	here
+futur	future
+répartition	distribution
+définitivement	permanently
+ajouté	added
+ajoutée	added
+accès	access
+complète	complete
+supprimé	deleted
+confection	clothing
+insuffisant	insufficient
+expédier	ship
+arrivée	arrival
+suivre	track
+mesurer	measure
+inconnu	unknown
+inconnue	unknown
+échec	failure
+dépassé	exceeded
+gauche	left
+envoi	sending
+attend	waiting
+choisie	chosen
+choisi	chosen
+calculé	calculated
+papier	paper
+fenêtre	window
+consommation	consumption
+unitaire	unit
+référence	reference
+prévu	planned
+temps	time
+négatif	negative
+négative	negative
+série	series
+joint	attached
+direct	direct
+voulus	wanted
+lui	them
+seront	will be
+bloquée	locked
+bloquées	locked
+signée	signed
+masquer	hide
+dimension	dimension
+dimensions	dimensions
+achetés	bought
+prochains	next
+prochaine	next
+prochain	next
+largeur	width
+industrielle	industrial
+fin	end
+existe	exists
+action	action
+présence	attendance
+retirez	remove
+existant	existing
+incorrect	wrong
+incorrecte	wrong
+directement	directly
+niveau	level
+possible	possible
+panne	breakdown
+pays	country
+service	service
+ouvert	open
+charger	load
+créer	create
+souhaitée	desired
+moyenne	average
+nouvel	new
+standard	standard
+taux	rate
+vérification	check
+activité	activity
+travail	work
+période	period
+demandé	requested
+gros	wholesale
+en gros	wholesale
+rythme	pace
+épuisé	run out
+trouvé	found
+point	point
+champ	field
+champs	fields
+étape	step
+étapes	steps
+populaires	popular
+formulaire	form
+dossier	folder
+grand	large
+rapport	report
+impression	printing
+identité	identity
+court	short
+oublié	forgotten
+facultatif	optional
+sécurité	security
+silhouette	silhouette
+récent	recent
+récents	recent
+commun	shared
+manuel	manual
+encaissé	collected
+encaissés	collected
+modèles	models
+types	types
+alertes	alerts
+photos	photos
+pointages	attendance records
+heure d'arrivée	arrival time
+heure de départ	departure time
+Mon profil	My profile
+Mon profil et mes paramètres (langue, sons, mode sombre)	My profile and settings (language, sounds, dark mode)
+Mes informations	My information
+Paramètres	Settings
+Sons	Sounds
+Apparence	Appearance
+Activés	On
+Coupés	Off
+En ligne	Online
+Changer la photo	Change the photo
+Choisir votre photo	Choose your photo
+Ancienneté	Seniority
+Administrateur de l'application	Application administrator
+Toute l'application : pages, fenêtres, tableaux, PDF	The whole application: pages, windows, tables, PDF
+Intro, nouvelles notifications, commandes passées et confirmées	Intro, new notifications, orders placed and confirmed
+Mode clair ou mode sombre pour toute l'application	Light or dark mode for the whole application
+Vos paramètres sont enregistrés : vous les retrouverez à votre prochaine connexion.	Your settings are saved: you will find them at your next sign-in.
+Ce compte n'est lié à aucune fiche employé : ses informations ne sont pas dans la base.	This account is not linked to any employee record: its information is not in the database.
+Clair	Light
+Sombre	Dark
+Langue : arabe	Language: Arabic
+Langue : français	Language: French
+Sons coupés	Sounds off
+Sons activés	Sounds on
+Mode sombre activé	Dark mode on
+Mode clair activé	Light mode on
+Photo enregistrée	Photo saved
+Commande enregistrée !	Order saved!
+Commande confirmée !	Order confirmed!
+moins d'un mois	less than a month
+Le métier à vous, le reste à nous	The craft is yours, the rest is ours
+À bientôt.	Goodbye.
+
+# --- Choix de la langue (anglais) ---
+Voulez-vous vraiment changer la langue en anglais ?	Do you really want to change the language to English?
+Langue : anglais	Language: English
+Anglais	English
+Arabe	Arabic
+Mode sombre	Dark mode
+Mode clair	Light mode
+# v38 : impression des listes
+Imprimer la liste des clients	Print the client list
+Imprimer la liste des fournisseurs	Print the supplier list
+Imprimer le parc machines	Print the machine list
+Aperçu de la liste, nombre d'exemplaires et format : PDF, PNG ou imprimante.	List preview, number of copies and format: PDF, PNG or printer.
+Clients affichés (filtres actuels)	Displayed clients (current filters)
+Fournisseurs affichés (filtres actuels)	Displayed suppliers (current filters)
+Tous les fournisseurs	All suppliers
+Machines affichées (filtres actuels)	Displayed machines (current filters)
+Tout le parc machines	All machines
+Parc machines	Machines
+Dar el san3aa  ·  Atelier de confection — boutiques clientes	Dar el san3aa  ·  Clothing workshop — client shops
+Dar el san3aa  ·  Atelier de confection — achats et fournisseurs	Dar el san3aa  ·  Clothing workshop — purchasing and suppliers
+Dar el san3aa  ·  Atelier de confection — équipements	Dar el san3aa  ·  Clothing workshop — equipment
+Société	Company
+Pays	Country
+Ajouté le	Added on
+ID	ID
+Aucune ligne à imprimer.	Nothing to print.
+# v39
+PLANNING	PLANNING
+Planning des employés	Staff planning
+Planning généré	Planning generated
+Planning confirmé	Planning confirmed
+Planning envoyé	Planning sent
+Aucun planning pour cette semaine	No planning for this week
+Revenir à la liste des employés	Back to the staff list
+30 prochains jours · jamais deux machines du même type arrêtées le même jour · pas d'entretien le dimanche · machines hors service ou sous cadenas écartées.	Next 30 days · never two machines of the same type stopped on the same day · no maintenance on Sunday · out-of-service or locked machines left out.
+Calendrier des entretiens	Maintenance calendar
+Fermer le planning et revenir aux équipements	Close the planning and go back to equipment
+Répartir automatiquement les entretiens des 30 prochains jours	Automatically spread the maintenance over the next 30 days
+Fermer sans rien changer	Close without changing anything
+Code secret (4 chiffres)	Secret code (4 digits)
+Code secret du cadenas	Lock secret code
+Technicien qui pose le cadenas	Technician who sets the lock
+Le code secret contient exactement 4 chiffres.	The secret code has exactly 4 digits.
+Enregistrer la nouvelle durée de vie de la pièce	Save the part's new lifespan
+La pièce vient d'être remplacée : son usure repart de zéro	The part was just replaced: its wear starts again from zero
+Aperçu puis impression : PDF, PNG ou imprimante	Preview then print: PDF, PNG or printer
+Enregistrer la liste dans un fichier	Save the list to a file
+Modifier cet élément	Edit this item
+Fermer sans enregistrer	Close without saving
+Revenir à la page précédente	Back to the previous page
+Fermer cette fenêtre	Close this window
+Ouvrir l'aide et le chatbot de l'application	Open help and the app chatbot
+Se déconnecter de l'application	Log out of the app
+Valider et enregistrer	Confirm and save
+Envoyer par e-mail aux personnes concernées	Email it to the people concerned
+Ouvrir le planning	Open the planning
+Voir les pièces d'usure de la machine choisie	See the wear parts of the selected machine
+Bloquer ou débloquer la machine choisie (code secret)	Lock or unlock the selected machine (secret code)
+Faire un devis pour un client	Make a quote for a client
+Essayer l'article sur un mannequin (cabine d'essayage)	Try the item on a model (fitting room)
+Passer une commande d'achat à un fournisseur	Place a purchase order with a supplier
+Ouvrir le tableau de bord	Open the dashboard
+Ouvrir la page Employés	Open the Staff page
+Ouvrir la page Produits	Open the Products page
+Ouvrir la page Commandes	Open the Orders page
+Ouvrir la page Clients	Open the Clients page
+Ouvrir la page Fournisseurs	Open the Suppliers page
+Ouvrir la page Équipements	Open the Equipment page
+Ouvrir la page Stock	Open the Stock page
+Ouvrir la page Atelier	Open the Workshop page
+# v40 : Équipement (entretien, fiche diagnostic), Stock, Fournisseurs
+Entretien	Maintenance
+Noter un entretien de la machine sélectionnée	Record a maintenance for the selected machine
+Toutes les machines	All machines
+Toutes les machines, ou la fiche diagnostic d'une machine : ce qu'il faut faire, les pièces et les entretiens.	All machines, or the diagnostic sheet of one machine: what to do, its parts and its maintenance history.
+État de la machine	Machine status
+Ce qu'il faut faire	What needs to be done
+Pièces de la machine	Machine parts
+Historique des entretiens	Maintenance history
+Dernier entretien	Last maintenance
+Prochain entretien	Next maintenance
+Fait par	Done by
+Ce qui a été réparé	What was repaired
+Ce qui a été réparé ou vérifié	What was repaired or checked
+Pièces changées	Parts replaced
+Pris dans le stock	Taken from stock
+Travaille dessus	Works on it
+Pièces à changer	Parts to replace
+Aucune pièce enregistrée pour cette machine.	No part recorded for this machine.
+Rien à signaler : la machine est en bon état et ses pièces ne sont pas usées.	Nothing to report: the machine is in good condition and its parts are not worn.
+Bon état	Good condition
+Fiche diagnostic	Diagnostic sheet
+L'entretien	The maintenance
+Enregistrer l'entretien	Save the maintenance
+Commander ce qui manque au fournisseur	Order what is missing from the supplier
+Commander ce qui manque au fournisseur (achat « En attente » dans Stock)	Order what is missing from the supplier (purchase "Pending" in Stock)
+Fourniture	Supply
+Produit d'entretien	Maintenance product
+Pièce d'équipement	Equipment part
+litre	litre
+Noter l'entretien	Record the maintenance
++  Ajouter un article du stock	+  Add an item from stock
+Cochez les pièces remplacées : leur usure repart de zéro.	Tick the replaced parts: their wear starts again from zero.
+Ex. : nettoyage et graissage, réglage de la tension, courroie remplacée…	E.g.: cleaning and greasing, tension adjustment, belt replaced…
+Fourniture, produit d'entretien ou pièce d'équipement utilisé	Supply, maintenance product or equipment part used
+Le stock est vide : ajoutez d'abord des articles dans Stock	The stock is empty: first add items in Stock
+Le stock ne suffit pas :	Not enough stock:
+Entretien de « %1 »	Maintenance of "%1"
+en stock : %1 %2	in stock: %1 %2
+Affichage de %1 sur %2 fournisseur(s)	Showing %1 of %2 supplier(s)
+Diagnostic : %1	Diagnostic: %1
+Rien à faire	Nothing to do
+Noter un entretien	Record a maintenance
+Aucun entretien noté pour l'instant. Notez-en un avec la coche « Noter un entretien » de la machine.	No maintenance recorded yet. Record one with the machine's "Record a maintenance" tick.
+La machine est en panne : la réparer avant de la remettre en production.	The machine is broken: repair it before putting it back into production.
+La machine est hors service : décider de la réparer ou de la remplacer.	The machine is out of service: decide whether to repair or replace it.
+Sous cadenas	Locked out
+# v41 : impression PDF / Excel, plannings, demandes d'entretien, profil
+Fiche atelier  ·  mesures des tailles et besoins en stock	Workshop sheet · size measurements and stock needs
+Mesures de chaque taille (cm)	Measurements for each size (cm)
+Vérifiée	Checked
+À vérifier (IA)	To check (AI)
+Aucune mesure enregistrée pour ce produit.	No measurements recorded for this product.
+Ce qu'il faut du stock pour une pièce	What one piece needs from stock
+La consommation par taille n'est pas encore remplie.	Consumption per size is not filled in yet.
+Tissus en stock	Fabrics in stock
+Besoins en stock pour les demandes en cours	Stock needs for current requests
+Aucune demande de production en cours pour ce produit.	No production request in progress for this product.
+Suffisant	Enough
+pièce(s)	piece(s)
+Tailles remplies	Sizes filled in
+Vérifiées	Checked
+Mesures de tous les produits	Measurements of all products
+Mesures et besoins	Measurements and needs
+Tissu par pièce	Fabric per piece
+Tailles vérifiées	Checked sizes
+Imprimer l'atelier	Print the workshop
+Les demandes, ou la fiche d'un produit : mesures des tailles et ce qu'il faut du stock.	The requests, or a product sheet: size measurements and what is needed from stock.
+Demande d'entretien	Maintenance request
+Demande d'entretien urgente	Urgent maintenance request
+cliquer pour accepter (l'IA choisit le créneau et le technicien)	click to accept (the AI picks the time and the technician)
+Montant (DT)	Amount (TND)
+Imprimer les commandes	Print the orders
+Aperçu, nombre d'exemplaires et format : PDF, PNG, imprimante ou Excel.	Preview, number of copies and format: PDF, PNG, printer or Excel.
+Le planning de la semaine de tous les employés, heure par heure	The week's schedule for all employees, hour by hour
+Une ligne par employé, un jour par colonne	One row per employee, one day per column
+Voir le planning d'un seul employé	See the schedule of one employee
+Générer	Generate
+Générer les horaires de la semaine par poste	Generate the week's hours by job
+Administration	Administration
+Technique	Technical
+Entretien des machines	Machine maintenance
+Clic : modifier	Click: edit
+Prévu au planning d'entretien des équipements	Planned in the equipment maintenance schedule
+Dans la journée	During the day
+Journée	Day
+Imprimer les employés	Print the employees
+Tous les employés ou la fiche d'un employé · PDF, PNG, imprimante ou Excel.	All employees or one employee's sheet · PDF, PNG, printer or Excel.
+Masse salariale nette	Net payroll
+Un employé signale une machine, vous acceptez : l'IA choisit le jour, l'heure et un technicien libre, et l'ajoute à son planning. Pas d'entretien le dimanche.	An employee reports a machine, you accept: the AI picks the day, the time and a free technician, and adds it to their schedule. No maintenance on Sunday.
+Semaine précédente	Previous week
+Semaine suivante	Next week
+Entretien avec technicien	Maintenance with technician
+Demandes d'entretien	Maintenance requests
+Signaler une machine	Report a machine
+Dire qu'une machine a besoin d'un entretien, et pourquoi	Say that a machine needs maintenance, and why
+Cliquez sur un entretien pour le déplacer ou le marquer fait.	Click a maintenance to move it or mark it done.
+« Générer le planning » répartit les entretiens réguliers des 30 prochains jours.	"Generate the schedule" spreads the regular maintenance over the next 30 days.
+demande en attente	pending request
+demandes en attente	pending requests
+Aucune demande pour le moment.	No request for now.
+Un employé qui remarque un problème sur une machine la signale ici : la demande arrive dans les notifications.	An employee who notices a problem on a machine reports it here: the request arrives in the notifications.
+un employé	an employee
+Choix de l'IA	AI's choice
+Refuser cette demande	Refuse this request
+L'IA choisit le jour, l'heure et le technicien	The AI picks the day, the time and the technician
+Replanifier	Reschedule
+Demander à l'IA un autre créneau	Ask the AI for another slot
+Retirer	Remove
+Retirer cette demande de la liste	Remove this request from the list
+Aucune machine dans la base.	No machine in the database.
+Pourquoi a-t-elle besoin d'un entretien ? (bruit, fil qui casse, aiguille tordue, fuite d'huile...)	Why does it need maintenance? (noise, thread breaking, bent needle, oil leak...)
+Urgent : la machine ne peut plus travailler	Urgent: the machine can no longer work
+Décrivez en quelques mots pourquoi la machine a besoin d'un entretien.	Describe in a few words why the machine needs maintenance.
+Signalée par	Reported by
+Description du problème	Description of the problem
+Accepter la demande	Accept the request
+Aucun employé dans la base : impossible de choisir un technicien.	No employee in the database: cannot choose a technician.
+Aucun créneau libre dans les 14 prochains jours.	No free slot in the next 14 days.
+Entretien planifié	Maintenance scheduled
+Refuser la demande	Refuse the request
+Autre créneau (IA)	Another slot (AI)
+Déplacer au	Move to
+Liste de tous les achats	List of all purchases
+Toutes les étapes de chaque achat	All the steps of each purchase
+Fournisseur et articles	Supplier and items
+Imprimer un achat	Print a purchase
+Choisissez l'achat puis l'étape : demande, bon de commande, bon de réception ou facture.	Choose the purchase then the step: request, purchase order, delivery note or invoice.
+Étape à imprimer	Step to print
+Votre compte, vos informations et vos réglages	Your account, your information and your settings
+Choisir une nouvelle photo pour votre profil	Choose a new photo for your profile
+Prévues cette semaine	Planned this week
+Prochain service	Next shift
+Toute l'application	The whole application
+Excel — un tableau à modifier (.xlsx)	Excel — an editable sheet (.xlsx)
+Enregistrer en Excel	Save as Excel
+Classeur Excel (*.xlsx)	Excel workbook (*.xlsx)
+Articles à commander (sous le seuil)	Items to order (below threshold)
+Montant total	Total amount
+Imprimer le stock	Print the stock
