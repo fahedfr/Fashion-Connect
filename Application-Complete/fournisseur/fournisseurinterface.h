@@ -112,7 +112,7 @@ private:
     void placeAddForm();               // positions the form widgets (called on every resize)
     void applyCommandeLook();          // sizes, fonts and background shared with the Commandes page
     void exportPdf();
-    void ouvrirChrono();               // Arduino : chrono de production (arduino/chronointerface.cpp)
+    void ouvrirChrono();               // Arduino : chrono de production
     void imprimerAchats();             // mode Achats : l'utilisateur choisit l'achat et l'étape à imprimer                  // "Exporter PDF" (Actions rapides) : the list shown on the page
     void viewSupplier(const QString &supplierId);
     void editSupplier(const QString &supplierId);

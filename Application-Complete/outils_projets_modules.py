@@ -17,7 +17,6 @@ SORTIE = RACINE / "code_modules"
 COMMUN = ["design", "langue", "parametres"]
 RACINE_CPP = ["connection.cpp", "mainwindow.cpp", "main.cpp"]
 RACINE_H = ["connection.h", "modules.h"]
-ARDUINO = ["entreestock.cpp", "entreestockinterface.cpp", "entreestock.h", "fenetrearduino.h"]
 
 # nom : fichiers produits -> liste de (fichier de sortie, dossiers/fichiers sources)
 PROJETS = {
@@ -70,7 +69,6 @@ def fichiers(sources, ext):
             out += [RACINE / f for f in (RACINE_CPP if ext == ".cpp" else RACINE_H)]
             for d in COMMUN:
                 out += sorted((RACINE / d).glob("*" + ext))
-            out += [RACINE / "arduino" / f for f in ARDUINO if f.endswith(ext)]
         elif s.endswith((".cpp", ".h")):
             out.append(RACINE / s)
         else:

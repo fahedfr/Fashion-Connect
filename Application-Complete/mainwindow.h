@@ -24,9 +24,9 @@ class QLabel;
 #include "equipement.h"
 #endif
 
-#include "entreestock.h"   // Arduino : arduino/entreestock.h
+#include "produit.h"   // EntreeStock : balance Arduino
 #ifdef AVEC_EMPLOYE
-#include "pointagerfid.h"  // Arduino : arduino/pointagerfid.h
+#include "employe.h"   // PointageRfid : badges Arduino
 #endif
 
 class QPushButton;
@@ -547,7 +547,7 @@ private:
     QWidget *m_pageFournisseurs = nullptr;    // page du stackModules qui la contient
     QWidget *m_pageEquipements = nullptr;      // page du stackModules (ui->pageEquipements)
     QWidget *m_pageCommandes = nullptr;        // page du stackModules (ui->pageCommandes)
-    // ======================== ARDUINO (dossier arduino/) ========================
+    // ======================== ARDUINO ========================
     // Entrée en stock : balance + capteur de couleur (modules Produits et Commandes)
     void integrerBalanceArduino();
     void ouvrirBalanceArduino();

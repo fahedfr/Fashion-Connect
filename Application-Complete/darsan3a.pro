@@ -286,21 +286,5 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 # Logo Dar el san3aa : icône du programme .exe (Windows) ; icône des fenêtres dans main.cpp (icons/icone_app.png)
 win32: RC_ICONS = icone_app.ico
 
-# Arduino (dossier arduino/) : entrée en stock (balance + couleur) et pointage RFID (RC522 + LCD)
-#   entreestock.h / .cpp, pointagerfid.h / .cpp : partie métier (QSerialPort, SQL)
-#   entreestockinterface.cpp, pointagerfidinterface.cpp : partie graphique (boutons, fenêtres, notifications)
-INCLUDEPATH += $$PWD/arduino
-SOURCES += \
-    arduino/entreestock.cpp \
-    arduino/entreestockinterface.cpp
-HEADERS += \
-    arduino/entreestock.h \
-    arduino/fenetrearduino.h
-contains(DEFINES, AVEC_FOURNISSEUR) {   # chrono de production (page Fournisseurs)
-    SOURCES += arduino/arduino.cpp arduino/chronointerface.cpp
-    HEADERS += arduino/arduino.h
-}
-contains(DEFINES, AVEC_EMPLOYE) {       # pointage RFID (page Employés)
-    SOURCES += arduino/pointagerfid.cpp arduino/pointagerfidinterface.cpp
-    HEADERS += arduino/pointagerfid.h
-}
+# Arduino : le code est dans les modules (dossier arduino/ : seulement les croquis .ino à téléverser)
+#   balance + couleur : produit/      badges RFID : employe/      chrono de production : fournisseur/

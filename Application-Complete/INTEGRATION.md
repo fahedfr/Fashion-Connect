@@ -768,3 +768,10 @@ Ses coéquipiers trouvaient l'appli trop sombre (« boutique de luxe ») : même
   qui n'était plus accessible depuis le nouvel accueil.
 - Retiré : ancien accueil caché de mainwindow.ui, fonctions que plus rien n'appelait dans tous les modules.
 - Nouveaux fichiers (relancer qmake) : commande/listescommandes.*.
+
+## Arduino rangé dans les modules
+- Plus de classe Arduino ni de fichiers .h / .cpp à part : le dossier arduino/ garde seulement les 3 croquis .ino.
+- Balance + couleur (EntreeStock) : produit.h, produit.cpp, produitinterface.cpp.
+- Badges RFID (PointageRfid) : employe.h, employe.cpp, employeinterface.cpp.
+- Chrono de production : fournisseurinterface.cpp (QSerialPort directement).
+- Cadre commun des 3 fenêtres : design/fenetres.h.
