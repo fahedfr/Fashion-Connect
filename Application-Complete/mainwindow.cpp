@@ -1,8 +1,58 @@
 #include "mainwindow.h"
+#include <QBrush>
+#include <QButtonGroup>
+#include <QComboBox>
+#include <QDate>
+#include <QDateEdit>
+#include <QDebug>
+#include <QDialog>
+#include <QDoubleSpinBox>
+#include <QFile>
+#include <QFileDialog>
+#include <QFormLayout>
+#include <QGridLayout>
+#include <QHBoxLayout>
+#include <QIcon>
+#include <QInputDialog>
+#include <QMessageBox>
+#include <QPainterPath>
+#include <QRegularExpression>
+#include <QRegularExpressionValidator>
+#include <QSet>
+#include <QSpinBox>
+#include <QSqlDatabase>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QSqlRecord>
+#include <QTextEdit>
+#include <QVBoxLayout>
+#include <QAbstractButton>
+#include <QStyle>
+#include <QToolButton>
+#include <QTableWidget>
+#include <QStandardItemModel>
+#include <QSqlQueryModel>
+#include <QLocale>
+#include <QPageSize>
+#include <QPdfWriter>
+#include <QProgressBar>
+#include <QTextDocument>
+#include <QDesktopServices>
+#include <QDir>
+#include <QGraphicsDropShadowEffect>
+#include <QPrintDialog>
+#include <QPrinter>
+#include <QRadioButton>
+#include <QUrl>
+#include <QCheckBox>
+#include <QImage>
+#include <QLinearGradient>
+#include <QPageLayout>
+#include <QPropertyAnimation>
+#include <QScrollBar>
 #include "design.h"
-#include "boutonplus.h"   // bouton « + » de la barre du haut
-#include "confirmation.h"
-#include "droits.h"       // module Paramètres : droits d'accès selon le poste
+#include "designinterface.h"
+#include "parametres.h"
 #include <QFontMetrics>
 #ifdef AVEC_INTRO
 #include "intro.h"        // module Intro : animation de fermeture
@@ -17,7 +67,7 @@
 #endif
 #ifdef AVEC_FOURNISSEUR
 #include "fournisseurinterface.h"
-#include "stock.h"        // articles du stock + achats (partie métier, dossier fournisseur/)
+#include "fournisseur.h"
 #endif
 #ifdef AVEC_COMMANDE
 #include "commande.h"
@@ -28,7 +78,6 @@
 #ifdef AVEC_AIDE
 #include "aideinterface.h"      // module Aide : Darsan3aa chat bot
 #endif
-#include "animations.h"         // module Design : animations communes
 #include "parametresinterface.h" // module Paramètres : profil, langue, sons, mode sombre
 
 #include <climits>
@@ -37,88 +86,31 @@
 
 #include <QApplication>
 #include <QMouseEvent>
-#include <QBrush>
-#include <QButtonGroup>
 #include <QColor>
-#include <QComboBox>
-#include <QDate>
-#include <QDateEdit>
-#include <QDebug>
-#include <QDialog>
-#include <QDoubleSpinBox>
-#include <QFile>
-#include <QFileDialog>
-#include <QFormLayout>
 #include <QFrame>
-#include <QGridLayout>
-#include <QHBoxLayout>
 #include <QHeaderView>
 #include <QTableView>
 #include <QListView>
 #include <QAbstractItemView>
-#include <QIcon>
-#include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
-#include <QMessageBox>
 #include <QPainter>
-#include <QPainterPath>
 #include <QPixmap>
 #include <QPushButton>
-#include <QRegularExpression>
-#include <QRegularExpressionValidator>
 #include <QScrollArea>
-#include <QScrollBar>
 #include <QEvent>
-#include <QSet>
 #include <QShowEvent>
 #include <QResizeEvent>
-#include <QSpinBox>
-#include <QSqlDatabase>
-#include <QSqlError>
-#include <QSqlQuery>
-#include <QSqlRecord>
-#include <QTextEdit>
-#include <QVBoxLayout>
-#include <QAbstractButton>
 #include <QTimer>
-#include <QStyle>
 #include <QSignalBlocker>
-#include <QToolButton>
-#include <QTableWidget>
-#include <QStandardItemModel>
-#include <QSqlQueryModel>
-#include <QLocale>
-#include <QPageSize>
-#include <QPdfWriter>
-#include <QProgressBar>
-#include <QTextDocument>
 #include <functional>
-#include <QDesktopServices>
-#include <QDir>
-#include <QGraphicsDropShadowEffect>
-#include <QPrintDialog>
-#include <QPrinter>
-#include <QRadioButton>
-#include <QUrl>
-#include <QCheckBox>
 #include <QFont>
-#include <QImage>
-#include <QLinearGradient>
-#include <QPageLayout>
 #include <QFileInfo>
-#include <QPropertyAnimation>
-#include "navhaut.h"
-#include "rechercheelastique.h"
-#include "confirmation.h"
 #include <QToolTip>
 #include <QCoreApplication>
-#include "palettecommandes.h"
 #include <QShortcut>   // v45 : navigation du haut, bouton du thème
 
-// =============================================================================
 // CONSTRUCTEUR / DESTRUCTEUR (commun)
-// =============================================================================
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -332,9 +324,7 @@ void MainWindow::placerElementsCommuns()
 #endif
 }
 
-// =============================================================================
 // SLOTS GÉNÉRAUX : NAVIGATION (sidebar)
-// =============================================================================
 
 void MainWindow::initialiserNavigation()
 {
@@ -415,8 +405,13 @@ void MainWindow::afficherModule(QWidget *page, QPushButton *bouton)
     ui->stackModules->setCurrentWidget(page);
     if (m_nav) m_nav->activer(m_boutonsNav.indexOf(bouton), isVisible());   // la pastille glisse jusqu'au module
     if (m_bandeau) m_bandeau->setMots(motsDuModule(page));        // les métiers du module défilent
-    if (etaitAccueil != (page == ui->pageAccueil))                 // le bandeau apparaît / disparaît
+    if (etaitAccueil != (page == ui->pageAccueil)) {               // le bandeau apparaît / disparaît
         placerElementsCommuns();
+        placerElementsProduits();                                  // la place disponible vient de changer
+#ifdef AVEC_EMPLOYE
+        placerElementsEmployes();
+#endif
+    }
     if (m_transition && m_transition->isVisible()) m_transition->raise();
 #ifdef AVEC_ACCUEIL
     if (page == ui->pageAccueil)   // module Accueil (dossier accueil/) : plein écran
@@ -450,17 +445,13 @@ bool MainWindow::moduleActif(QWidget *page) const
     return ui->stackModules->currentWidget() == page;
 }
 
-// =============================================================================
 // MODULE ACCUEIL : tout le code est dans le dossier accueil/
 //   (accueil = métier / SQL, accueilinterface = graphique / placement)
-// =============================================================================
 
-// =============================================================================
 // MODULE LOGIN + MODULE EMPLOYE (intégration)
 // Tout le code est dans login.cpp / login.h et dans le dossier employe/ (employe = métier,
 // employeinterface = graphique).
 // main.cpp crée les deux objets et appelle integrerLogin() / integrerEmploye().
-// =============================================================================
 
 namespace {
 QString styleDefilementEmploye()
@@ -485,11 +476,9 @@ void MainWindow::integrerLogin(Login *login)
 #endif // AVEC_CONNEXION
 
 // « Déconnexion » : confirmation (fenêtre au bandeau en dégradé), puis retour à la page de connexion
-// =============================================================================
 // MODULE PARAMÈTRES : profil de l'utilisateur (dossier parametres/)
 //   Clic sur le profil, en haut à droite : photo, informations, langue, sons, mode clair / sombre.
 //   Chaque utilisateur retrouve ses réglages à la connexion (Parametres::ouvrirSession).
-// =============================================================================
 namespace {
 // Le cadre du profil se comporte comme un bouton
 class ClicProfil : public QObject
@@ -634,6 +623,8 @@ void MainWindow::deconnecter()
         m_maListe.clear();
 #endif
         ui->passwordEdit->clear();                 // le mot de passe n'est jamais gardé
+        Parametres::themeConnexion();              // la page de connexion reste claire
+        ModeSombre::barreTitre(this);
         ui->stackApp->setCurrentWidget(ui->pageLogin);
         setWindowTitle("Dar el San3aa · Connexion");
         ui->passwordEdit->setFocus();
@@ -657,6 +648,9 @@ void MainWindow::ouvrirApplication(const QString &loginUtilisateur)
     Droits::ouvrirSession(m_loginCourant);     // poste de l'employé : ce qu'il peut voir et faire
     appliquerDroits();
     auto ouvrir = [this, loginUtilisateur]() {
+        Parametres::appliquerTheme();              // mode sombre : seulement dans l'application, pas à la connexion
+        ModeSombre::barreTitre(this);
+        if (m_nav) m_nav->update();
         ui->stackApp->setCurrentWidget(ui->pageApp);
         setWindowTitle("Dar el San3aa");
         // premier module permis : la page laissée ouverte par l'utilisateur d'avant n'est jamais montrée
@@ -811,16 +805,12 @@ void MainWindow::placerElementsEmployes()
 }
 #endif // AVEC_EMPLOYE
 
-// =============================================================================
 // MODULE PRODUIT : tout le code de la page Produits est dans produit/produitinterface.cpp
 // (partie graphique) ; la classe Produit (partie métier) est dans produit/produit.cpp.
 // Ici, seulement les appels : initialiserModuleProduits() dans le constructeur,
 // afficherProduits() dans la navigation, placerElementsProduits() au redimensionnement.
-// =============================================================================
 
-// =============================================================================
 // MODULE FOURNISSEUR
-// =============================================================================
 
 // La page Fournisseurs est dessinée dans mainwindow.ui (page pageFournisseurs du
 // stackModules, promue en classe Fournisseurs) : on relie son code à l'interface commune.
@@ -858,31 +848,23 @@ void MainWindow::initialiserModuleFournisseurs()
 }
 #endif // AVEC_FOURNISSEUR
 
-// =============================================================================
 // MODULE COMMANDE : tout le code est dans commande.cpp (et les graphiques dans commandechart.cpp).
 // Ici, seulement les appels : initialiserModuleCommandes() dans le constructeur,
 // afficherCommandes() dans la navigation, placerElementsCommandes() au redimensionnement.
-// =============================================================================
 
-// =============================================================================
 // MODULE CLIENT : tout le code est dans client/moduleclient.cpp (classe Client : client/client.cpp).
 // Ici, seulement les appels : initialiserModuleClients() dans le constructeur,
 // actualiserClients() dans la navigation, placerElementsClients() au redimensionnement.
-// =============================================================================
 
-// =============================================================================
 // MODULE EQUIPEMENT : tout le code de la page Équipements est dans equipement/equipementinterface.cpp
 // (partie graphique) ; les classes métier (SQL) sont dans equipement/equipement.cpp.
 // Ici, seulement les appels : initialiserModuleEquipements() dans le constructeur,
 // actualiserEquipements() dans la navigation, placerElementsEquipements() au redimensionnement.
-// =============================================================================
 
-// =============================================================================
 // MODULE DESIGN : animations communes à tous les modules (design/animations.cpp)
 //   - bandeau des métiers qui défile sous la barre du haut (mots du module affiché) ;
 //   - bas de la sidebar animé (bobine, fil, vagues) et pastille du module actif qui glisse ;
 //   - transition entre modules ; rideau de connexion / déconnexion.
-// =============================================================================
 void MainWindow::initialiserAnimations()
 {
     m_bandeau = new BandeauMetiers(ui->pageApp);
@@ -915,9 +897,7 @@ QStringList MainWindow::motsDuModule(QWidget *page) const
     return {"Savoir-faire", "Intelligence", "Boutique", "Équipe", "Saison", "Tissu", "Commandes", "Tendance"};
 }
 
-// =============================================================================
 // MODULE AIDE : bouton « Aide » (barre du haut) + « Darsan3aa chat bot » (dossier aide/)
-// =============================================================================
 #ifdef AVEC_AIDE
 void MainWindow::initialiserAide()
 {
@@ -1127,12 +1107,10 @@ QPushButton *MainWindow::moduleDeDepart() const
     return ui->btnAccueil;
 }
 
-// =============================================================================
 // v45 : NAVIGATION EN HAUT (style « Talmo ») + MODE SOMBRE EN CERCLE
 //   design/navhaut.h / .cpp : NavHaut (marque + pilule des modules), BoutonTheme, VoileTheme.
 //   Les anciens boutons de la sidebar restent (cachés) : la pilule les « clique », donc toute
 //   la logique des modules (afficherModule, notifications, chatbot...) ne change pas.
-// =============================================================================
 void MainWindow::initialiserNavHaut()
 {
     m_boutonsNav = {ui->btnAccueil, ui->btnEmployes, ui->btnProduits, ui->btnCommandes, ui->btnClients,
@@ -1183,7 +1161,7 @@ void MainWindow::initialiserNavHaut()
                                         "border-radius:20px;}"
                                         "QPushButton#btnNotifications:hover{background:#C4ECE2;border-color:#13878A;}");
     ui->topSearch->setStyleSheet("QLineEdit#topSearch{background:#FAF6EF;border:1px solid #EAE2D5;border-radius:19px;"
-                                 "padding:0 8px 0 2px;color:#16363A;font-size:13px;}"
+                                 "padding:0 8px;color:#16363A;font-size:13px;}"
                                  "QLineEdit#topSearch:focus{background:#FFFDF8;border:1.5px solid #13878A;}");
 
     // bouton lune / soleil

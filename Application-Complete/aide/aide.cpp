@@ -1,6 +1,4 @@
-// =============================================================================
 //  Module Aide : « Darsan3aa chat bot » (partie MÉTIER) — voir aide.h
-// =============================================================================
 #include "aide.h"
 
 #include <QCryptographicHash>
@@ -73,9 +71,7 @@ double ressemblance(const QString &a, const QString &b)
 
 } // namespace
 
-// =============================================================================
 // BASE DE CONNAISSANCES DE L'APPLICATION
-// =============================================================================
 const QVector<SujetAide> &Aide::sujets()
 {
     static const QVector<SujetAide> base = [] {
@@ -286,7 +282,7 @@ const QVector<SujetAide> &Aide::sujets()
          "equipement equipements machine machines panne maintenance planning pieces cadenas reparation",
          "معدات الة الات عطب صيانة قطع",
          "Menu <b>Équipements</b> → <b>+ Nouvel équipement</b>. Boutons <b>Planning</b> (maintenances), "
-         "<b>Pièces</b> (pièces de rechange) et <b>Cadenas</b> (machines bloquées pour sécurité).",
+         "<b>Pièces d'usure</b> (pièces de rechange) et <b>Cadenas</b> (machines bloquées pour sécurité).",
          "قائمة <b>المعدات</b> ← <b>+ معدّة جديدة</b>. أزرار <b>التخطيط</b> (الصيانة) و<b>القطع</b> "
          "(قطع الغيار) و<b>الأقفال</b> (الآلات المقفلة للسلامة)."},
     };
@@ -417,9 +413,7 @@ QStringList Aide::questionsPreparees(const QString &module, int nombre)
 
 Aide::Aide(QObject *parent) : QObject(parent) {}
 
-// =============================================================================
 // TEXTE : normalisation et mots
-// =============================================================================
 QString Aide::normaliser(const QString &texte)
 {
     const QString d = texte.toLower().normalized(QString::NormalizationForm_D);
@@ -456,9 +450,7 @@ QStringList Aide::mots(const QString &texte)
     return r;
 }
 
-// =============================================================================
 // RÉPONSE LOCALE (0 jeton)
-// =============================================================================
 ReponseAide Aide::repondre(const QString &question, const QString &module, int langue) const
 {
     ReponseAide rep;
@@ -559,9 +551,7 @@ QString Aide::remplirChiffres(QString texte) const
     return texte;
 }
 
-// =============================================================================
 // APPRENTISSAGE AVEC LES NOTES
-// =============================================================================
 void Aide::noterEchange(const QString &question, const QString &sujetId, int etoiles)
 {
     if (sujetId.isEmpty() || etoiles < 1) return;
@@ -599,9 +589,7 @@ void Aide::noterEchange(const QString &question, const QString &sujetId, int eto
     }
 }
 
-// =============================================================================
 // IA GRATUITE (Hugging Face) : seulement quand la base ne sait pas
-// =============================================================================
 QString Aide::jeton() { return reglagesIa().value("jetonHf").toString().trimmed(); }
 void Aide::setJeton(const QString &j) { reglagesIa().setValue("jetonHf", j.trimmed()); }
 

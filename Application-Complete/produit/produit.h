@@ -14,6 +14,12 @@
 #include <QString>
 #include <QSqlQuery>
 #include <QSqlQueryModel>
+#include <QHash>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QJsonValue>
+#include <QPointer>
+#include <functional>
 
 /* Classe Produit (Modèle) : un produit = un PAQUET de grossiste, toutes tailles.
  *
@@ -245,13 +251,9 @@ private:
     QString compositionPourBase() const;                          // composition -> colonne TAILLE
 };
 
-
 #ifdef AVEC_COMMANDE   // devis -> commande : seulement avec le module Commande
-// #############################################################################
 //  DEVIS (remplace la facture pro forma) : métier du devis, des ventes et de la fabrication
-// #############################################################################
 
-// =============================================================================
 //  MODULE PRODUIT - DEVIS (partie MÉTIER)
 //
 //  Le devis remplace la facture pro forma. Cycle complet :
@@ -281,14 +283,10 @@ private:
 //
 //  La partie graphique (fenêtre du devis, liste, PDF, fenêtre « Fabriquer », facture) est dans
 //  devisinterface.h / devisinterface.cpp.
-// =============================================================================
-
 
 struct Vente;
 
-// ---------------------------------------------------------------------------
 //  Une ligne du devis : un produit dans UNE couleur
-// ---------------------------------------------------------------------------
 struct LigneDevis
 {
     int idProduit = 0;
@@ -373,10 +371,8 @@ public:
     static QList<LigneDevis> lireLignes(const QString &texte);
 };
 
-// ---------------------------------------------------------------------------
 //  VENTE (onglet « Ventes » de la page Commandes) : un devis et / ou sa commande, avec les étapes
 //    Devis -> (Fabriquer) -> Bon de commande -> Bon de livraison -> Facture
-// ---------------------------------------------------------------------------
 struct Vente
 {
     QString devis, statutDevis, canal;   // devis vide = commande passée sans devis
@@ -390,9 +386,7 @@ struct Vente
     QDateTime date() const { return dateDevis.isValid() ? dateDevis : QDateTime(dateCommande, QTime(0, 0)); }
 };
 
-// ---------------------------------------------------------------------------
 //  FABRICATION : ce qui manque dans le stock pour une commande (COMMANDE.A_FABRIQUER)
-// ---------------------------------------------------------------------------
 struct ArticleAFabriquer
 {
     int idProduit = 0;
@@ -427,10 +421,8 @@ public:
     static void commandeAnnulee(const QString &idCommande);
 };
 
-
 #endif // AVEC_COMMANDE
 
-// =============================================================================
 //  Entrée en stock (Arduino) : partie MÉTIER
 //
 //  Montage Arduino : capteur de couleur TCS34725 (étiquette) + balance HX711
@@ -449,8 +441,6 @@ public:
 //  Étiquettes : ROUGE, BLEU, VERT, JAUNE (une étiquette = un produit ; NOIR remplacé par JAUNE).
 //  Les 3 colonnes sont ajoutées toutes seules dans PRODUIT si elles manquent
 //  (voir aussi sql/arduino_entree_stock.sql).
-// =============================================================================
-
 
 class QSerialPort;
 
@@ -535,6 +525,243 @@ private:
     QByteArray m_tampon;
     QString m_erreur;
     QList<Depot> m_journal;
+};
+
+//  MODULE PRODUIT - ESSAYAGE VIRTUEL : appel des IA GRATUITES de Hugging Face
+//
+//  Les IA d'essayage open source (FASHN VTON 1.5, IDM-VTON, OOTDiffusion) et l'IA qui crée le
+//  mannequin (FLUX.1 schnell) tournent gratuitement sur Hugging Face Spaces. Chaque Space est une
+//  application « Gradio » qui s'appelle par HTTPS, sans bibliothèque à installer :
+//    1) POST {hote}{prefixe}/upload          : envoi des photos (mannequin, article) -> chemins sur le serveur
+//    2) POST {hote}{prefixe}/call/{fonction} : lancement du calcul -> numéro de la demande (event_id)
+//    3) GET  {hote}{prefixe}/call/{fonction}/{event_id} : attente du résultat (flux « event: complete »)
+//    4) GET  l'URL de la photo produite (souvent au format WebP, lu par lireImage)
+//  Le préfixe vaut "/gradio_api" (Gradio 5 et 6) ou "" (Gradio 4) : il est lu dans {hote}/config.
+//
+//  Quota : sans compte, Hugging Face n'autorise que quelques photos par jour et par connexion.
+//  Avec un compte gratuit (jeton « Read »), environ 5 minutes de calcul par jour (10 à 15 photos).
+
+class QNetworkAccessManager;
+class QNetworkReply;
+class QNetworkRequest;
+
+class ClientGradio : public QObject
+{
+public:
+    explicit ClientGradio(QNetworkAccessManager *reseau, QObject *parent = nullptr);
+
+    // Jeton Hugging Face (facultatif) : plus de quota gratuit par jour
+    void setJeton(const QString &jeton) { m_jeton = jeton.trimmed(); }
+
+    // Appelle la fonction « fonction » du Space « hote » (ex. https://fashn-ai-fashn-vton-1-5.hf.space).
+    // Dans « donnees », un objet {"__image": n} est remplacé par la n-ième photo de « images » (envoyée avant).
+    // « fin » reçoit la première photo du résultat, ou un message d'erreur (photo nulle).
+    using Fin = std::function<void(const QImage &image, const QString &erreur)>;
+    void appeler(const QString &hote, const QString &fonction, const QJsonArray &donnees,
+                 const QList<QImage> &images, Fin fin);
+    void annuler();   // la réponse d'une demande annulée est ignorée
+    bool enCours() const { return !m_reponse.isNull(); }
+
+    // Lit une photo (PNG, JPEG... et WebP, même sans le module « Qt Image Formats »)
+    static QImage lireImage(const QByteArray &donnees);
+    static QJsonObject image(int numero) { return QJsonObject{{"__image", numero}}; }
+
+private:
+    QNetworkRequest requete(const QString &url) const;
+    void suivre(QNetworkReply *r, std::function<void(QNetworkReply *)> suite);
+    void etapePrefixe(int tour, const QString &hote, const QString &fonction, const QJsonArray &donnees,
+                      const QList<QImage> &images, Fin fin);
+    void etapeEnvoi(int tour, const QString &base, const QString &fonction, const QJsonArray &donnees,
+                    const QList<QImage> &images, QStringList chemins, Fin fin);
+    void etapeCalcul(int tour, const QString &base, const QString &fonction, const QJsonArray &donnees, Fin fin);
+
+    QNetworkAccessManager *m_reseau;
+    QPointer<QNetworkReply> m_reponse;
+    QString m_jeton;
+    QHash<QString, QString> m_prefixes;   // hôte -> préfixe de l'API (lu une fois)
+    int m_tour = 0;
+};
+
+//  MODULE PRODUIT - ESSAYAGE VIRTUEL (partie MÉTIER)
+//
+//  Métier innovant « Essayage » : une photo réaliste d'un corps (sans visage) qui porte les articles
+//  de la collection, pour le catalogue et le marketing.
+//
+//   1) Tailles du marché : tableaux femme / homme (hauts en XS..XXL, pantalons femme en tailles EU
+//      34..46, pantalons homme en tour de taille W28..W40) d'après les guides des grandes enseignes.
+//      La taille choisie donne les mesures du corps (poitrine, taille, hanches, stature).
+//   2) IA GRATUITE (par défaut, v32) : IA open source hébergées gratuitement sur Hugging Face.
+//      a) FLUX.1 schnell crée le mannequin aux mesures de la taille (tenue de base blanche, fond studio),
+//         une seule fois par corps et par vue (même graine : toute la collection sur LE MÊME corps) ;
+//      b) FASHN VTON 1.5 habille ce mannequin avec la photo de chaque article (haut, bas ou robe), un
+//         article après l'autre ; si elle est saturée : IDM-VTON (hauts) ou OOTDiffusion (bas, robes) ;
+//      Les photos des articles sont recolorées par l'IA « autres couleurs » si une autre couleur est choisie.
+//      c) si le dossier « darsan3a_essayage_ia » est installé sur ce PC (moteur.py), la même IA FASHN tourne sur la
+//         carte graphique : aucun quota, aucun Internet, photo agrandie et recadrée (MoteurLocal). Sinon : a, b.
+//   3) Économie : chaque photo est gardée en cache (même corps + même tenue + même vue = aucune
+//      nouvelle requête). Les photos VALIDÉES par l'utilisateur sont gardées à part pour le marketing.
+//   4) Fiabilité : aucune IA d'essayage n'est sûre à 100 % ; la photo n'est utilisée qu'après
+//      validation humaine (« Valider » / « Refaire »).
+//
+//  La partie graphique (fenêtre, studio photo, collection) est dans essayageinterface.h / .cpp.
+
+class ClientGradio;
+class QProcess;
+class QTimer;
+class QNetworkAccessManager;
+class QNetworkReply;
+
+class Essayage
+{
+public:
+    // Où l'article se porte sur le corps (et quelle pièce de la tenue il remplace)
+    enum class Zone { Haut, Bas, Short, Jupe, Robe, Longue, Dessus, Ensemble };
+    enum class Vue { Face, TroisQuarts, Dos };
+
+    // Une taille du guide des tailles (mesures du corps en cm)
+    struct Taille {
+        QString libelle;      // ce qui est affiché : "M", "38", "W32"
+        QString lettre;       // taille du paquet correspondante : "M"
+        double poitrine = 0, tourTaille = 0, hanches = 0;
+    };
+
+    // Le corps : genre + taille des hauts + taille des pantalons
+    struct Morphologie {
+        QString genre = "Femme";   // "Femme" ou "Homme"
+        Taille haut, bas;
+        double stature = 165;
+        // mesures retenues : poitrine de la taille du haut, taille et hanches de la taille du pantalon
+        double poitrine() const { return haut.poitrine; }
+        double tourTaille() const { return bas.tourTaille > 0 ? bas.tourTaille : haut.tourTaille; }
+        double hanches() const { return bas.hanches > 0 ? bas.hanches : haut.hanches; }
+    };
+
+    // Un article porté
+    struct Piece {
+        Produit produit;
+        QString couleurCode;   // couleur essayée (code hexadécimal)
+        QString couleurNom;
+        Zone zone = Zone::Haut;
+    };
+
+    // ---------- Guide des tailles ----------
+    static QList<Taille> taillesHauts(const QString &genre);
+    static QList<Taille> taillesPantalons(const QString &genre);
+    static Taille taille(const QList<Taille> &liste, const QString &libelle);   // par son libellé
+    static QString pantalonPourHaut(const QString &genre, const QString &lettre);   // "M" -> "38" / "W33"
+    static bool estPantalon(const Produit &p);   // pantalon, jean, short... : taille en chiffres
+    static Morphologie morphologie(const QString &genre, const QString &tailleHaut, const QString &tailleBas);
+
+    // ---------- Zone du corps ----------
+    static Zone zoneDe(const Produit &p);
+    static QString nomZone(Zone z);
+    static bool zoneBas(Zone z) { return z == Zone::Bas || z == Zone::Short || z == Zone::Jupe; }
+    static bool convientA(const Produit &p, const QString &genreCorps);   // Femme / Homme / Mixte (pas Enfant)
+    // Taille du paquet à vérifier pour cet article : celle du pantalon pour un bas, sinon celle du haut
+    static Taille tailleDe(const Morphologie &m, const Piece &piece);
+    static int piecesDeLaTaille(const Produit &p, const QString &couleurCode, const QString &lettre);
+
+    // ---------- IA générative ----------
+    // Identifiant de la photo (cache) : corps + tenue + vue + modèle
+    static QString cle(const Morphologie &m, const QList<Piece> &tenue, Vue vue);
+    static QString dossierCache();      // photos déjà générées (AppData)
+    static QString dossierValidees();   // photos validées pour le marketing (à côté de l'application)
+    static QImage lireCache(const QString &cle);
+    static void ecrireCache(const QString &cle, const QImage &image);
+    static QString enregistrerValidee(const QString &cle, const QImage &image, const QString &nom);
+    static bool estValidee(const QString &cle);
+
+    // Try-On Diffusion : description du mannequin (corps aux mesures, tenue de base blanche) et graine
+    // fixe par corps, pour que toute la collection soit essayée sur LE MÊME corps
+    static int graine(const Morphologie &m, Vue vue);
+    // Retire le visage : la photo est recadrée sous le menton (visage détecté par le module Visage)
+    static QImage sansVisage(const QImage &photo);
+
+    // Mannequin : une autre graine après « Refaire » sur le corps seul (gardée pour ce corps et cette vue)
+    static int decalageMannequin(const Morphologie &m, Vue vue);
+    static void changerMannequin(const Morphologie &m, Vue vue);
+    static QString cleMannequin(const Morphologie &m, Vue vue);   // photo du mannequin en cache
+    static QString consigneMannequin(const Morphologie &m, Vue vue);   // pour FLUX.1 schnell
+
+    // Réglages (gardés par Windows pour l'utilisateur, jamais dans le code ni sur GitHub)
+    static QString jeton();                   // jeton Hugging Face (gratuit, facultatif)
+    static void setJeton(const QString &jeton);
+};
+
+// ---------- IA installée sur ce PC : moteur.py, lancé une seule fois, une ligne JSON par demande ----------
+class MoteurLocal : public QObject
+{
+    Q_OBJECT
+public:
+    static MoteurLocal &instance();
+    static QString dossier();      // dossier d'installation ("" : IA absente de ce PC)
+    static bool disponible();      // installée, et pas en panne depuis l'ouverture de l'application
+    static QString mannequin(const QString &genre, Essayage::Vue vue);   // photo de base ("" : à créer)
+    static bool enregistrerMannequin(const QString &genre, Essayage::Vue vue, const QImage &photo);
+    void preparer();               // charge l'IA en avance (une dizaine de secondes)
+    bool pret() const { return m_pret; }
+    // fin(photo recadrée, photo entière pour l'article suivant, erreur) ; suivi(pourcentage)
+    using Fin = std::function<void(const QImage &, const QImage &, const QString &)>;
+    void demander(QJsonObject demande, const QImage &mannequin, const QImage &article,
+                  const std::function<void(int)> &suivi, const Fin &fin);
+    void annuler();                // la demande en cours est abandonnée
+    static bool tourDisponible();  // modèle 3D installé
+    // Vue 3D : images prises tout autour de la tenue, écrites dans « dossier » ; fin(erreur, vide si c'est bon)
+    void demanderTour(const QImage &face, const QImage &dos, const QString &dossier, int graine,
+                      const std::function<void(int)> &suivi, const std::function<void(const QString &)> &fin);
+
+private:
+    explicit MoteurLocal(QObject *parent);
+    void lire();
+    void panne(const QString &message);
+    struct Attente { std::function<void(int)> suivi; Fin fin; QString base; };
+    QProcess *m_programme = nullptr;
+    QTimer *m_repos = nullptr;     // l'IA est fermée après 4 minutes sans demande (elle occupe la carte graphique)
+    QHash<int, Attente> m_attentes;
+    bool m_pret = false;
+    int m_numero = 0;
+};
+
+// ---------- Appel de l'IA (une requête HTTPS, réponse asynchrone) ----------
+class GenerateurEssayage : public QObject
+{
+    Q_OBJECT
+public:
+    explicit GenerateurEssayage(QObject *parent = nullptr);
+    // Lance la génération ; une génération en cours est annulée (la dernière demande gagne).
+    // Chaque article est posé sur la photo précédente (cache par étape : rien n'est refait).
+    // zones : zone du corps de chaque référence (haut, bas, robe...) ; refaire : la dernière étape est
+    // recalculée avec une autre graine (le mannequin et les étapes précédentes sont gardés)
+    void generer(const QString &cle, const QList<QImage> &references,
+                 const QList<Essayage::Zone> &zones, const Essayage::Morphologie &corps, Essayage::Vue vue,
+                 const QStringList &clesEtapes, bool refaire = false);
+    void tour3d(const QString &dossier, const QImage &face, const QImage &dos, int graine);   // vue 3D (IA de ce PC)
+    void annuler();
+    bool enCours() const;
+
+signals:
+    void termine(const QString &cle, const QImage &image);
+    void echec(const QString &cle, const QString &message);
+    void tourPret(const QString &dossier);
+    void progression(const QString &cle, int fait, int total);   // article n sur total
+    void avancement(const QString &cle, const QString &texte);   // texte affiché pendant le calcul
+
+private:
+    // IA gratuites (Hugging Face) : mannequin puis un article après l'autre, avec IA de secours
+    void genererGratuit(const QString &cle, const QList<QImage> &references, const QList<Essayage::Zone> &zones,
+                        const Essayage::Morphologie &corps, Essayage::Vue vue, const QStringList &clesEtapes,
+                        bool refaire);
+    void etapeGratuite(const QString &cle, const QList<QImage> &references, const QList<Essayage::Zone> &zones,
+                       const Essayage::Morphologie &corps, Essayage::Vue vue, const QStringList &clesEtapes,
+                       int etape, const QImage &precedente, int essai, int graine, const QStringList &erreurs);
+    // IA de ce PC : etape = article à poser (-1 : seulement la photo finale du corps ou de la dernière étape)
+    void etapeLocale(const QString &cle, const QList<QImage> &references, const QList<Essayage::Zone> &zones,
+                     const Essayage::Morphologie &corps, Essayage::Vue vue, const QStringList &clesEtapes, int etape,
+                     const QImage &precedente, int graine);
+    QNetworkAccessManager *m_reseau = nullptr;
+    ClientGradio *m_gradio = nullptr;
+    bool m_local = false;   // calcul en cours sur ce PC
+    int m_tour = 0;   // numéro de la demande (une réponse d'une ancienne demande est ignorée)
 };
 
 #endif // PRODUIT_H

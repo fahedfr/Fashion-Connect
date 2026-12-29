@@ -12,7 +12,7 @@
 #endif
 #include "parametres.h"   // module Paramètres : réglages par utilisateur, sons, mode sombre
 #include "design.h"       // module Design : polices et palette « Atelier »
-#include "cadre.h"        // module Design : même cadre pour toutes les fenêtres + relief 3D des cartes
+#include "designinterface.h"
 #include <QApplication>
 #include <QIcon>
 #include <QColorDialog>
@@ -25,7 +25,6 @@
 #include <QProgressDialog>
 #include <QScreen>
 #include <QSqlDatabase>
-#include <QSqlError>
 #include <QEvent>
 #include <QWidget>
 
@@ -107,6 +106,7 @@ int main(int argc, char *argv[])
         texte.setPixelSize(13);
         texte.setStyleStrategy(QFont::PreferAntialias);
         a.setFont(texte);
+        Design::policesTableaux(a);
     }   // logo Dar el san3aa : icône de toutes les fenêtres (barre des tâches)
     Langue::initialiser(a);   // module Langue : français / arabe (dernière langue choisie)
     Parametres::initialiser(a);   // module Paramètres : derniers réglages du poste (sons, mode clair / sombre)

@@ -1,30 +1,50 @@
-// =============================================================================
 //  MODULE ÉQUIPEMENTS - partie GRAPHIQUE (interface)
 //    1. dessins et fenêtres du module : MachineDessin, PiecesDialog, CalendrierPlanning,
 //       PlanningDialog, CadenasDialog, DonutRepartition
 //    2. page Équipements (méthodes de MainWindow) : statistiques, tableau, formulaire,
 //       métiers (cadenas, pièces d'usure, planning d'entretien), export PDF, plein écran
 //  La partie métier (SQL) est dans equipement.cpp.
-// =============================================================================
-#include "droits.h"   // droits d'accès selon le poste (module Paramètres)
-#include "animations.h"   // v46 : la page monte en apparaissant
-#include "identifiant.h"
-#include "tableauimprimable.h"
-#include "documentsections.h"
-#include "survolanneau.h"
-#include "stock.h"
-#include "calendriersemaine.h"
+#include "parametres.h"
+#include <QCryptographicHash>
+#include <QHelpEvent>
+#include <QSqlDatabase>
+#include <QSqlError>
+#include <QSqlQuery>
+#include <QVariant>
+#include <QApplication>
+#include <QButtonGroup>
+#include <QDebug>
+#include <QFile>
+#include <QFileDialog>
+#include <QScrollBar>
+#include <QResizeEvent>
+#include <QSqlRecord>
+#include <QAbstractButton>
+#include <QStyle>
+#include <QStandardItemModel>
+#include <QSqlQueryModel>
+#include <QPageSize>
+#include <QPdfWriter>
+#include <QTextDocument>
+#include <QDesktopServices>
+#include <QDir>
+#include <QGraphicsDropShadowEffect>
+#include <QPrintDialog>
+#include <QPrinter>
+#include <QRadioButton>
+#include <QUrl>
+#include <QImage>
+#include <QPageLayout>
+#include <QFileInfo>
+#include "designinterface.h"
+#include "design.h"
+#include "fournisseur.h"
 #include "employe.h"
 #include <QTextEdit>
 #include <cmath>
 #include <QRadialGradient>
 #include <QElapsedTimer>
-#include "pdfmaison.h"
-#include "gabarit.h"
-#include "confirmation.h"
 #include "equipementinterface.h"
-#include "parametres.h"   // ModeSombre : textes dessinés lisibles en mode sombre
-#include "fenetres.h"      // fenêtres de message communes (module Design)
 #include "langue.h"   // module Langue : français / arabe
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
@@ -32,12 +52,10 @@
 #include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
-#include <QCryptographicHash>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QFrame>
 #include <QHBoxLayout>
-#include <QHelpEvent>
 #include <QInputDialog>
 #include <QLabel>
 #include <QLineEdit>
@@ -55,61 +73,31 @@
 #include <QRegularExpressionValidator>
 #include <QScrollArea>
 #include <QSpinBox>
-#include <QSqlDatabase>
-#include <QSqlError>
-#include <QSqlQuery>
 #include <QToolTip>
 #include <QVBoxLayout>
-#include <QVariant>
 #include <algorithm>
 #include <climits>
 #include <memory>
-#include <QApplication>
 #include <QBrush>
-#include <QButtonGroup>
 #include <QColor>
 #include <QDate>
 #include <QDateEdit>
-#include <QDebug>
 #include <QDialog>
 #include <QDoubleSpinBox>
-#include <QFile>
-#include <QFileDialog>
 #include <QGridLayout>
 #include <QHeaderView>
 #include <QIcon>
 #include <QPainterPath>
 #include <QPixmap>
-#include <QScrollBar>
 #include <QEvent>
 #include <QSet>
 #include <QShowEvent>
-#include <QResizeEvent>
-#include <QSqlRecord>
-#include <QTextEdit>
-#include <QAbstractButton>
 #include <QTimer>
-#include <QStyle>
 #include <QSignalBlocker>
 #include <QToolButton>
 #include <QTableWidget>
-#include <QStandardItemModel>
-#include <QSqlQueryModel>
-#include <QPageSize>
-#include <QPdfWriter>
-#include <QTextDocument>
 #include <functional>
-#include <QDesktopServices>
-#include <QDir>
-#include <QGraphicsDropShadowEffect>
-#include <QPrintDialog>
-#include <QPrinter>
-#include <QRadioButton>
-#include <QUrl>
 #include <QFont>
-#include <QImage>
-#include <QPageLayout>
-#include <QFileInfo>
 
 namespace {
 
@@ -203,9 +191,7 @@ QString pastille(const QString &couleur, const QString &texte)
 
 } // namespace
 
-// =============================================================================
 // machinedessin
-// =============================================================================
 
 MachineDessin::MachineDessin(QWidget *parent)
     : QWidget(parent)
@@ -400,7 +386,7 @@ void MachineDessin::dessinerFond(QPainter &p)
         p.drawPath(bati);
 
         if (!m_marque.isEmpty()) {
-            QFont f("Segoe UI", 15, QFont::Bold);
+            QFont f("DS Manrope", 15, QFont::Bold);
             f.setLetterSpacing(QFont::AbsoluteSpacing, 3);
             p.setFont(f);
             p.setPen(QColor(255, 255, 255, 210));
@@ -586,9 +572,7 @@ void MachineDessin::leaveEvent(QEvent *)
     update();
 }
 
-// =============================================================================
 // piecesdialog
-// =============================================================================
 
 PiecesDialog::PiecesDialog(const Equipement &equipement, const Modele *modele, bool sousCadenas,
                            const QString &modeleSaisi, QWidget *parent)
@@ -626,7 +610,7 @@ PiecesDialog::PiecesDialog(const Equipement &equipement, const Modele *modele, b
                   "QPushButton#btnSupprimer { background:white; color:#B4432F; border:1px solid #F6E1DA; }"
                   "QPushButton#btnModele { background:#E2712B; color:white; border:none; }"
                   "QPushButton#btnModele:hover { background:#E2712B; }"
-                  "QPushButton:disabled { background:#FAF6EF; color:#C4ECE2; border:1px solid #EAE2D5; }");
+                  "QPushButton:disabled { background:#FAF6EF; color:#7C9A96; border:1px solid #EAE2D5; }");
 
     // En-tête : titre, modèle, résumé, avis « modèle inconnu »
     auto *titre = new QLabel(tr("Pièces de « %1 »").arg(equipement.nom()));
@@ -1027,10 +1011,8 @@ void PiecesDialog::enregistrerModele()
     majResume();
 }
 
-// =============================================================================
 // planningdialog : calendrier de la semaine (même style que le planning des employés)
 //                  + demandes d'entretien (signaler une machine, accepter = l'IA place l'entretien)
-// =============================================================================
 
 PlanningDialog::PlanningDialog(QWidget *parent)
     : QDialog(parent)
@@ -1730,9 +1712,7 @@ void PlanningDialog::afficherMenu(int idPlanning, const QPoint &)
                 "changées à chaque entretien sont remises à neuf.").arg(nom.toHtmlEscaped()));
 }
 
-// =============================================================================
 // Entretien fait : qui, quoi, pièces changées, articles pris dans le stock
-// =============================================================================
 
 bool noterEntretien(QWidget *parent, const Equipement &machine, const QDate &dateDefaut, QString *resume)
 {
@@ -2025,9 +2005,7 @@ bool noterEntretien(QWidget *parent, const Equipement &machine, const QDate &dat
     return true;
 }
 
-// =============================================================================
 // cadenasdialog
-// =============================================================================
 
 namespace {
 
@@ -2375,9 +2353,7 @@ void CadenasDialog::valider()
     m_erreur->show();
 }
 
-// =============================================================================
 // DonutRepartition
-// =============================================================================
 
 DonutRepartition::DonutRepartition(QWidget *parent)
     : QWidget(parent)
@@ -2441,7 +2417,7 @@ void DonutRepartition::setParts(const QList<Part> &parts)
 // Police en pixels (les tailles en points grossissent selon l'écran)
 static QFont policeDonut(int pixels, bool gras = false)
 {
-    QFont f("Segoe UI");
+    QFont f("DS Manrope");
     f.setPixelSize(pixels);
     f.setBold(gras);
     return f;
@@ -2493,7 +2469,8 @@ void DonutRepartition::paintEvent(QPaintEvent *)
         p.drawEllipse(QPointF(x + 4, y + 10), 4, 4);
         p.setPen(ModeSombre::texte(QColor("#0F6F74")));
         p.setFont(policeDonut(11, true));
-        Langue::drawText(p, QRectF(x + 14, y, width() - x - 14, 20), Qt::AlignVCenter | Qt::AlignLeft, part.libelle);
+        p.drawText(QRectF(x + 14, y, width() - x - 14, 20), Qt::AlignVCenter | Qt::AlignLeft,      // jamais sur le pourcentage
+                   QFontMetricsF(p.font()).elidedText(Langue::tr(part.libelle), Qt::ElideRight, width() - x - 14 - 38));
         p.setPen(ModeSombre::texte(QColor("#1DA19F")));
         p.setFont(policeDonut(10));
         const int pourcent = total ? qRound(100.0 * part.valeur / total) : 0;
@@ -2503,11 +2480,7 @@ void DonutRepartition::paintEvent(QPaintEvent *)
     }
 }
 
-
-
-// =============================================================================
 // MODULE EQUIPEMENT
-// =============================================================================
 // Page « pageEquipements » de mainwindow.ui, dans le même style que les autres modules :
 // cartes de statistiques, tableau des machines, répartition par état, prochaines maintenances
 // et actions rapides. Ajouter / modifier se fait dans le formulaire formEquipement (même page,
@@ -2547,7 +2520,7 @@ QWidget *badgeEq(const QString &texte, const QString &fond, const QString &coule
 // Police en pixels (comme les feuilles de style du groupe)
 QFont policeEq(int pixels, bool gras = false)
 {
-    QFont f("Segoe UI");
+    QFont f("DS Manrope");
     f.setPixelSize(pixels);
     f.setBold(gras);
     return f;
@@ -2640,10 +2613,7 @@ void MainWindow::initialiserModuleEquipements()
     t->setEditTriggers(QAbstractItemView::NoEditTriggers);
     t->setFocusPolicy(Qt::NoFocus);
     t->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    t->verticalHeader()->setDefaultSectionSize(52);
-    t->horizontalHeader()->setFixedHeight(36);
-    t->horizontalHeader()->setHighlightSections(false);
-    t->horizontalHeader()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    Gabarit::styleTableau(t);
     const int largeurs[] = { 84, 0, 140, 140, 104, 124, Gabarit::LARGEUR_ACTIONS + Gabarit::TAILLE_ACTION + 4 };   // 5 actions   // colonnes équilibrées (pas de texte serré)
     for (int c = 0; c < 7; ++c)
         if (largeurs[c] > 0)
@@ -2730,7 +2700,7 @@ void MainWindow::placerElementsEquipements()
     ui->bgFondEq->setGeometry(0, 0, W, H);
 
     const int droite = W - 24;                 // marge de droite
-    const int colD = 290;                      // colonne de droite (même largeur que Stock / Commandes / Clients)
+    const int colD = Gabarit::COLONNE;         // colonne de droite (même largeur dans tous les modules)
     const int xD = droite - colD;
 
     // ---- en-tête + cartes de statistiques ----
@@ -2746,24 +2716,26 @@ void MainWindow::placerElementsEquipements()
     const int largStat = (W - 48 - 3 * 14) / 4;
     QFrame *stats[] = {ui->statTotalEq, ui->statFonctEq, ui->statEntretienEq, ui->statPanneEq};
     for (int i = 0; i < 4; ++i)
-        stats[i]->setGeometry(24 + i * (largStat + 14), 96, largStat, 86);
+        stats[i]->setGeometry(24 + i * (largStat + 14), Gabarit::Y_STATS, largStat, Gabarit::H_STATS);
 
     // ---- barre de filtres : la recherche prend la place restante ----
     ui->searchEquipementEq->hide();   // la recherche est celle de la barre du haut
-    Gabarit::rangerFiltres({ui->comboFiltreEtatEq, ui->comboFiltreTypeEq, ui->comboTriEq}, 24, 198);
+    Gabarit::rangerFiltres({ui->comboFiltreEtatEq, ui->comboFiltreTypeEq, ui->comboTriEq}, 24, Gabarit::Y_FILTRES);
 
     // ---- tableau des machines ----
-    const int lT = xD - 16 - 24, hT = H - 248 - 48;
-    ui->listePanelEq->setGeometry(24, 248, lT, hT);
-    ui->tableEq->setGeometry(12, 46, lT - 24, hT - 80);
-    ui->footerEq->move(16, hT - 28);
+    const int yC = Gabarit::Y_CONTENU;
+    const int lT = xD - Gabarit::ECART - 24, hT = H - yC - Gabarit::MARGE;
+    ui->listePanelEq->setGeometry(24, yC, lT, hT);
+    ui->tableEq->setGeometry(12, 48, lT - 24, hT - 48 - 40);
+    ui->footerEq->move(16, hT - 30);
 
     // ---- colonne de droite ----
-    ui->repartPanelEq->setGeometry(xD, 248, colD, 176);
+    ui->repartPanelEq->setGeometry(xD, yC, colD, Gabarit::H_REPARTITION);
     ui->donutEq->setGeometry(8, 40, colD - 16, 130);
     ui->repartTitleEq->resize(colD - 56, 24);
     ui->maintTitleEq->resize(colD - 56, 24);
-    ui->maintPanelEq->setGeometry(xD, 434, colD, H - 48 - 434);
+    ui->maintPanelEq->setGeometry(xD, yC + Gabarit::H_REPARTITION + 10, colD,
+                                  H - Gabarit::MARGE - yC - Gabarit::H_REPARTITION - 10);
     ui->maintListeEq->setGeometry(16, 44, colD - 32, ui->maintPanelEq->height() - 52);
     ui->actionsPanelEq->hide();   // ses boutons sont en haut de la page
 
@@ -2803,7 +2775,6 @@ void MainWindow::placerElementsEquipements()
     ui->btnAnnulerEq->move(W - 390, 20);
     ui->btnEnregistrerEq->move(W - 248, 20);
 }
-
 
 // Relit la base : machines, cadenas, pièces à changer, catalogue, responsables
 void MainWindow::actualiserEquipements()

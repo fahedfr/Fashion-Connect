@@ -1,7 +1,6 @@
 #include "connection.h"
 #include <QSet>
 #include <QSqlQuery>
-#include <QVariant>
 
 Connection::Connection()
 {

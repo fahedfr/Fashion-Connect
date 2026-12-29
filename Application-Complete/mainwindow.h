@@ -15,16 +15,15 @@ namespace ProduitInterface { class AnneauTendance; }   // module Produit : produ
 class QLabel;
 #ifdef AVEC_COMMANDE
 #include "commande.h"
-#include "listescommandes.h"
+#include "commandeinterface.h"
 #endif
 #ifdef AVEC_CLIENT
-#include "suiviclient.h"
+#include "client.h"
 #endif
 #ifdef AVEC_EQUIPEMENT
 #include "equipement.h"
 #endif
 
-#include "produit.h"   // EntreeStock : balance Arduino
 #ifdef AVEC_EMPLOYE
 #include "employe.h"   // PointageRfid : badges Arduino
 #endif
@@ -52,7 +51,7 @@ class PanneauAide;
 class CentreNotifications;
 struct NotificationApp;
 #ifdef AVEC_ACCUEIL
-#include "notesafaire.h"    // module Accueil : « Ma liste à faire »
+#include "accueil.h"
 #else
 struct NoteAFaire;
 #endif
@@ -122,7 +121,6 @@ private:
     void placerElementsCommuns();                              // sidebar, barre du haut, pages, connexion
     QPushButton *m_boutonActif = nullptr;                      // bouton de la sidebar sélectionné
 
-
     // ======================== MODULE LOGIN ========================
     // Code dans login.cpp : la classe Login pilote la page pageLogin de mainwindow.ui
 private slots:
@@ -187,7 +185,6 @@ private:
 private:
     void afficherEmployes();
     void placerElementsEmployes();   // plein écran : positions de la page Employés
-
 
 #endif // AVEC_EMPLOYE
     // ======================== MODULE PRODUIT ========================
@@ -280,7 +277,6 @@ private:
     // ======================== MODULE FOURNISSEUR ========================
 private:
     void initialiserModuleFournisseurs();   // ajoute la page Fournisseurs dans le stackModules
-
 
 #endif // AVEC_FOURNISSEUR
 #ifdef AVEC_EQUIPEMENT
@@ -499,6 +495,9 @@ private:
     // Fiche de la boutique, en page entière (client/ficheclient.cpp)
     void voirClient(const QString &id);
     void fermerFicheClient();
+    void voirHistoriqueClient(const QString &id);           // tout ce qui s'est passé avec la boutique (client/historiqueclient.cpp)
+    void imprimerHistoriqueClient(const QString &id);
+    void ouvrirCarteClients();                              // toutes les boutiques sur la carte de Tunisie
     QFrame *m_ficheCli = nullptr;
     QString m_clientFiche;                 // boutique de la fiche ouverte ("" = fermée)
     QString m_retourFicheCli;              // « Modifier » depuis la fiche : on y revient ensuite
@@ -531,7 +530,7 @@ private:
     class AnneauClients *m_anneauCli = nullptr;
     QLabel *m_titreAnneauCli = nullptr, *m_titreDroiteCli = nullptr;
     class QVBoxLayout *m_listeDroiteCli = nullptr;
-    QPushButton *m_btnStatsCli = nullptr;
+    QPushButton *m_btnStatsCli = nullptr, *m_btnCarteCli = nullptr;
     bool m_modificationCli = false;        // formulaire : false = ajout, true = modification
 
 #endif // AVEC_CLIENT

@@ -1,25 +1,20 @@
-// =============================================================================
 //  MODULE VISAGE (Face ID) - partie MÉTIER : Oracle + OpenCV
-// =============================================================================
 #include "visage.h"
+#include <QSqlError>
 #include "chemin_modeles.h"   // généré par qmake : DOSSIER_MODELES = dossier visage/modeles du projet
 
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
-#include <QSqlError>
 #include <QSqlQuery>
 #include <QStringList>
-#include <QVariant>
 #include <cmath>
 
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp>
 #include <opencv2/objdetect/face.hpp>
 
-// ---------------------------------------------------------------------------
 //  ORACLE : colonne EMPLOYE.VISAGE (128 nombres séparés par des « ; »)
-// ---------------------------------------------------------------------------
 void Visage::preparerBase()
 {
     static bool fait = false;
@@ -156,9 +151,7 @@ double Visage::ressemblance(const QVector<float> &a, const QVector<float> &b)
     return (aa > 0 && bb > 0) ? ab / std::sqrt(aa * bb) : 0;
 }
 
-// ---------------------------------------------------------------------------
 //  OPENCV : YuNet (trouve les visages) + SFace (empreinte d'un visage)
-// ---------------------------------------------------------------------------
 struct MoteurVisage::Interne
 {
     cv::Ptr<cv::FaceDetectorYN> detecteur;

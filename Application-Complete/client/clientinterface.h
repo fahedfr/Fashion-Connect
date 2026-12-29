@@ -1,14 +1,8 @@
-#ifndef CLIENTGRAPHIQUE_H
-#define CLIENTGRAPHIQUE_H
+#ifndef CLIENTINTERFACE_H
+#define CLIENTINTERFACE_H
 
-// =============================================================================
-//  MODULE CLIENT - petits éléments graphiques partagés par la page, la fiche et le suivi
-//    - badges, montants, initiales, jauge de crédit, texte coupé proprement ;
-//    - AnneauClients : anneau + légende (même dessin que « Répartition par état » d'Équipements) ;
-//    - FilCommandes  : le fil des commandes d'une boutique sur 12 mois (une couture, une fleur par commande).
-// =============================================================================
-#include "gabarit.h"
-#include "suiviclient.h"
+#include "design.h"
+#include "client.h"
 #include <QAbstractScrollArea>
 #include <QColor>
 #include <QLabel>
@@ -16,6 +10,11 @@
 #include <QPushButton>
 #include <QWidget>
 #include <functional>
+
+//  MODULE CLIENT - petits éléments graphiques partagés par la page, la fiche et le suivi
+//    - badges, montants, initiales, jauge de crédit, texte coupé proprement ;
+//    - AnneauClients : anneau + légende (même dessin que « Répartition par état » d'Équipements) ;
+//    - FilCommandes  : le fil des commandes d'une boutique sur 12 mois (une couture, une fleur par commande).
 
 class QProgressBar;
 class QTableWidget;
@@ -49,7 +48,6 @@ QPushButton *boutonLigne(const QString &texte, bool principal = false);   // pet
 
 } // namespace ClientUi
 
-// -----------------------------------------------------------------------------
 class AnneauClients : public QWidget
 {
 public:
@@ -73,7 +71,6 @@ private:
     int m_survol = -1;
 };
 
-// -----------------------------------------------------------------------------
 class FilCommandes : public QWidget
 {
 public:
@@ -98,4 +95,4 @@ private:
     int m_survol = -1;
 };
 
-#endif // CLIENTGRAPHIQUE_H
+#endif // CLIENTINTERFACE_H

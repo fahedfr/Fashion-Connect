@@ -1,13 +1,11 @@
 #ifndef EMPLOYE_H
 #define EMPLOYE_H
 
-// =============================================================================
 //  MODULE EMPLOYÉS - partie MÉTIER (code) : classe Employe
 //  Un employé = une ligne de la table EMPLOYE. CRUD, règles métier (salaire selon le poste,
 //  salaire net), contrôles d'unicité, gestion des emplois du temps (EMPLOI_TEMPS)
 //  et toutes les requêtes SQL du module.
 //  La partie graphique est dans employeinterface.h / employeinterface.cpp.
-// =============================================================================
 
 #include <QDate>
 #include <QObject>
@@ -196,7 +194,6 @@ private:
 
 };
 
-// =============================================================================
 //  Pointage RFID (Arduino) : partie MÉTIER
 //
 //  Montage Arduino : lecteur RC522 (IN) + écran LCD 16x2 et LED (OUT)
@@ -215,8 +212,6 @@ private:
 //  Au démarrage, l'Arduino écrit RFID:PRET : c'est ainsi que l'application le
 //  distingue de l'Arduino de la balance (classe EntreeStock) quand les deux sont branchés.
 //  La colonne RFID_UID est ajoutée toute seule dans EMPLOYE si elle manque (toujours 8 tables).
-// =============================================================================
-
 
 class QSerialPort;
 class QTimer;

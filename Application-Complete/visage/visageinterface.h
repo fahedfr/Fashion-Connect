@@ -1,14 +1,12 @@
 #ifndef VISAGEINTERFACE_H
 #define VISAGEINTERFACE_H
 
-// =============================================================================
 //  MODULE VISAGE (Face ID) - partie GRAPHIQUE
 //  FenetreVisage : fenêtre de la webcam, deux usages :
 //   - Connexion      : cherche le visage parmi les employés enregistrés ; s'il est reconnu
 //                      deux fois de suite, la fenêtre se ferme et loginReconnu() donne le login ;
 //   - Enregistrement : prend 5 empreintes du visage, en fait la moyenne -> empreinte().
 //  Vue animée : ovale guide, coins, ligne qui balaie, cadre autour du visage, anneau de progression.
-// =============================================================================
 
 #include <QDialog>
 #include <QIcon>
@@ -67,13 +65,11 @@ private:
     bool m_fini = false;
 };
 
-// =============================================================================
 //  FenetreGestionVisages : page « Gérer les Face ID »
 //  Liste tous les employés qui ont un visage enregistré (nom, poste, login) ;
 //  bouton « Supprimer » sur chaque ligne (ex. employé qui quitte l'usine) :
 //  après confirmation, seule l'empreinte du visage est effacée (EMPLOYE.VISAGE = NULL),
 //  la fiche de l'employé ne bouge pas. Style : bandeau en dégradé + page claire (comme Fenetre::).
-// =============================================================================
 class QLineEdit;
 class QVBoxLayout;
 

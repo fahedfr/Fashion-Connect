@@ -40,9 +40,7 @@ class QCheckBox;
 class QStackedWidget;
 class CalendrierSemaine;
 
-// -----------------------------------------------------------------------------
 // Structures pour les composants graphiques (Charts modernes)
-// -----------------------------------------------------------------------------
 struct SliceData {
     QString label;
     double value;
@@ -56,9 +54,7 @@ struct BarData {
     QColor color;
 };
 
-// -----------------------------------------------------------------------------
 // Widget Graphique : Donut Chart moderne (Dessiné avec QPainter) avec Hover
-// -----------------------------------------------------------------------------
 class DonutChartWidget : public QWidget
 {
     Q_OBJECT
@@ -77,9 +73,7 @@ private:
     int m_hoveredSlice = -1;   // index de la tranche survolée (-1 = aucune)
 };
 
-// -----------------------------------------------------------------------------
 // Widget Graphique : Bar Chart moderne (Barres horizontales avec pourcentages)
-// -----------------------------------------------------------------------------
 class BarChartWidget : public QWidget
 {
     Q_OBJECT
@@ -94,9 +88,7 @@ private:
     QList<BarData> m_data;
 };
 
-// -----------------------------------------------------------------------------
 // Widget Graphique : courbes en aires lissées (statistiques)
-// -----------------------------------------------------------------------------
 class AreaChartWidget : public QWidget
 {
 public:

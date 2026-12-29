@@ -1,7 +1,6 @@
 #ifndef AIDE_H
 #define AIDE_H
 
-// =============================================================================
 //  Module Aide : « Darsan3aa chat bot » (partie MÉTIER)
 //
 //  Le chatbot répond SANS Internet et SANS jeton dans la grande majorité des cas :
@@ -19,7 +18,6 @@
 //    - une mauvaise note (1-2 étoiles, ou « Non ») l'affaiblit : la fois suivante,
 //      la même question mène à une autre réponse ou à l'IA ; une réponse de l'IA
 //      mal notée est retirée du cache ; la question est gardée dans « à revoir ».
-// =============================================================================
 
 #include <QObject>
 #include <QString>

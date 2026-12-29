@@ -1,11 +1,10 @@
-// =============================================================================
 //  MODULE EMPLOYÉS - partie MÉTIER (code) : classe Employe
 //  Un employé (une ligne de la table EMPLOYE), le CRUD, les règles métier (salaire selon
 //  le poste, salaire net), les contrôles d'unicité (CIN, e-mail, login) et TOUTES les
 //  requêtes SQL du module (emplois du temps, statistiques, export).
 //  La partie graphique (pages, graphiques, boîtes de dialogue) est dans employeinterface.cpp.
-// =============================================================================
 #include "employe.h"
+#include <QSqlError>
 #include <QSerialPort>
 #include <QSerialPortInfo>
 #include <QSqlRecord>
@@ -17,7 +16,6 @@
 #include <QRandomGenerator>
 #include <QRegularExpression>
 #include <QDateTime>
-#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QSaveFile>
@@ -27,16 +25,13 @@
 #include <QMap>
 #include <QSet>
 #include <QSqlDatabase>
-#include <QSqlError>
 #include <QSqlQuery>
 #include <QStandardPaths>
 #include <QTime>
 #include <QVariant>
 #include <algorithm>
 
-// -----------------------------------------------------------------------------
 // Salaires selon poste & listes
-// -----------------------------------------------------------------------------
 double Employe::salaireSelonPoste(const QString &poste)
 {
     const QString p = poste.trimmed().toLower();
@@ -58,9 +53,7 @@ QStringList Employe::categoriesDisponibles()
     return {"Plein temps", "Temps partiel", "Permanent", "Contractuel", "Stagiaire", "Cadre"};
 }
 
-// -----------------------------------------------------------------------------
 // Constructeurs
-// -----------------------------------------------------------------------------
 Employe::Employe()
     : m_id(0)
     , m_salaire(1000.0)
@@ -100,18 +93,14 @@ Employe::Employe(int id,
 {
 }
 
-// -----------------------------------------------------------------------------
 // Vérification Oracle (sans modifier la structure de la base de données)
-// -----------------------------------------------------------------------------
 bool Employe::assurerSchema()
 {
     QSqlDatabase db = QSqlDatabase::database();
     return db.isOpen();
 }
 
-// -----------------------------------------------------------------------------
 // Calcul du salaire net
-// -----------------------------------------------------------------------------
 double Employe::calculerSalaireNet(int idEmploye) const
 {
     const int targetId = (idEmploye > 0) ? idEmploye : m_id;
@@ -136,9 +125,7 @@ double Employe::calculerSalaireNet(int idEmploye) const
     return base + primeVal;
 }
 
-// -----------------------------------------------------------------------------
 // Méthodes CRUD directes
-// -----------------------------------------------------------------------------
 // 3 + 16 + 1 + 43 = 63 caractères : tient dans EMPLOYE.MOT_DE_PASSE (VARCHAR2(64))
 static QString empreinteMotDePasse(const QString &motDePasse, const QByteArray &sel)
 {
@@ -357,9 +344,7 @@ bool Employe::loginExiste(const QString &login, int idExclu)
     return false;
 }
 
-// -----------------------------------------------------------------------------
 // Salaire net d'un employé lu dans Oracle (0 si l'employé n'est pas trouvé)
-// -----------------------------------------------------------------------------
 double Employe::salaireNetEmploye(int idEmploye)
 {
     Employe e;
@@ -402,10 +387,8 @@ bool Employe::utilisateurParLogin(const QString &login, int *idOut, QString *nom
     return false;
 }
 
-// -----------------------------------------------------------------------------
 // Lectures pour les pages (la page parcourt le résultat avec next() / value())
 // Le résultat est actif (isActive()) si la requête a réussi ; sinon lastError() donne l'erreur.
-// -----------------------------------------------------------------------------
 QSqlQuery Employe::listerTous()
 {
     QSqlQuery query;
@@ -460,9 +443,7 @@ QSqlQuery Employe::listerPourExport()
     return q;
 }
 
-// -----------------------------------------------------------------------------
 // Emplois du temps (génération administrateur, classement horaire, acceptation, e-mail)
-// -----------------------------------------------------------------------------
 QDate Employe::lundiDeSemaine(const QDate &date)
 {
     const QDate ref = date.isValid() ? date : QDate::currentDate();
@@ -1062,9 +1043,7 @@ bool Employe::enregistrerPointage(int idEmploye,
     return false;
 }
 
-// =============================================================================
 //  Pointage RFID (Arduino) : partie MÉTIER
-// =============================================================================
 QStringList PointageRfid::s_portsReserves;
 
 static const int DELAI_RECONNAISSANCE = 4500;   // ms : l'Arduino redémarre à l'ouverture du port (~2 s)
@@ -1101,9 +1080,7 @@ PointageRfid::~PointageRfid()
     deconnecter();
 }
 
-// =============================================================================
 //  Liaison série
-// =============================================================================
 static bool ressembleArduino(const QSerialPortInfo &info)
 {
     const QString d = (info.description() + " " + info.manufacturer()).toLower();
@@ -1271,9 +1248,7 @@ QString PointageRfid::texteLcd(const QString &texte)
     return resultat.left(16);
 }
 
-// =============================================================================
 //  Base Oracle
-// =============================================================================
 bool PointageRfid::preparerBase(QString *erreur)
 {
     const QSqlRecord rec = QSqlDatabase::database().record("EMPLOYE");
@@ -1331,9 +1306,7 @@ bool PointageRfid::associer(int idEmploye, const QString &uid, QString *erreur)
     return true;
 }
 
-// =============================================================================
 //  Passage d'un badge : arrivée, départ ou déjà pointé
-// =============================================================================
 PointageRfid::Passage PointageRfid::traiterBadge(const QString &uid)
 {
     Passage p;

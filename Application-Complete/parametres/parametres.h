@@ -1,7 +1,11 @@
 #ifndef PARAMETRES_H
 #define PARAMETRES_H
 
-// =============================================================================
+#include <QColor>
+#include <QDate>
+#include <QPixmap>
+#include <QString>
+
 //  MODULE PARAMÈTRES - partie MÉTIER
 //
 //  - Parametres : réglages de CHAQUE utilisateur (langue, sons, mode clair / sombre),
@@ -15,12 +19,6 @@
 //                 (fonds clairs -> foncés, textes foncés -> clairs, mêmes teintes).
 //
 //  La partie graphique (fenêtre « Mon profil ») est dans parametresinterface.h / .cpp.
-// =============================================================================
-
-#include <QColor>
-#include <QDate>
-#include <QPixmap>
-#include <QString>
 
 class QApplication;
 class QWidget;
@@ -43,11 +41,12 @@ public:
 
     // Connexion : charge les réglages de cet utilisateur et les applique (langue, sons, thème)
     static void ouvrirSession(const QString &login);
+    static void appliquerTheme();                 // l'application s'affiche : clair ou sombre selon l'utilisateur
+    static void themeConnexion();                 // page de connexion : toujours claire
     static QString utilisateur();                 // login de la session ouverte ("" avant la connexion)
 
     // Chaque changement est appliqué tout de suite et enregistré pour cet utilisateur
     static bool arabe();
-    static void setArabe(bool arabe);
     static int langue();                 // Langue::Code : Francais, Arabe ou Anglais
     static void setLangue(int code);
     static bool sons();
@@ -96,8 +95,40 @@ public:
     static QColor fond(const QColor &c);          // fond clair -> fond foncé (les couleurs vives restent)
     static QColor texte(const QColor &c);         // texte foncé -> texte clair
     static QColor bordure(const QColor &c);
-    static QPixmap photoFond();                   // icons/fond.png, ou icons/fond_sombre.png
     static void barreTitre(QWidget *fenetre);     // Windows : barre de titre claire ou sombre
 };
+
+//  Module Paramètres : DROITS D'ACCÈS selon le poste de l'employé connecté (EMPLOYE.POSTE)
+//
+//                 Accueil  Employés   Produits  Commandes    Clients   Fournisseurs  Équipements
+//  Administrateur  tout     tout       tout      tout         tout      tout          tout
+//  Vendeur          -       planning   voir      modifier     modifier   -             -
+//  Magasinier       -       planning   modifier   -            -        modifier       -
+//  Couturier        -       planning   voir       -            -         -            voir + entretien
+//  Livreur          -       planning    -        ses livraisons -        -             -
+//  autre poste      -       planning   voir       -            -         -             -
+//
+//  Seul un administrateur supprime, voit les salaires et les chiffres (page Accueil).
+//  Tout se règle dans le tableau de droits.cpp.
+
+class QWidget;
+
+namespace Droits {
+enum Niveau { Aucun = 0, Voir = 1, Modifier = 2, Supprimer = 3 };
+
+void ouvrirSession(const QString &login);   // à la connexion : lit le poste dans Oracle
+bool sessionOuverte();
+bool admin();
+bool livreur();                             // ne voit que SES livraisons
+int idEmploye();
+
+// module : accueil employe produit commande client fournisseur equipement
+bool peut(const QString &module, Niveau niveau);
+// pareil, avec un message « Accès réservé » si c'est non
+bool exiger(QWidget *parent, const QString &module, Niveau niveau);
+
+bool saLivraison(const QString &idCommande);                             // livreur : la commande lui est affectée
+bool notification(const QString &moduleNotif, const QString &cible);     // cette notification le concerne
+}
 
 #endif // PARAMETRES_H

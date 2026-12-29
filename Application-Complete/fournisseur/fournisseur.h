@@ -1,18 +1,20 @@
 #ifndef FOURNISSEUR_H
 #define FOURNISSEUR_H
 
-// =============================================================================
-//  MODULE FOURNISSEURS - partie MÉTIER (code) : table FOURNISSEUR (Oracle)
-//  Toutes les requêtes SQL du module sont ici (classe Fournisseur).
-//  La partie graphique (page Fournisseurs, étoiles, statistiques) est dans
-//  fournisseurinterface.h / fournisseurinterface.cpp.
-// =============================================================================
-
 #include <QDate>
 #include <QString>
 #include <QStringList>
 #include <QVector>
 #include <QtNumeric>
+#include <QDateTime>
+#include <QList>
+#include <QPair>
+#include <QMap>
+
+//  MODULE FOURNISSEURS - partie MÉTIER (code) : table FOURNISSEUR (Oracle)
+//  Toutes les requêtes SQL du module sont ici (classe Fournisseur).
+//  La partie graphique (page Fournisseurs, étoiles, statistiques) est dans
+//  fournisseurinterface.h / fournisseurinterface.cpp.
 
 // One supplier row (loaded from / saved to the Oracle table FOURNISSEUR).
 struct SupplierData
@@ -72,7 +74,6 @@ public:
     static QString composerContact(const QString &email, const QStringList &telephones);
 };
 
-// #############################################################################
 //  ACHATS AUX FOURNISSEURS (même parcours que les ventes, dans l'autre sens : on REÇOIT)
 //
 //   1) DEMANDE D'ACHAT (DA-001) : fournisseur (e-mail rempli tout seul), articles du stock (tissu, fil,
@@ -86,11 +87,6 @@ public:
 //   Les achats créés ailleurs (Atelier quand il manque du tissu, page Stock) reçoivent aussi leur
 //   demande d'achat : tout est dans le même parcours.
 //                                   -> table DEMANDE_ACHAT + ACHAT.NUMERO_DEMANDE
-// #############################################################################
-#include <QDateTime>
-#include <QList>
-#include <QPair>
-#include <QStringList>
 
 struct LigneAchat
 {
@@ -155,6 +151,79 @@ public:
 
     // page web ouverte par le fournisseur (lien de l'e-mail)
     static QString pageWeb(const DemandeAchat &d, const QString &lienAction, const QString &message);
+};
+
+//  MODULE STOCK - partie MÉTIER (code)
+//
+//  1) Articles achetés chez les fournisseurs (tissus, fils, boutons, fermetures...) :
+//     quoi, chez qui, combien, à quel prix, seuil d'alerte          -> table ARTICLE_STOCK
+//  2) Achats / commandes au fournisseur : En attente -> Acceptée / Refusée -> Reçue
+//     (à la réception, la quantité entre dans le stock)                -> table ACHAT
+//  3) Stock des produits finis PAR COULEUR et PAR TAILLE : lu dans la page Produits
+//     (colonne PRODUIT.STOCK_COULEURS : paquets, prix et composition de chaque couleur) -> aucune table en plus
+//
+//  La partie graphique (page Stock) est dans stockinterface.h / stockinterface.cpp.
+
+// Un article acheté chez un fournisseur (matière première, fourniture)
+struct ArticleStock
+{
+    int id = 0;
+    QString nom;                 // ex : « Lin lavé », « Fil polyester », « Bouton nacre 12 mm »
+    QString type;                // Tissu, Fil, Bouton, Fermeture, Accessoire, Emballage
+    QString couleur;
+    QString unite;               // m, pièce, bobine, kg
+    double quantite = 0;         // en stock
+    double seuil = 0;            // alerte quand la quantité descend à ce niveau
+    double prixUnitaire = 0;     // DT (dernier prix d'achat)
+    int idFournisseur = 0;
+    QString fournisseur;         // nom (lecture)
+
+    bool enAlerte() const { return quantite <= seuil; }
+};
+
+// Un achat (une commande passée au fournisseur)
+struct AchatFournisseur
+{
+    int id = 0;
+    int idArticle = 0;
+    int idFournisseur = 0;
+    QString article, unite, fournisseur;
+    double quantite = 0;
+    double prixUnitaire = 0;
+    QDate date;
+    QDate dateReception;
+    QString statut;              // En attente, Acceptée, Refusée, Reçue
+    QString origine;             // ex : « Atelier : demande DP-3 » (commande créée automatiquement)
+
+    double montant() const { return quantite * prixUnitaire; }
+};
+
+class Stock
+{
+public:
+    static const QStringList TYPES;          // types d'articles
+    static const QStringList UNITES;
+    static const QStringList TAILLES;        // XS, S, M, L, XL, XXL
+    static const QStringList STATUTS_ACHAT;  // En attente, Acceptée, Refusée, Reçue
+
+    // crée les tables du module si elles n'existent pas (aucune donnée effacée)
+    static bool preparerBase(QString *erreur = nullptr);
+
+    // ---- 1) articles ----
+    static QVector<ArticleStock> articles();
+    static bool changerQuantite(int idArticle, double delta, QString *erreur = nullptr);   // + entrée / - sortie
+
+    // ---- 2) achats au fournisseur ----
+    static QVector<AchatFournisseur> achats();
+    static int creerAchat(const AchatFournisseur &a, QString *erreur = nullptr);   // id créé (0 si échec)
+    // règles : En attente -> Acceptée / Refusée ; Acceptée -> Reçue (la quantité entre en stock)
+    static QStringList statutsSuivants(const QString &statut);
+    static bool changerStatutAchat(int idAchat, const QString &statut, QString *erreur = nullptr);
+    static bool supprimerAchat(int idAchat, QString *erreur = nullptr);   // seulement En attente / Refusée
+
+    // ---- listes et outils ----
+    static QList<QPair<int, QString>> fournisseurs();
+    static QString emailFournisseur(int idFournisseur);
 };
 
 #endif // FOURNISSEUR_H

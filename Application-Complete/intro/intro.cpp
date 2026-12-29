@@ -14,9 +14,7 @@
 #include <QScreen>
 #include <QtMath>
 
-// ---------------------------------------------------------------------------
 //  Palette de la carte de visite
-// ---------------------------------------------------------------------------
 namespace {
 const QColor NUIT("#0F6F74");
 const QColor PETROLE("#13878A");
@@ -86,7 +84,6 @@ void etoile(QPainterPath &chemin, const QPointF &c, double r)
 }
 }   // namespace
 
-// ===========================================================================
 Intro::Intro(QWidget *parent, Mode mode)
     : QWidget(parent, Qt::Window | Qt::FramelessWindowHint), m_mode(mode)
 {
@@ -283,9 +280,7 @@ void Intro::preparerGeometrie()
         }
 }
 
-// ===========================================================================
 //  Dessin
-// ===========================================================================
 void Intro::paintEvent(QPaintEvent *)
 {
     QPainter p(this);

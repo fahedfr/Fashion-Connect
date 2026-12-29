@@ -1,29 +1,10 @@
-// =============================================================================
-//  MODULE PARAMÈTRES - partie GRAPHIQUE : fenêtre « Mon profil » (v46, refaite)
-//
-//  À gauche : la personne (photo, nom, poste) et trois rubriques ; la pastille pétrole glisse
-//  de l'une à l'autre. À droite, la rubrique choisie monte en apparaissant :
-//    - Mon compte   : trois chiffres (ancienneté, heures de la semaine, prochain service)
-//                     puis les informations en liste, comme une fiche ;
-//    - Préférences  : langue, sons, mode sombre (interrupteurs animés) ;
-//    - Affichage    : taille de toute l'application (curseur 75 % - 130 %), pour cet ordinateur.
-// =============================================================================
 #include "parametresinterface.h"
-#ifdef AVEC_EMPLOYE
-#include "employeinterface.h"
-#include "langue.h"
-#include <QApplication>
-#include <cmath>
-#include "design.h"
-#include "employe.h"
-#endif
-#include "animations.h"   // PastilleOnglet (rubriques), EntreePage (rubrique qui monte)
-
+#include <QSqlDatabase>
+#include "designinterface.h"
 #include <QAbstractButton>
 #include <QFileDialog>
 #include <QDateTime>
 #include <QDir>
-#include <QSqlDatabase>
 #include <QFrame>
 #include <QGraphicsDropShadowEffect>
 #include <QGridLayout>
@@ -41,8 +22,24 @@
 #include <QVariantAnimation>
 #include <QVBoxLayout>
 #include <QtMath>
-
 #include <functional>
+#ifdef AVEC_EMPLOYE
+#include "employeinterface.h"
+#include "langue.h"
+#include <QApplication>
+#include <cmath>
+#include "design.h"
+#include "employe.h"
+#endif
+
+//  MODULE PARAMÈTRES - partie GRAPHIQUE : fenêtre « Mon profil » (v46, refaite)
+//
+//  À gauche : la personne (photo, nom, poste) et trois rubriques ; la pastille pétrole glisse
+//  de l'une à l'autre. À droite, la rubrique choisie monte en apparaissant :
+//    - Mon compte   : trois chiffres (ancienneté, heures de la semaine, prochain service)
+//                     puis les informations en liste, comme une fiche ;
+//    - Préférences  : langue, sons, mode sombre (interrupteurs animés) ;
+//    - Affichage    : taille de toute l'application (curseur 75 % - 130 %), pour cet ordinateur.
 
 namespace {
 
@@ -163,7 +160,7 @@ QPixmap avatarInitiales(const QString &nom, int d)
     for (const QString &mot : nom.split(' ', Qt::SkipEmptyParts))
         if (ini.size() < 2) ini += mot.left(1).toUpper();
     if (ini.isEmpty()) ini = "?";
-    QFont f("Segoe UI");
+    QFont f("DS Manrope");
     f.setBold(true);
     f.setPixelSize(qRound(d * 0.38));
     p.setFont(f);
@@ -188,10 +185,7 @@ QString anciennete(const QDate &embauche)
     return p.join(" et ");
 }
 
-
-// -----------------------------------------------------------------------------
 //  Interrupteur (comme sur un téléphone) : la pastille glisse, le fond passe au pétrole
-// -----------------------------------------------------------------------------
 class Interrupteur : public QAbstractButton
 {
 public:
@@ -242,11 +236,9 @@ private:
     QVariantAnimation *m_anim = nullptr;
 };
 
-// -----------------------------------------------------------------------------
 //  v48 : curseur de la taille en « volume élastique » (reel ali.builds.things) : une pilule qui se
 //  remplit de pétrole, « Aa  Taille » à gauche, le % à droite. Tirée au-delà d'un bout, la pilule
 //  s'étire comme un élastique puis revient en rebondissant quand on la lâche.
-// -----------------------------------------------------------------------------
 class CurseurTaille : public QWidget
 {
 public:
@@ -486,7 +478,6 @@ QFrame *segments(const QStringList &noms, int actif, const std::function<void(in
     if (boutons) *boutons = liste;
     return cadre;
 }
-
 
 } // namespace
 

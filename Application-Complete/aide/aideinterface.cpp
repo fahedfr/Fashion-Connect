@@ -1,13 +1,10 @@
-// =============================================================================
 //  Module Aide : « Darsan3aa chat bot » (partie GRAPHIQUE) — voir aideinterface.h
-// =============================================================================
 #include "aideinterface.h"
 #include "aide.h"
 #include "design.h"
 #include "langue.h"
 #include "parametres.h"   // ModeSombre : ce que le panneau dessine lui-même suit le mode sombre
 
-#include <QApplication>
 #include <QEasingCurve>
 #include <QHBoxLayout>
 #include <QInputDialog>
@@ -124,9 +121,7 @@ QString styleChip()
 
 } // namespace
 
-// =============================================================================
 // CONSTRUCTION
-// =============================================================================
 PanneauAide::PanneauAide(QWidget *parent) : QFrame(parent)
 {
     setObjectName("panneauAide");
@@ -334,9 +329,7 @@ void PanneauAide::paintEvent(QPaintEvent *)
     p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 18, 18);
 }
 
-// =============================================================================
 // OUVRIR / FERMER / PLACER
-// =============================================================================
 void PanneauAide::placer(const QRect &zone)
 {
     const int l = 370;
@@ -374,9 +367,7 @@ void PanneauAide::fermer()
     hide();
 }
 
-// =============================================================================
 // CONVERSATION
-// =============================================================================
 void PanneauAide::accueillir()
 {
     botEcrit(t("Bonjour ! Comment puis-je vous aider ?", "مرحبا! كيف يمكنني مساعدتك؟",
@@ -470,9 +461,7 @@ void PanneauAide::reglerJeton()
              {}, 300);
 }
 
-// =============================================================================
 // ÉLÉMENTS DU FIL
-// =============================================================================
 QWidget *PanneauAide::bulle(const QString &html, bool bot)
 {
     auto *ligne = new QWidget;

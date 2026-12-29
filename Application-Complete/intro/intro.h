@@ -1,7 +1,6 @@
 #ifndef INTRO_H
 #define INTRO_H
 
-// =============================================================================
 //  Module Intro : ouverture et fermeture animées de Dar el San3aa (« logo reveal »)
 //
 //  Univers de la carte de visite : fond pétrole, motif d'étoiles à 8 branches,
@@ -25,7 +24,6 @@
 //
 //  Un clic, Échap, Entrée ou Espace passe directement à la fin.
 //  Tout est dessiné avec QPainter (aucun .ui), à partir du temps écoulé.
-// =============================================================================
 
 #include <QElapsedTimer>
 #include <QPixmap>

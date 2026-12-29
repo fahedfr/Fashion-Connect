@@ -1,10 +1,15 @@
 #include "login.h"
 #include <QCursor>
+#include <QDialogButtonBox>
+#include <QFormLayout>
+#include <QRadialGradient>
+#include <QStyle>
+#include <QSqlError>
 #include "ui_mainwindow.h"   // interface unique de l'application
 #ifdef AVEC_EMPLOYE
 #include "employeinterface.h"
 #else
-#include "fenetres.h"
+#include "designinterface.h"
 namespace EmployeInterface {   // projet sans le module Employés : mêmes messages, fenêtres communes
 inline void afficherErreur(QWidget *p, const QString &t, const QString &m, const QString &d = QString())
 { Fenetre::critical(p, t, d.isEmpty() ? m : m + "\n\n" + d); }
@@ -18,11 +23,9 @@ inline void afficherSucces(QWidget *p, const QString &t, const QString &m) { Fen
 
 #include <QAction>
 #include <QDialog>
-#include <QDialogButtonBox>
 #include <QElapsedTimer>
 #include <QEvent>
 #include <QFontDatabase>
-#include <QFormLayout>
 #include <QFrame>
 #include <QGraphicsOpacityEffect>
 #include <QHBoxLayout>
@@ -33,9 +36,7 @@ inline void afficherSucces(QWidget *p, const QString &t, const QString &m) { Fen
 #include <QPainterPath>
 #include <QPixmap>
 #include <QPushButton>
-#include <QRadialGradient>
 #include <QSqlDatabase>
-#include <QSqlError>
 #include <QSqlQuery>
 #include <QStackedLayout>
 #include <QRandomGenerator>
@@ -43,14 +44,11 @@ inline void afficherSucces(QWidget *p, const QString &t, const QString &m) { Fen
 #include "commande.h"   // MailLivraison : e-mail du code (compte Gmail de l'atelier)
 #include <QTimer>
 #include <QMouseEvent>
-#include <QStyle>
 #include <QVBoxLayout>
 #include <QVariantAnimation>
 #include <QtMath>
 
-// =============================================================================
 //  Palette et polices (identiques à l'intro et au site)
-// =============================================================================
 namespace {
 const QColor PETROLE("#0F6F74");
 const QColor PETROLE_CLAIR("#13878A");
@@ -134,14 +132,12 @@ QIcon icone(const QString &nom, const QColor &couleur)
     return QIcon(pix);
 }
 
-// =============================================================================
 //  Carte liquide : la page de connexion est une grande carte crème ; un panneau pétrole
 //  aux bords « liquides » (ondulations lentes, fil orange) occupe un côté.
 //  « Mot de passe oublié ? » : le panneau coule jusqu'à l'autre côté (le bord de devant part
 //  le premier, celui de derrière suit : la goutte s'étire puis se reforme) et découvre le
 //  formulaire de réinitialisation. « Retour à la connexion » le ramène.
 //  Couleurs : la charte de Dar el San3aa (pétrole, orange, crème), rien d'autre.
-// =============================================================================
 class CarteLiquide : public QWidget
 {
 public:
@@ -349,6 +345,7 @@ private:
         const double R = 124 * s;
         p.drawEllipse(QPointF(cx, cy), R, R);
 
+        p.setLayoutDirection(Qt::LeftToRight);   // le nom s'écrit de gauche à droite, même en arabe
         QFont f(Design::TITRE_SERIF);
         f.setPixelSize(qRound(44 * s));
         f.setWeight(QFont::Bold);
@@ -434,14 +431,11 @@ QLabel#erreurTexteConnexion { color:#B9561A; font-family:'DS Manrope','Segoe UI'
 )";
 }   // namespace
 
-// =============================================================================
-// =============================================================================
 //  v48 : « runaway login » (reel Dg4gey1BATI). Tant que les deux champs ne sont pas
 //  remplis, le bouton « Se connecter » est gris et s'échappe d'un bout à l'autre de sa
 //  piste quand la souris s'approche (plus lentement quand un champ est rempli), au lieu
 //  de faire trembler la page. Les deux champs remplis : il redevient pétrole, s'élargit
 //  et se laisse attraper.
-// =============================================================================
 class PisteConnexion : public QWidget
 {
 public:
@@ -617,7 +611,7 @@ void Login::construireInterface()
     auto *titre = new QLabel(m_formulaire);
     titre->setObjectName("titreConnexion");
     titre->setTextFormat(Qt::RichText);
-    titre->setText("Bienvenue<br>à <span style=\"font-family:'DS Playfair Italic','Georgia'; color:#13878A;\">l'atelier</span>.");
+    titre->setText("Bienvenue<br><span style=\"font-family:'DS Playfair Italic','Georgia'; color:#13878A;\">à l'atelier</span>.");
     col->addWidget(titre);
     col->addSpacing(14);
 
@@ -920,9 +914,7 @@ bool Login::verifierIdentifiants(const QString &login, const QString &motDePasse
     return false;
 }
 
-// ---------------------------------------------------------------------------
 //  MODULE VISAGE (Face ID)
-// ---------------------------------------------------------------------------
 // « Se connecter avec le visage » : la webcam cherche le visage parmi les employés enregistrés
 void Login::connexionVisage()
 {
@@ -1005,7 +997,6 @@ void Login::on_passwordEye_clicked()
     m_oeil->setToolTip(cache ? "Masquer le mot de passe" : "Afficher le mot de passe");
 }
 
-// =============================================================================
 //  MOT DE PASSE OUBLIÉ (carte liquide)
 //  v46 : 3 étapes visibles en haut (Identité, Code et mot de passe, Terminé), jauge de solidité,
 //  coche animée à la fin. Le code par e-mail reste (c'est ce qui prouve que c'est bien l'employé).
@@ -1014,7 +1005,6 @@ void Login::on_passwordEye_clicked()
 //  2) il saisit le code + son nouveau mot de passe : la fiche EMPLOYE est mise à jour ;
 //  3) « C'est fait » : coche animée, bouton « Se connecter ».
 //  Le code reste en mémoire seulement : 10 minutes, 5 essais, nouvel envoi après 30 s.
-// =============================================================================
 namespace {
 QLabel *etiquette(const QString &texte, QWidget *parent)
 {

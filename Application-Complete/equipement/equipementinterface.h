@@ -24,9 +24,7 @@
 #include <QWidget>
 #include <functional>
 
-// =============================================================================
 // MachineDessin
-// =============================================================================
 
 // Dessin d'une machine (QPainter) dont les pièces d'usure sont colorées selon leur niveau :
 // vert / orange / rouge (le rouge clignote). Trois dessins : couture, fer à repasser, coupe.
@@ -91,9 +89,7 @@ private:
     QTimer m_minuterie;
 };
 
-// =============================================================================
 // QComboBox
-// =============================================================================
 
 class QComboBox;
 class QLabel;
@@ -131,9 +127,7 @@ private:
     QLabel *m_erreur = nullptr;
 };
 
-// =============================================================================
 // MachineDessin
-// =============================================================================
 
 class MachineDessin;
 class QLabel;
@@ -242,9 +236,7 @@ private:
     QLabel *m_info;
 };
 
-// =============================================================================
 // DonutRepartition
-// =============================================================================
 
 // Graphique en anneau (QPainter) « Répartition par état », comme les autres modules :
 // l'anneau à gauche avec le total au centre, la légende (part en % et nombre) à droite.

@@ -1689,10 +1689,10 @@ QPushButton#btnAddEmployee:hover {
              <number>0</number>
             </property>
             <property name="leftMargin">
-             <number>26</number>
+             <number>24</number>
             </property>
             <property name="topMargin">
-             <number>8</number>
+             <number>18</number>
             </property>
             <property name="rightMargin">
              <number>24</number>
@@ -4200,9 +4200,9 @@ QPushButton#btnAddEmployee:hover {
                <widget class="QLabel" name="viewAll">
                 <property name="geometry">
                  <rect>
-                  <x>182</x>
+                  <x>192</x>
                   <y>10</y>
-                  <width>55</width>
+                  <width>52</width>
                   <height>24</height>
                  </rect>
                 </property>
@@ -5127,7 +5127,7 @@ QToolButton[class="rowAct"]{background:transparent;border:none;border-radius:6px
 QToolButton[class="rowAct"]:hover{background:#F3EDE3;}
 QPushButton[class="quick"]{background:#FAF6EF;border:none;border-radius:7px;color:#13878A;font-size:11px;font-weight:bold;}
 QPushButton[class="quick"]:hover{background:#F3EDE3;}
-QPushButton[class="quick"]:disabled{color:#C4ECE2;}
+QPushButton[class="quick"]:disabled{color:#7C9A96;}
 QLabel[class="badge"]{border-radius:10px;padding:3px 8px;font-size:9px;font-weight:bold;}
 QLabel#footerEq{color:#4B6461;font-size:10px;}
 QLabel#maintListeEq{color:#16363A;font-size:11px;}</string>
@@ -5207,7 +5207,7 @@ QLabel#maintListeEq{color:#16363A;font-size:11px;}</string>
                <widget class="QLabel" name="actionsTitleEq"><property name="geometry"><rect><x>42</x><y>12</y><width>280</width><height>24</height></rect></property><property name="text"><string>Actions rapides</string></property><property name="class" stdset="0"><string>panelTitle</string></property></widget>
                <widget class="QPushButton" name="btnPlanningEq"><property name="geometry"><rect><x>16</x><y>46</y><width>150</width><height>32</height></rect></property><property name="text"><string>Planning</string></property><property name="icon"><iconset><normaloff>:/icons/e_clock_teal.png</normaloff>:/icons/e_clock_teal.png</iconset></property><property name="iconSize"><size><width>14</width><height>14</height></size></property><property name="toolTip"><string>Planning d'entretien automatique des 30 prochains jours</string></property><property name="class" stdset="0"><string>quick</string></property></widget>
                <widget class="QPushButton" name="btnExportEq"><property name="geometry"><rect><x>174</x><y>46</y><width>150</width><height>32</height></rect></property><property name="text"><string>Exporter PDF</string></property><property name="icon"><iconset><normaloff>:/icons/download_teal.png</normaloff>:/icons/download_teal.png</iconset></property><property name="iconSize"><size><width>14</width><height>14</height></size></property><property name="toolTip"><string>Exporter la liste affichée en PDF</string></property><property name="class" stdset="0"><string>quick</string></property></widget>
-               <widget class="QPushButton" name="btnPiecesEq"><property name="geometry"><rect><x>16</x><y>84</y><width>150</width><height>32</height></rect></property><property name="text"><string>Pièces</string></property><property name="icon"><iconset><normaloff>:/icons/c_eye.png</normaloff>:/icons/c_eye.png</iconset></property><property name="iconSize"><size><width>14</width><height>14</height></size></property><property name="toolTip"><string>Pièces d'usure de la machine sélectionnée</string></property><property name="class" stdset="0"><string>quick</string></property></widget>
+               <widget class="QPushButton" name="btnPiecesEq"><property name="geometry"><rect><x>16</x><y>84</y><width>150</width><height>32</height></rect></property><property name="text"><string>Pièces d'usure</string></property><property name="icon"><iconset><normaloff>:/icons/c_eye.png</normaloff>:/icons/c_eye.png</iconset></property><property name="iconSize"><size><width>14</width><height>14</height></size></property><property name="toolTip"><string>Pièces d'usure de la machine sélectionnée</string></property><property name="class" stdset="0"><string>quick</string></property></widget>
                <widget class="QPushButton" name="btnCadenasEq"><property name="geometry"><rect><x>174</x><y>84</y><width>150</width><height>32</height></rect></property><property name="text"><string>Cadenas</string></property><property name="icon"><iconset><normaloff>:/icons/c_lock.png</normaloff>:/icons/c_lock.png</iconset></property><property name="iconSize"><size><width>14</width><height>14</height></size></property><property name="toolTip"><string>Poser ou retirer le cadenas de la machine sélectionnée</string></property><property name="class" stdset="0"><string>quick</string></property></widget>
               </widget>
                <widget class="QFrame" name="formEquipement"><property name="geometry"><rect><x>0</x><y>0</y><width>1090</width><height>762</height></rect></property>

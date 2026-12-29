@@ -1,7 +1,11 @@
 #ifndef PARAMETRESINTERFACE_H
 #define PARAMETRESINTERFACE_H
 
-// =============================================================================
+#include "parametres.h"
+#include <QDialog>
+#include <QList>
+#include <functional>
+
 //  MODULE PARAMÈTRES - partie GRAPHIQUE : fenêtre « Mon profil »
 //  (clic sur le profil, en haut à droite)
 //    - photo de l'utilisateur (dossier photos_employes, remplaçable), nom, poste, login
@@ -9,13 +13,6 @@
 //    - ses paramètres : langue (français / arabe), sons, mode clair / sombre
 //  Chaque paramètre s'applique tout de suite et reste enregistré pour cet utilisateur.
 //  La partie métier (réglages, sons, mode sombre) est dans parametres.h / .cpp.
-// =============================================================================
-
-#include "parametres.h"
-
-#include <QDialog>
-#include <QList>
-#include <functional>
 
 class QLabel;
 class QPushButton;

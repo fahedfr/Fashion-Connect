@@ -1,7 +1,6 @@
 #ifndef VISAGE_H
 #define VISAGE_H
 
-// =============================================================================
 //  MODULE VISAGE (Face ID) - partie MÉTIER
 //  - Visage        : empreintes des visages des employés dans Oracle (colonne EMPLOYE.VISAGE)
 //                    et comparaison de deux empreintes ;
@@ -9,7 +8,6 @@
 //                    de la webcam et calcule son empreinte (128 nombres).
 //  On garde seulement l'empreinte, jamais la photo.
 //  La partie graphique (fenêtre de la caméra) est dans visageinterface.h / .cpp.
-// =============================================================================
 
 #include <QImage>
 #include <QList>

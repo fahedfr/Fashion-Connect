@@ -3024,7 +3024,6 @@ dim	الأحد
 DT	د.ت
 TND	د.ت
 dinars	دينار
-paquet	رزمة
 paquets	رزم
 couleurs	ألوان
 tailles	مقاسات
@@ -3099,7 +3098,6 @@ en stock · prix	في المخزون · السعر
 Déconnecté	غير متصل
 Chaque fil, chaque point, chaque détail compte pour votre réussite	كل خيط، كل غرزة، كل تفصيل مهمّ لنجاحك
 Consulter	اطّلاع
-est une nouvelle	هي حكاية
 # --- Mots seuls (textes composés dans le code) ---
 être	يكون
 bon	وصل
@@ -3568,13 +3566,6 @@ Rôle	الدور
 Connecté depuis	متصل منذ
 Accès	الصلاحيات
 # v45 : barre du haut, mode sombre, mot de passe oublié
-Mode sombre	الوضع الداكن
-Mode clair	الوضع الفاتح
-Aide : Darsan3aa chat bot	مساعدة : Darsan3aa chat bot
-Trop faible	ضعيفة جدًا
-Moyen	متوسطة
-Excellent	ممتازة
-6 caractères minimum	6 أحرف على الأقل
 Retour à la connexion	العودة إلى تسجيل الدخول
 MOT DE PASSE OUBLIÉ	نسيت كلمة المرور
 Prouvez que c'est bien vous : votre identifiant et l'e-mail ou le téléphone enregistré dans votre fiche employé.	أثبت هويتك : اسم المستخدم والبريد الإلكتروني أو الهاتف المسجّل في بطاقة الموظف.
@@ -3634,28 +3625,13 @@ Rechercher dans le module	البحث في الوحدة
 Module	وحدة
 Action	إجراء
 %1 mois	%1 أشهر
-Accès	الصلاحيات
 Administrateur · accès à tous les modules	مسؤول · صلاحية على كل الأقسام
-Affichage	العرض
-Connecté depuis	متصل منذ
-Identifiant	اسم المستخدم
-La nouvelle taille s'applique tout de suite, sur cet ordinateur seulement.	يُطبَّق الحجم الجديد فورًا، على هذا الحاسوب فقط.
-La taille de l'application sur cet ordinateur	حجم التطبيق على هذا الحاسوب
-Langue : anglais	اللغة: الإنجليزية
 Langue, sons et mode sombre, enregistrés pour vous	اللغة والأصوات والوضع الداكن، محفوظة لك
-Mode sombre	الوضع الداكن
-Mon compte	حسابي
 Plus petite ou plus grande selon l'écran. 100 % = taille normale. Aussi : Ctrl +, Ctrl −, Ctrl + molette.	أصغر أو أكبر حسب الشاشة. 100 % = الحجم العادي. أيضًا: Ctrl +، Ctrl −، Ctrl + عجلة الفأرة.
-Préférences	التفضيلات
 Repos	راحة
 Reposant pour les yeux, sur toute l'application	مريح للعينين، في كامل التطبيق
-Rôle	الدور
-Taille de l'application	حجم التطبيق
-Taille normale	الحجم العادي
 Taille normale : 100 %	الحجم العادي: 100 %
-Tous les modules	كل الأقسام
 Vos informations, telles qu'elles sont enregistrées dans l'atelier	معلوماتك كما هي مسجلة في الورشة
-Vos préférences sont enregistrées : vous les retrouverez à votre prochaine connexion.	تفضيلاتك محفوظة: ستجدها عند اتصالك القادم.
 non connectée	غير متصلة
 Ville et carte différentes	المدينة والخريطة غير متطابقتين
 Aucune position choisie	لم يتم اختيار أي موقع
@@ -4427,3 +4403,139 @@ Paiement : %1	الدفع: %1
 Afficher seulement ces lignes	عرض هذه الأسطر فقط
 %1 DT vendus en tout	تم بيع ما مجموعه %1 د.ت
 Affichage de %1 sur %2 commande(s)	عرض %1 من %2 طلبية
+Balance	الميزان
+Chrono	المؤقت
+12 mois	12 شهرا
+sans position sur la carte	بدون موقع على الخريطة
+Évaluation des fournisseurs	تقييم المزوّدين
+Aucun passage pour le moment. Passez un badge devant le lecteur.	لا يوجد مرور حاليا. مرّر شارة أمام القارئ.
+Aucun dépôt pour le moment. Posez un article dans la boîte.	لا يوجد إيداع حاليا. ضع قطعة في الصندوق.
+Pièces d'usure	قطع الغيار
+sur les 14 derniers jours	في آخر 14 يومًا
+Bienvenue	مرحبًا بك
+ESPACE ATELIER	فضاء الورشة
+CONNECTER · PRODUIRE · RÉUSSIR	تواصل · إنتاج · نجاح
+Produits, commandes, clients, équipes et machines : tout l'atelier vous attend	المنتجات والطلبيات والحرفاء والفرق والآلات : كل الورشة في انتظارك
+Se connecter avec le visage	تسجيل الدخول بالوجه
+Enregistrer mon visage	تسجيل وجهي
+Gérer les Face ID	إدارة Face ID
+Visage enregistré	تم تسجيل الوجه
+à payer, sur	للدفع، من جملة
+DT de plafond	د.ت سقف
+de plafond	سقف
+rien à payer, plafond de	لا شيء للدفع، السقف
+DT au-dessus du plafond de	د.ت فوق السقف المحدد بـ
+au-dessus du plafond de	فوق السقف المحدد بـ
+à payer, plafond	للدفع، السقف
+Avoir à déduire	رصيد للخصم
+nouveau(x) ce mois	جديد هذا الشهر
+à 70 % du plafond ou plus	بلغوا 70 % من السقف أو أكثر
+% du plafond ou plus	% من السقف أو أكثر
+Placée au centre de sa ville	موضوعة في وسط المدينة
+Pas encore sur la carte	ليست على الخريطة بعد
+Matricule	المعرف الجبائي
+Voir tout l'historique	عرض كامل السجل
+Voir l'historique	عرض السجل
+Historique du client	سجل الحريف
+Imprimer ou PDF	طباعة أو PDF
+achetés TTC	مشتريات مع الأداء
+déjà payés	تم دفعها
+annulée(s)	ملغاة
+et	و
+Journal	اليوميات
+Depuis le début	منذ البداية
+3 derniers mois	آخر 3 أشهر
+derniers jours	آخر الأيام
+derniers mois	آخر الأشهر
+Tous les événements	كل الأحداث
+Commandes et devis	الطلبيات والعروض
+Paiements	المدفوعات
+Tout ouvrir	فتح الكل
+Tout fermer	إغلاق الكل
+Client depuis le	حريف منذ
+Tailles d'un paquet	مقاسات الحزمة
+Total des articles	مجموع المنتجات
+Aucun article enregistré	لا يوجد منتج مسجل
+Pas encore faite	لم تصدر بعد
+Mode	الطريقة
+Relance	تذكير
+Relance de paiement envoyée	تم إرسال تذكير بالدفع
+Ce qui s'est passé	ما الذي حدث
+Ouvrir la commande	فتح الطلبية
+Boutique ajoutée aux clients	أضيف المحل إلى الحرفاء
+Cette boutique n'a encore rien commandé	لم يطلب هذا المحل شيئًا بعد
+Rien sur cette période. Choisissez « Depuis le début »	لا شيء في هذه الفترة. اختر « منذ البداية »
+Aucune commande sur cette période	لا توجد طلبية في هذه الفترة
+Imprimer l'historique	طباعة السجل
+Aperçu de l'historique, nombre d'exemplaires et format : PDF, PNG ou imprimante	معاينة السجل وعدد النسخ والصيغة : PDF أو PNG أو طابعة
+Tout l'historique	كامل السجل
+Commandes seulement	الطلبيات فقط
+Autres événements	أحداث أخرى
+paquet(s) vendu(s)	حزم مباعة
+paquet(s) rendu(s) au stock	حزم أعيدت إلى المخزون
+émise	صدرت
+Espèces	نقدًا
+sans réserve	دون تحفظ
+Mes tâches	مهامي
+Vos tâches	مهامك
+chose(s) à faire	مهام للإنجاز
+urgente(s)	عاجلة
+Rien ne vous attend aujourd'hui.	لا شيء في انتظارك اليوم.
+À faire ensuite	للإنجاز لاحقًا
+Tout est à jour. Les nouvelles tâches apparaîtront ici.	كل شيء محدّث. ستظهر المهام الجديدة هنا.
+Suivre la livraison	متابعة تسليم
+Bientôt à livrer	للتسليم قريبًا
+Choisir un livreur pour	اختيار سائق لـ
+Fabriquer pour	تصنيع لـ
+il manque du stock	المخزون غير كافٍ
+Terminer le devis	إتمام عرض السعر
+Relancer le devis	متابعة عرض السعر
+pas encore de réponse	لا رد بعد
+Faire payer	تحصيل من
+Réapprovisionner	إعادة تزويد
+Envoyer la demande d'achat	إرسال طلب الشراء
+Réceptionner l'achat	استلام الشراء
+Payer l'achat	دفع الشراء
+Faire réparer	إصلاح
+machine en panne	آلة معطلة
+Entretenir	صيانة
+prévu aujourd'hui	مقرر اليوم
+Répondre à la demande d'entretien	الرد على طلب الصيانة
+Regarder votre planning	الاطلاع على جدولك
+vos jours et vos heures de la semaine	أيامك وساعاتك هذا الأسبوع
+livraison(s) en retard	تسليمات متأخرة
+la plus ancienne	الأقدم
+plafond(s) dépassé(s)	سقف متجاوز
+machine(s) en panne	آلات معطلة
+article(s) en rupture	منتجات نافدة
+commande(s) à encaisser	طلبات للتحصيل
+livrées, pas encore payées	سُلّمت ولم تُدفع بعد
+machine(s) à entretenir	آلات للصيانة
+paquets ou moins	حزم أو أقل
+commandes à l'atelier	طلبات في الورشة
+commandes avec les livreurs	طلبات مع السائقين
+article(s) en fabrication	منتجات قيد التصنيع
+devis en attente de réponse	عروض أسعار بانتظار الرد
+livraison(s) cette semaine	تسليمات هذا الأسبوع
+achat(s) à recevoir	مشتريات للاستلام
+nouveau(x) client(s)	حرفاء جدد
+Entretien dans	صيانة خلال
+À régler	للمعالجة
+Ce qui arrive	القادم
+Rien à régler.	لا شيء للمعالجة.
+Rien en cours.	لا شيء قيد الإنجاز.
+Rien de prévu.	لا شيء مبرمج.
+autre(s)	أخرى
+L'atelier	الورشة
+livrée(s)	مسلّمة
+Liste des ventes	قائمة المبيعات
+Liste des livraisons	قائمة التسليمات
+Liste des achats	قائمة المشتريات
+Étapes (cliquez sur l'étape à faire)	المراحل (انقر على المرحلة المطلوبة)
+date à fixer	التاريخ غير محدد
+en bref	في لمحة
+03 — Suivi	03 — المتابعة
+jour(s) avant l'entretien	أيام قبل الصيانة
+02 — Suivi	02 — المتابعة
+03 — Ventes	03 — المبيعات
+livraison déjà faite	تم التسليم

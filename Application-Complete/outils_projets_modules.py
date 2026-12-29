@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 Fabrique les projets autonomes comme « commande nv module sans sms » (dossier code_modules/) :
-  Module-Commande/ : commande.cpp, commande.h, commandechart.cpp, commandechart.h, mainwindow.h,
+  Module-Commande/ : commande.cpp, commande.h, commandeinterface.cpp, commandeinterface.h, mainwindow.h,
                      commande.ui, resources_commande.qrc, Module-Commande.pro, LISEZMOI.txt
   Module-Produit/  : produit.cpp, produit.h, mainwindow.h, produit.ui, ...
-  Module-Accueil-Produit-Commande/ : accueil.*, produit.*, commande.*, commandechart.*, darsan3a.* (commun)
+  Module-Accueil-Produit-Commande/ : accueil.*, produit.*, commande.*, commandeinterface.*, darsan3a.* (commun)
 Le code commun du style liquide (fenêtres, langue, Mon compte, mode sombre...) est rangé DANS ces fichiers.
 Pas de page de connexion : le module s'ouvre directement (compte administrateur).
 Usage : python outils_projets_modules.py
@@ -23,9 +23,9 @@ PROJETS = {
     "Commande": dict(
         titre="MODULE COMMANDE", barre="commande", modules=["PRODUIT", "COMMANDE"],
         cpp={"commande.cpp": ["*commun", "produit", "commande/commande.cpp"],
-             "commandechart.cpp": ["commande/commandechart.cpp"]},
+             "commandeinterface.cpp": ["commande/commandeinterface.cpp"]},
         h={"commande.h": ["*commun", "produit", "commande/commande.h"],
-           "commandechart.h": ["commande/commandechart.h"]},
+           "commandeinterface.h": ["commande/commandeinterface.h"]},
         ui="commande"),
     "Produit": dict(
         titre="MODULE PRODUIT", barre="produit", modules=["PRODUIT"],
@@ -36,17 +36,17 @@ PROJETS = {
         titre="MODULES ACCUEIL + PRODUIT + COMMANDE (version intégrée)", barre="accueil produit commande",
         modules=["ACCUEIL", "PRODUIT", "COMMANDE"],
         cpp={"darsan3a.cpp": ["*commun"], "accueil.cpp": ["accueil"], "produit.cpp": ["produit"],
-             "commande.cpp": ["commande/commande.cpp"], "commandechart.cpp": ["commande/commandechart.cpp"]},
+             "commande.cpp": ["commande/commande.cpp"], "commandeinterface.cpp": ["commande/commandeinterface.cpp"]},
         h={"darsan3a.h": ["*commun"], "produit.h": ["produit"], "commande.h": ["commande/commande.h"],
-           "commandechart.h": ["commande/commandechart.h"], "accueil.h": ["accueil"]},
+           "commandeinterface.h": ["commande/commandeinterface.h"], "accueil.h": ["accueil"]},
         ui="darsan3a"),
     "Accueil-Commande": dict(
         titre="MODULES ACCUEIL + COMMANDE", barre="accueil commande",
         modules=["ACCUEIL", "PRODUIT", "COMMANDE"],
         cpp={"commande.cpp": ["*commun", "produit", "commande/commande.cpp"],
-             "commandechart.cpp": ["commande/commandechart.cpp"], "accueil.cpp": ["accueil"]},
+             "commandeinterface.cpp": ["commande/commandeinterface.cpp"], "accueil.cpp": ["accueil"]},
         h={"commande.h": ["*commun", "produit", "commande/commande.h"],
-           "commandechart.h": ["commande/commandechart.h"], "accueil.h": ["accueil"]},
+           "commandeinterface.h": ["commande/commandeinterface.h"], "accueil.h": ["accueil"]},
         ui="commande"),
     # même chose que la version intégrée, mais chaque module dans son dossier (accueil/, produit/, commande/)
     "Accueil-Produit-Commande-Dossiers": dict(
@@ -55,9 +55,9 @@ PROJETS = {
         cible=pathlib.Path.home() / "Desktop",
         cpp={"darsan3a.cpp": ["*commun"], "accueil/accueil.cpp": ["accueil"], "produit/produit.cpp": ["produit"],
              "commande/commande.cpp": ["commande/commande.cpp"],
-             "commande/commandechart.cpp": ["commande/commandechart.cpp"]},
+             "commande/commandeinterface.cpp": ["commande/commandeinterface.cpp"]},
         h={"darsan3a.h": ["*commun"], "produit/produit.h": ["produit"], "commande/commande.h": ["commande/commande.h"],
-           "commande/commandechart.h": ["commande/commandechart.h"], "accueil/accueil.h": ["accueil"]},
+           "commande/commandeinterface.h": ["commande/commandeinterface.h"], "accueil/accueil.h": ["accueil"]},
         ui="darsan3a"),
 }
 

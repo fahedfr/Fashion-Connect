@@ -1,6 +1,4 @@
-// =============================================================================
 //  MODULE VISAGE (Face ID) - partie GRAPHIQUE : fenêtre de la webcam
-// =============================================================================
 #include "visageinterface.h"
 
 #include <QCamera>
@@ -24,16 +22,14 @@
 #include <QScrollArea>
 #include <QToolButton>
 #include "langue.h"
-#include "fenetres.h"   // module Design : Fenetre::confirmer / message (petites fenêtres unifiées)
+#include "designinterface.h"
 
 namespace {
 const QColor PETROLE("#0A5A61"), PETROLE_FONCE("#0A4F54"), TURQUOISE("#15A0A3"), ORANGE("#FF751F"),
     PECHE("#FFB27F"), VERT("#2ECC8F"), ROUGE("#E5533D");
 }
 
-// ---------------------------------------------------------------------------
 //  Vue de la caméra : image en miroir (comme un selfie) + décor animé
-// ---------------------------------------------------------------------------
 class VueCamera : public QWidget
 {
 public:
@@ -89,7 +85,7 @@ protected:
             p.setBrush(QColor(255, 255, 255, 18));
             p.drawPath(cercle);
             p.setPen(QColor(255, 255, 255, 170));
-            p.setFont(QFont("Segoe UI", 10));
+            p.setFont(QFont("DS Manrope", 10));
             p.drawText(QRectF(c.x() - R, c.y() - 12, 2 * R, 24), Qt::AlignCenter, "Ouverture de la caméra...");
         }
 
@@ -214,9 +210,7 @@ private:
     double m_progression = 0;
 };
 
-// ---------------------------------------------------------------------------
 //  Icône « visage » (coins + yeux + sourire) pour les boutons
-// ---------------------------------------------------------------------------
 QIcon FenetreVisage::icone(const QColor &couleur)
 {
     QPixmap px(48, 48);
@@ -238,9 +232,7 @@ QIcon FenetreVisage::icone(const QColor &couleur)
     return QIcon(px);
 }
 
-// ---------------------------------------------------------------------------
 //  Fenêtre
-// ---------------------------------------------------------------------------
 FenetreVisage::FenetreVisage(Mode mode, QWidget *parent, const QString &nomEmploye, int idEmploye)
     : QDialog(parent), m_mode(mode), m_nomEmploye(nomEmploye), m_idEmploye(idEmploye)
 {
@@ -249,7 +241,7 @@ FenetreVisage::FenetreVisage(Mode mode, QWidget *parent, const QString &nomEmplo
     setFixedSize(520, 680);
     setStyleSheet("QDialog{background:#0A4F54;}"
                   "QPushButton{color:white;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);"
-                  "border-radius:20px;min-height:40px;padding:0 26px;font-family:'Segoe UI';font-size:13px;font-weight:bold;}"
+                  "border-radius:20px;min-height:40px;padding:0 26px;font-family:'DS Manrope';font-size:13px;font-weight:bold;}"
                   "QPushButton:hover{background:rgba(255,255,255,0.2);}");
     auto *v = new QVBoxLayout(this);
     v->setContentsMargins(24, 22, 24, 22);
@@ -260,7 +252,7 @@ FenetreVisage::FenetreVisage(Mode mode, QWidget *parent, const QString &nomEmplo
                                              "color:#FFB27F;'>visage</span>");
     m_titre->setTextFormat(Qt::RichText);
     m_titre->setAlignment(Qt::AlignCenter);
-    m_titre->setStyleSheet("color:white;font-family:'Segoe UI';font-size:22px;font-weight:800;");
+    m_titre->setStyleSheet("color:white;font-family:'DS Manrope';font-size:22px;font-weight:800;");
     v->addWidget(m_titre);
     m_vue = new VueCamera;
     v->addWidget(m_vue, 1);
@@ -268,7 +260,7 @@ FenetreVisage::FenetreVisage(Mode mode, QWidget *parent, const QString &nomEmplo
     m_message->setAlignment(Qt::AlignCenter);
     m_message->setWordWrap(true);
     m_message->setMinimumHeight(44);
-    m_message->setStyleSheet("color:#D6EEEE;font-family:'Segoe UI';font-size:14px;");
+    m_message->setStyleSheet("color:#D6EEEE;font-family:'DS Manrope';font-size:14px;");
     v->addWidget(m_message);
     m_annuler = new QPushButton("Annuler");
     m_annuler->setCursor(Qt::PointingHandCursor);
@@ -401,7 +393,7 @@ void FenetreVisage::reussir(const QString &message)
     if (m_analyse) m_analyse->stop();
     m_vue->setEtat(VueCamera::Reussi);
     m_message->setText(message);
-    m_message->setStyleSheet("color:#FFFFFF;font-family:'Segoe UI';font-size:16px;font-weight:bold;");
+    m_message->setStyleSheet("color:#FFFFFF;font-family:'DS Manrope';font-size:16px;font-weight:bold;");
     m_annuler->setEnabled(false);
     QTimer::singleShot(1100, this, &QDialog::accept);
 }
@@ -413,13 +405,11 @@ void FenetreVisage::echouer(const QString &message)
     if (m_camera) m_camera->stop();
     m_vue->setEtat(VueCamera::Echec);
     m_message->setText(message);
-    m_message->setStyleSheet("color:#FFD3CB;font-family:'Segoe UI';font-size:14px;font-weight:bold;");
+    m_message->setStyleSheet("color:#FFD3CB;font-family:'DS Manrope';font-size:14px;font-weight:bold;");
     m_annuler->setText("Fermer");
 }
 
-// =============================================================================
 //  PAGE « GÉRER LES FACE ID » : liste des visages enregistrés + suppression
-// =============================================================================
 
 namespace {
 // Petite pastille ronde avec les initiales de l'employé
@@ -441,7 +431,7 @@ QPixmap pastilleInitiales(const QString &nom, int d)
     p.setPen(Qt::NoPen);
     p.setBrush(g);
     p.drawEllipse(0, 0, d, d);
-    QFont f("Segoe UI");
+    QFont f("DS Manrope");
     f.setPixelSize(d * 2 / 5);
     f.setBold(true);
     p.setFont(f);
@@ -463,26 +453,26 @@ FenetreGestionVisages::FenetreGestionVisages(QWidget *parent) : QDialog(parent)
         "QFrame#boiteVisages{background:#F3F9F9;border:1px solid #CFE6E8;border-radius:14px;}"
         "QFrame#enteteVisages{border:none;border-top-left-radius:13px;border-top-right-radius:13px;"
         "  background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #0B6A70,stop:1 #1AA3A3);}"
-        "QLabel#titreVisages{color:white;font-family:'Segoe UI';font-size:15px;font-weight:bold;background:transparent;}"
-        "QLabel#sousTitreVisages{color:#D6F1F1;font-family:'Segoe UI';font-size:12px;background:transparent;}"
+        "QLabel#titreVisages{color:white;font-family:'DS Manrope';font-size:15px;font-weight:bold;background:transparent;}"
+        "QLabel#sousTitreVisages{color:#D6F1F1;font-family:'DS Manrope';font-size:12px;background:transparent;}"
         "QToolButton#croixVisages{color:white;background:transparent;border:none;border-radius:13px;font-size:13px;}"
         "QToolButton#croixVisages:hover{background:rgba(255,255,255,0.22);}"
         "QLineEdit#rechercheVisages{background:white;border:1px solid #CFE2E4;border-radius:9px;padding:0 12px;"
-        "  min-height:34px;font-family:'Segoe UI';font-size:13px;color:#164F55;}"
+        "  min-height:34px;font-family:'DS Manrope';font-size:13px;color:#164F55;}"
         "QLineEdit#rechercheVisages:focus{border-color:#15999A;}"
         "QScrollArea{background:transparent;border:none;}"
         "QWidget#pageCartes{background:transparent;}"
         "QFrame#carteVisage{background:white;border:1px solid #E1EFF0;border-radius:12px;}"
         "QFrame#carteVisage:hover{border-color:#9FD3D4;}"
-        "QLabel#nomVisage{color:#0B4F55;font-family:'Segoe UI';font-size:14px;font-weight:bold;background:transparent;border:none;}"
-        "QLabel#infoVisage{color:#5F7F83;font-family:'Segoe UI';font-size:12px;background:transparent;border:none;}"
-        "QLabel#videVisages{color:#5F7F83;font-family:'Segoe UI';font-size:13px;background:transparent;}"
-        "QLabel#compteurVisages{color:#3D6A6F;font-family:'Segoe UI';font-size:12px;background:transparent;}"
+        "QLabel#nomVisage{color:#0B4F55;font-family:'DS Manrope';font-size:14px;font-weight:bold;background:transparent;border:none;}"
+        "QLabel#infoVisage{color:#5F7F83;font-family:'DS Manrope';font-size:12px;background:transparent;border:none;}"
+        "QLabel#videVisages{color:#5F7F83;font-family:'DS Manrope';font-size:13px;background:transparent;}"
+        "QLabel#compteurVisages{color:#3D6A6F;font-family:'DS Manrope';font-size:12px;background:transparent;}"
         "QPushButton#supprimerVisage{color:white;border:none;border-radius:9px;padding:0 14px;min-height:32px;"
-        "  font-family:'Segoe UI';font-size:12px;font-weight:bold;background:#C0392B;}"
+        "  font-family:'DS Manrope';font-size:12px;font-weight:bold;background:#C0392B;}"
         "QPushButton#supprimerVisage:hover{background:#D24B3C;}"
         "QPushButton#fermerVisages{color:#0B4F55;background:white;border:1px solid #CFE2E4;border-radius:9px;"
-        "  padding:0 18px;min-height:32px;font-family:'Segoe UI';font-size:12px;font-weight:bold;}"
+        "  padding:0 18px;min-height:32px;font-family:'DS Manrope';font-size:12px;font-weight:bold;}"
         "QPushButton#fermerVisages:hover{background:#EEF8F8;border-color:#9FD3D4;}");
 
     auto *cadre = new QVBoxLayout(this);

@@ -487,7 +487,6 @@ Chemise · Coton	Shirt · Cotton
 chez	at
 chez le fournisseur : attendez sa réception (module Stock	at the supplier: wait for its reception (Stock module
 chez les fournisseurs	at the suppliers
-chiffre	figure
 Chiffre d'achats	Purchase total
 Chiffre d'achats : aujourd'hui, semaine, mois, année (comparaisons	Purchase total: today, week, month, year (comparisons
 Chiffre d'achats par mois	Purchases per month
@@ -537,7 +536,6 @@ Choisissez une image (PNG, JPG, BMP	Choose an image (PNG, JPG, BMP
 Choisissez une photo	Choose a photo
 Choisissez-le dans la liste (ou ajoutez-le dans le module Clients	Choose it in the list (or add it in the Clients module
 cible	target
-CIN / Badge	ID card / Badge
 CIN / Badge (8 chiffres	ID card / Badge (8 digits
 CIN existant	Existing ID card
 CIN invalide	Invalid ID card
@@ -950,7 +948,6 @@ en haute qualité (A4, 300 ppp) : une par page et par	in high quality (A4, 300 d
 En livraison	Out for delivery
 En livraison 37% (18	Out for delivery 37% (18
 En livraison · le client signe à la réception (lien de suivi	Out for delivery · the client signs on reception (tracking link
-En maintenance	Under maintenance
 En panne	Broken down
 En panne / bloquées	Broken / locked
 En production	In production
@@ -2263,7 +2260,6 @@ Restauration impossible : le crédit de	Restore impossible: the credit of
 Restaurer	Restore
 resume	summary
 Retapez le nouveau mot de passe	Retype the new password
-Retard	Delay
 Retardée	Delayed
 retirees	removed
 Retirer ce produit	Remove this product
@@ -2996,7 +2992,6 @@ dim	Sun
 DT	DT
 TND	TND
 dinars	dinars
-paquet	package
 paquets	packages
 couleurs	colours
 tailles	sizes
@@ -3071,7 +3066,6 @@ en stock · prix	in stock · price
 Déconnecté	Disconnected
 Chaque fil, chaque point, chaque détail compte pour votre réussite	Every thread, every stitch, every detail counts for your success
 Consulter	View
-est une nouvelle	is a new
 être	be
 bon	good
 peut	can
@@ -3542,11 +3536,6 @@ Rôle	Role
 Connecté depuis	Signed in since
 Accès	Access
 # v45 : barre du haut, mode sombre, mot de passe oublié
-Aide : Darsan3aa chat bot	Help: Darsan3aa chat bot
-Trop faible	Too weak
-Moyen	Fair
-Excellent	Excellent
-6 caractères minimum	6 characters minimum
 Retour à la connexion	Back to sign in
 MOT DE PASSE OUBLIÉ	FORGOT PASSWORD
 Prouvez que c'est bien vous : votre identifiant et l'e-mail ou le téléphone enregistré dans votre fiche employé.	Prove it's you: your username and the e-mail or phone saved in your employee record.
@@ -3762,7 +3751,6 @@ boutique(s) à récompenser	shop(s) to reward
 Attribuer les avoirs de l'année	Grant the credits for the year
 du montant d'achats au-dessus de	of the purchase amount above
 timbre	stamp
-d'affaires	of sales
 Pouls de la boutique	Shop pulse
 En direct	Live
 Commandes livrées	Delivered orders
@@ -4373,3 +4361,145 @@ Paiement : %1	Payment: %1
 Afficher seulement ces lignes	Show only these rows
 %1 DT vendus en tout	%1 DT sold in total
 Affichage de %1 sur %2 commande(s)	Showing %1 of %2 order(s)
+Balance	Scale
+Chrono	Stopwatch
+12 mois	12 months
+en maintenance	In maintenance
+de saison	In season
+Retard	Late
+CIN / Badge	ID / Badge
+Chiffre	Sales
+d'affaires	revenue
+sans position sur la carte	without a map position
+Évaluation des fournisseurs	Supplier rating
+Aucun passage pour le moment. Passez un badge devant le lecteur.	No badge read yet. Hold a badge in front of the reader.
+Aucun dépôt pour le moment. Posez un article dans la boîte.	No item yet. Put an item in the box.
+Pièces d'usure	Wear parts
+sur les 14 derniers jours	over the last 14 days
+Bienvenue	Welcome
+ESPACE ATELIER	WORKSHOP AREA
+CONNECTER · PRODUIRE · RÉUSSIR	CONNECT · PRODUCE · SUCCEED
+Produits, commandes, clients, équipes et machines : tout l'atelier vous attend	Products, orders, clients, teams and machines: the whole workshop is waiting for you
+Se connecter avec le visage	Sign in with your face
+Enregistrer mon visage	Register my face
+Gérer les Face ID	Manage Face ID
+Visage enregistré	Face registered
+à payer, sur	to pay, out of
+DT de plafond	DT limit
+de plafond	limit
+rien à payer, plafond de	nothing to pay, limit of
+DT au-dessus du plafond de	DT over the limit of
+au-dessus du plafond de	over the limit of
+à payer, plafond	to pay, limit
+Avoir à déduire	Credit note to deduct
+nouveau(x) ce mois	new this month
+à 70 % du plafond ou plus	at 70% of the limit or more
+% du plafond ou plus	% of the limit or more
+Placée au centre de sa ville	Placed at its city centre
+Pas encore sur la carte	Not on the map yet
+Matricule	Tax ID
+Voir tout l'historique	See full history
+Voir l'historique	See history
+Historique du client	Client history
+Imprimer ou PDF	Print or PDF
+achetés TTC	bought incl. tax
+déjà payés	already paid
+annulée(s)	cancelled
+et	and
+Journal	Timeline
+Depuis le début	All time
+3 derniers mois	Last 3 months
+derniers jours	last days
+derniers mois	last months
+Tous les événements	All events
+Commandes et devis	Orders and quotes
+Paiements	Payments
+Tout ouvrir	Open all
+Tout fermer	Close all
+Client depuis le	Client since
+Tailles d'un paquet	Sizes in a pack
+Total des articles	Items total
+Aucun article enregistré	No item recorded
+Pas encore faite	Not issued yet
+Mode	Method
+Relance	Reminder
+Relance de paiement envoyée	Payment reminder sent
+Ce qui s'est passé	What happened
+Ouvrir la commande	Open the order
+Boutique ajoutée aux clients	Shop added to clients
+Cette boutique n'a encore rien commandé	This shop has not ordered anything yet
+Rien sur cette période. Choisissez « Depuis le début »	Nothing in this period. Choose "All time"
+Aucune commande sur cette période	No order in this period
+Imprimer l'historique	Print the history
+Aperçu de l'historique, nombre d'exemplaires et format : PDF, PNG ou imprimante	History preview, number of copies and format: PDF, PNG or printer
+Tout l'historique	Full history
+Commandes seulement	Orders only
+Autres événements	Other events
+paquet(s) vendu(s)	pack(s) sold
+paquet(s) rendu(s) au stock	pack(s) returned to stock
+émise	issued
+Espèces	Cash
+sans réserve	no reservation
+Mes tâches	My tasks
+Vos tâches	Your tasks
+chose(s) à faire	thing(s) to do
+urgente(s)	urgent
+Rien ne vous attend aujourd'hui.	Nothing is waiting for you today.
+À faire ensuite	To do next
+Tout est à jour. Les nouvelles tâches apparaîtront ici.	Everything is up to date. New tasks will appear here.
+Suivre la livraison	Track delivery
+Bientôt à livrer	To deliver soon
+Choisir un livreur pour	Choose a driver for
+Fabriquer pour	Produce for
+il manque du stock	stock is missing
+Terminer le devis	Finish quote
+Relancer le devis	Follow up on quote
+pas encore de réponse	no answer yet
+Faire payer	Collect from
+Réapprovisionner	Restock
+Envoyer la demande d'achat	Send purchase request
+Réceptionner l'achat	Receive purchase
+Payer l'achat	Pay for purchase
+Faire réparer	Get repaired:
+machine en panne	machine down
+Entretenir	Service
+prévu aujourd'hui	due today
+Répondre à la demande d'entretien	Answer the maintenance request
+Regarder votre planning	Check your schedule
+vos jours et vos heures de la semaine	your days and hours this week
+livraison(s) en retard	delivery(ies) running late
+la plus ancienne	the oldest
+plafond(s) dépassé(s)	credit limit(s) exceeded
+machine(s) en panne	machine(s) down
+article(s) en rupture	item(s) out of stock
+commande(s) à encaisser	order(s) to collect
+livrées, pas encore payées	delivered, not paid yet
+machine(s) à entretenir	machine(s) to service
+paquets ou moins	packs or fewer
+commandes à l'atelier	orders in the workshop
+commandes avec les livreurs	orders with the drivers
+article(s) en fabrication	item(s) in production
+devis en attente de réponse	quote(s) awaiting an answer
+livraison(s) cette semaine	delivery(ies) this week
+achat(s) à recevoir	purchase(s) to receive
+nouveau(x) client(s)	new client(s)
+Entretien dans	Service in
+À régler	To sort out
+Ce qui arrive	Coming up
+Rien à régler.	Nothing to sort out.
+Rien en cours.	Nothing in progress.
+Rien de prévu.	Nothing planned.
+autre(s)	more
+L'atelier	The workshop
+livrée(s)	delivered
+Liste des ventes	Sales list
+Liste des livraisons	Delivery list
+Liste des achats	Purchase list
+Étapes (cliquez sur l'étape à faire)	Steps (click the step to do)
+date à fixer	date to be set
+en bref	at a glance
+03 — Suivi	03 — Overview
+jour(s) avant l'entretien	day(s) until next service
+02 — Suivi	02 — Overview
+03 — Ventes	03 — Sales
+livraison déjà faite	already delivered

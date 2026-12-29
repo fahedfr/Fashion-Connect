@@ -1,7 +1,6 @@
 #ifndef LANGUE_H
 #define LANGUE_H
 
-// =============================================================================
 //  Module Langue : français / arabe / anglais pour TOUTE l'application
 //
 //  - Le code de tous les modules reste écrit en français (aucun texte à changer).
@@ -14,7 +13,6 @@
 //  - Les données (valeurs lues dans les tableaux, listes déroulantes) gardent leur texte
 //    français dans le code : seule l'AFFICHAGE change. Aucune requête SQL n'est touchée.
 //  - Le choix est gardé (QSettings) : l'application redémarre dans la dernière langue choisie.
-// =============================================================================
 
 #include <QString>
 #include <type_traits>

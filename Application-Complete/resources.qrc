@@ -58,7 +58,9 @@
         <file>icons/prod_pull_col_roule.png</file>
         <file>icons/prod_jean_large_bleu.png</file>
         <file>icons/chevron_bas.png</file>
+        <file>icons/chevron_bas_clair.png</file>
         <file>icons/chevron_haut.png</file>
+        <file>icons/chevron_haut_clair.png</file>
         <file>icons/coche.png</file>
         <file>icons/vague.png</file>
         <file>images/act_user.png</file>
@@ -81,8 +83,11 @@
         <file>images/ic_calendar_white.png</file>
         <file>images/ic_check_white.png</file>
         <file>images/ic_chev_down.png</file>
+        <file>images/ic_chev_down_clair.png</file>
         <file>images/ic_chev_left.png</file>
+        <file>images/ic_chev_left_clair.png</file>
         <file>images/ic_chev_right.png</file>
+        <file>images/ic_chev_right_clair.png</file>
         <file>images/ic_clock.png</file>
         <file>images/ic_clock_grey.png</file>
         <file>images/ic_clock_white.png</file>
@@ -169,6 +174,7 @@
         <file>icons/t_produits.png</file>
         <file>images/ic_box_white.png</file>
         <file>images/ic_chev_up.png</file>
+        <file>images/ic_chev_up_clair.png</file>
         <file>images/tile_jupe.png</file>
         <file>images/tile_kaftan.png</file>
         <file>images/tile_pantalon.png</file>

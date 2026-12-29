@@ -1,7 +1,20 @@
 #ifndef DESIGN_H
 #define DESIGN_H
 
-// =============================================================================
+#include <QPainterPath>
+#include <QColor>
+#include <QFont>
+#include <QIcon>
+#include <QPointF>
+#include <QRectF>
+#include <QSizeF>
+#include <QString>
+#include <QVector>
+#include <QLabel>
+#include <QList>
+#include <QPixmap>
+#include <QImage>
+
 //  Module Design : l'identité visuelle commune de Dar el San3aa
 //
 //  Une seule source pour l'intro, la connexion, l'accueil et les animations
@@ -12,19 +25,9 @@
 //    - les cartes flottantes des métiers (un exemple par module) ;
 //    - les vagues animées ;
 //    - les courbes d'animation (entrée, sortie...).
-// =============================================================================
-
-#include <QPainterPath>
-#include <QColor>
-#include <QFont>
-#include <QIcon>
-#include <QPointF>
-#include <QRectF>
-#include <QSizeF>
-#include <QString>
-#include <QVector>
 
 class QPainter;
+class QApplication;
 
 namespace Design {
 
@@ -71,6 +74,8 @@ inline const QString ITALIQUE = "DS Playfair Italic";
 inline const QString TEXTE    = "DS Manrope";
 inline const QString GRAS     = "DS Manrope ExtraBold";
 void chargerPolices();   // une seule fois, avant le premier dessin
+// tableaux, menus et bulles : Windows leur donne sa propre police (et la remet à chaque changement de thème)
+void policesTableaux(QApplication &app);
 QFont police(const QString &famille, double px, double espacement = 100);
 
 // ---- Courbes d'animation ----
@@ -100,4 +105,169 @@ void ombre(QPainter &p, const QRectF &r, double rayon, double echelle = 1.0, dou
 
 }   // namespace Design
 
-#endif   // DESIGN_H
+// Identifiant affiché, même format dans tous les modules que les achats : « DA-011 »
+// (les lettres du module, un tiret, le numéro sur 3 chiffres). Seulement l'affichage : la base ne change pas.
+// Un code qui a déjà ses lettres les garde (« FOU004 » -> « FOU-004 », « CLI001 » -> « CLI-001 »).
+//   CMD commandes · CLI clients · FOU fournisseurs · EQP équipements · EMP employés · ART stock · DA achats
+
+namespace Identifiant {
+
+inline QString formater(const QString &prefixe, const QString &id)
+{
+    const QString brut = id.trimmed();
+    if (brut.isEmpty()) return QStringLiteral("—");
+    if (brut.startsWith(prefixe + '-', Qt::CaseInsensitive)) return brut.toUpper();
+    bool ok = false;
+    const int n = brut.toInt(&ok);
+    if (ok) return QString("%1-%2").arg(prefixe).arg(n, 3, 10, QChar('0'));
+    // un code (ex. « FOU004 ») : ses lettres, un tiret, ses chiffres
+    QString lettres, chiffres;
+    for (const QChar c : brut) {
+        if (c.isDigit()) chiffres += c;
+        else if (c.isLetter() && chiffres.isEmpty()) lettres += c.toUpper();
+    }
+    if (!chiffres.isEmpty())
+        return QString("%1-%2").arg(lettres.isEmpty() ? prefixe : lettres).arg(chiffres.toInt(), 3, 10, QChar('0'));
+    return brut.toUpper();
+}
+
+inline QString formater(const QString &prefixe, int id) { return formater(prefixe, QString::number(id)); }
+
+} // namespace Identifiant
+
+//  GABARIT COMMUN DES MODULES (même place, même taille, même style partout, comme la page Produits)
+//   - en haut à droite : les boutons d'action du module (secondaires blancs + le bouton principal pétrole)
+//   - la recherche se fait dans la barre du haut de l'application (plus de 2e barre dans la page)
+//   - les filtres sont des pastilles (comme « Genre : tous », « Stock : tout » de Produits)
+
+class QAbstractScrollArea;
+
+class QBoxLayout;
+class QComboBox;
+class QDateEdit;
+class QFrame;
+class QPushButton;
+class QToolButton;
+class QTableWidget;
+class QHBoxLayout;
+class QWidget;
+
+namespace Gabarit {
+
+constexpr int HAUTEUR_BOUTON = 38;    // boutons du haut (Essayage, Devis, Imprimer, + Ajouter un article)
+constexpr int HAUTEUR_FILTRE = 36;    // pastilles de filtre
+constexpr int Y_BOUTONS = 18;         // ligne du titre
+
+// ---- Plan commun des pages : mêmes positions et mêmes tailles dans tous les modules ----
+constexpr int MARGE = 24;             // bords gauche, droit et bas
+constexpr int Y_STATS = 96;           // cartes de chiffres (4 sur une ligne)
+constexpr int H_STATS = 86;
+constexpr int Y_FILTRES = 198;        // onglets + filtres, sous les cartes de chiffres
+constexpr int Y_CONTENU = 248;        // tableau et colonne de droite
+constexpr int COLONNE = 290;          // largeur de la colonne de droite
+constexpr int ECART = 16;             // entre le tableau et la colonne de droite
+constexpr int H_REPARTITION = 176;    // carte « Répartition », en haut de la colonne de droite
+constexpr int H_LIGNE = 52;           // ligne de tableau
+constexpr int H_ENTETE = 40;          // en-tête de tableau
+constexpr int LARGEUR_CONFORT = 1600; // assez large pour garder la colonne à droite des étapes (Ventes, Livraisons, Achats)
+
+QWidget *titrePanneau(const QString &texte, const QString &icone, const QList<QWidget *> &aDroite = {});   // hauteur 30
+void styleTableau(QTableWidget *t);   // en-tête, lignes et texte : même taille dans tous les modules
+
+void stylePilule(QComboBox *c);                       // pastille + largeur selon le texte
+void stylePiluleDate(QDateEdit *d);                     // même pastille pour un choix de date
+void styleBoutonHaut(QPushButton *b, bool principal);
+
+// Crée la barre des boutons du haut (enfant de parent) et y range les boutons (leurs signaux sont gardés)
+QWidget *barreActions(QWidget *parent, const QList<QPushButton *> &secondaires, QPushButton *principal);
+void placerBarre(QWidget *barre, int droite, int y = Y_BOUTONS);    // pages placées à la main
+void rangerFiltres(const QList<QWidget *> &filtres, int x, int y); // pages placées à la main
+void finirRangee(QWidget *dernier);                                 // pages en layouts : pousse le reste à gauche
+
+// Onglets des « mini modules » (Commandes | Ventes, Fournisseurs | Achats, Stock, Atelier...) : UN seul style
+// (celui de l'Atelier) et une seule place (au début de la rangée des filtres). Les boutons deviennent
+// cochables et exclusifs ; la pastille pétrole glisse sous l'onglet coché (PastilleOnglet).
+QFrame *barreOnglets(const QList<QPushButton *> &onglets, QWidget *parent = nullptr);
+void choisirOnglet(QPushButton *onglet);   // coche l'onglet (la pastille glisse), sans émettre clicked
+constexpr int HAUTEUR_ONGLETS = 40;
+
+// Boutons d'action des lignes de tableau : même taille, même survol, même place dans tous les modules.
+// Ordre partout : Voir, Modifier, (actions du module), Supprimer en dernier ; collés à gauche de la colonne.
+constexpr int TAILLE_ACTION = 28;     // bouton carré
+constexpr int ICONE_ACTION = 17;      // icône
+constexpr int LARGEUR_ACTIONS = 4 * TAILLE_ACTION + 3 * 4 + 12;   // colonne « Actions » (4 boutons)
+QWidget *celluleActions(QHBoxLayout **layout);                       // conteneur de la cellule
+QToolButton *boutonAction(const QString &icone, const QString &aide); // un bouton (icône :/icons/...)
+
+// Cellules des tableaux : même taille de texte dans tous les modules (12 px, et 11 px pour la 2e ligne)
+QWidget *cellule(const QString &haut, const QString &bas = QString(), const QString &couleurHaut = QString(), bool gras = false);
+QLabel *badge(const QString &texte);          // Livrée, En cours, Payé, Actif... : la couleur suit le mot
+QPixmap iconeRonde(const QString &fond, const QPixmap &dessin, const QString &teinte);   // icône des cartes du haut
+inline QPixmap iconeRonde(const QString &fond, const QString &fichier, const QString &teinte) { return iconeRonde(fond, QPixmap(fichier), teinte); }
+void barreDefilement(QAbstractScrollArea *zone);   // la barre crème de l'appli, posée avant l'affichage (mode sombre)
+QLabel *aligner(QLabel *l);                   // en arabe, un nom en lettres latines se range à droite
+QString isoler(const QString &texte);         // en arabe : un nom ou un téléphone garde son sens de lecture
+
+// Libellé d'une ligne : coupé par « … » s'il manque de place (le texte entier dans l'infobulle)
+class TexteCoupe : public QLabel
+{
+public:
+    explicit TexteCoupe(const QString &texte = QString(), QWidget *parent = nullptr);
+protected:
+    void paintEvent(QPaintEvent *) override;
+    QSize minimumSizeHint() const override;
+};
+
+}
+
+//  PDF « maison » : même en-tête que le catalogue des produits dans tous les PDF faits en HTML
+//  (bandeau pétrole avec le logo blanc, titre, ligne orange, page blanche, pied de page).
+
+namespace PdfMaison {
+
+// bandeau du haut : logo, titre, sous-titre (« Dar el san3aa · ... »), infos (« Édité le ... · 12 fournisseur(s) »)
+QString entete(const QString &titre, const QString &infos, const QString &sousTitre = QString());
+// début d'un tableau : ligne d'en-tête pétrole, texte blanc
+QString debutTableau(const QStringList &colonnes);
+// couleur d'une ligne (une sur deux, très légère sur fond blanc)
+QString fondLigne(int ligne);
+// pied de page
+QString pied();
+
+}
+
+//  Export Excel commun (.xlsx écrit directement, pas besoin d'Excel) aux couleurs de l'appli,
+//  et son aperçu dans la page « Imprimer » : même titre, mêmes colonnes et mêmes couleurs que le PDF.
+
+namespace ExcelMaison {
+
+struct Cellule {
+    QString texte;    // "\n" = retour à la ligne dans la case
+    QColor couleur;   // invalide = couleur normale
+    bool gras = false;
+};
+
+enum Genre { Titre, SousTitre, Section, Entete, Ligne, Texte, Vide };
+
+struct Rang {
+    Genre genre = Ligne;
+    QList<Cellule> cellules;
+};
+
+struct Feuille {
+    QString nom;              // nom de l'onglet (31 caractères au plus)
+    QList<double> largeurs;   // largeur de chaque colonne, en caractères
+    QList<Rang> rangs;
+    int colonnes() const;
+};
+
+bool ecrire(const QString &chemin, const QList<Feuille> &feuilles, QString *erreur);
+
+// Aperçu d'une feuille telle qu'Excel l'affichera (lettres de colonnes, numéros de lignes, onglets en bas).
+// Retour à la ligne d'une cellule : entre les mots, sauf si un mot (un e-mail...) est plus large que la cellule
+int retourLigne(const QString &texte, const QFont &police, double largeur);
+QImage apercu(const QList<Feuille> &feuilles, int indexFeuille, int largeurPx, double dpr = 1.0);
+
+} // namespace ExcelMaison
+
+#endif // DESIGN_H

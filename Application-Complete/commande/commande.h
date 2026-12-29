@@ -1,8 +1,6 @@
 #ifndef COMMANDE_H
 #define COMMANDE_H
 
-// MODULE COMMANDE : classe Commande, métiers avancés, centre de notifications
-
 #include "produit.h"
 #include <QDate>
 #include <QDateTime>
@@ -22,10 +20,12 @@
 #include <QVariant>
 #include <QVector>
 #include <functional>
+#include <QImage>
+#include <QPair>
+#include <QByteArray>
 
+// MODULE COMMANDE : classe Commande, métiers avancés, centre de notifications
 
-
-// =============================================================================
 //  Classe Commande (MODELE) : toutes les requetes SQL du module Commande
 //
 //    COMMANDE(ID, #ID_CLIENT, CLIENT, DATE_COMMANDE, STATUT, PAIEMENT, MONTANT,
@@ -44,7 +44,6 @@
 //  Statut de la commande et statut de la livraison sont synchronises :
 //    Preparation <-> Planifiee,  En cours <-> En cours (ou Retardee),
 //    Livree <-> Livree,          Annulee <-> Annulee (STATUT_LIVRAISON = NULL en base)
-// =============================================================================
 
 // Une ligne de la commande : un produit (table PRODUIT), sa quantite et son prix
 struct LigneCommande
@@ -301,7 +300,6 @@ public:
     // 6) Repartition geographique (ville du client)
     static QVector<StatVille> statistiquesParVille();
 
-
     // 8) Signature du client a la livraison (PNG dans le dossier « signatures »)
     static QString cheminSignature(const QString &id);
     static bool aSignature(const QString &id);
@@ -320,10 +318,6 @@ private:
     QVariant statutLivraisonPourBase() const;                // « Annulée » n'existe pas en base : NULL
 };
 
-
-
-
-
 // Journal des envois au client (e-mail) : envois_clients.log a cote de l'executable
 void journalEnvoi(const QString &ligne);
 
@@ -334,7 +328,6 @@ class QTcpSocket;
 class QPainter;
 class QImage;
 
-// -----------------------------------------------------------------------------
 //  SERVEUR DE SUIVI : le QR code de l'etiquette / du bon de livraison contient un lien
 //    http://<adresse du PC>:8088/s/CMD-004/<jeton>
 //  Le telephone (meme Wi-Fi que la boutique) ouvre une page qui lit la commande EN DIRECT
@@ -345,7 +338,6 @@ class QImage;
 //  CONFIRMATION DE RECEPTION : quand la commande est « En cours », la page propose au client
 //  de signer avec le doigt puis « Confirmer la réception ». Le serveur enregistre la signature,
 //  passe la commande à « Livrée » (historique) et previent la boutique (cloche + Windows + SMS).
-// -----------------------------------------------------------------------------
 class ServeurSuivi
 {
 public:
@@ -414,10 +406,8 @@ private:
     bool m_tunnelLance = false;                // cloudflared en route
 };
 
-// -----------------------------------------------------------------------------
 //  QR CODE (norme ISO 18004) ecrit pour le module, sans bibliotheque (PARTIE 6 de commande.cpp)
 //  mode octets (UTF-8), correction niveau M, versions 1 a 10 (jusqu'a 213 octets)
-// -----------------------------------------------------------------------------
 namespace QrCode {
 QVector<QVector<bool>> encoder(const QByteArray &donnees);          // true = module noir ; vide si trop long
 void dessiner(QPainter &p, const QRectF &zone, const QByteArray &donnees);   // avec la marge blanche
@@ -431,12 +421,10 @@ void dessinerBonLivraison(QPainter &p, const QSizeF &page, const Commande &c);  
 // cadre « Cachet et signature » (image televersee par le client). Joint en PDF a l'e-mail.
 void dessinerBonDeCommande(QPainter &p, const QSizeF &page, const Commande &c);
 
-// =============================================================================
 //  IDENTITÉ LÉGALE DE L'ENTREPRISE  (À REMPLIR avec les vraies informations)
 //  Obligatoire sur les documents commerciaux en Tunisie : raison sociale + forme juridique,
 //  adresse du siège, matricule fiscal (MF), identifiant RNE (Registre National des Entreprises).
 //  Imprimée sur le bon de commande, le bon de livraison, la facture et la page de suivi.
-// =============================================================================
 namespace Entreprise {
 inline const QString RAISON_SOCIALE = QStringLiteral("Dar el San3aa SARL");          // nom + forme juridique
 inline const QString ACTIVITE       = QStringLiteral("Atelier de confection · vente en gros");
@@ -478,7 +466,6 @@ void bonDeCommandePdf(QWidget *parent, const Commande &c);                      
 class QPainter;
 class QTimer;
 
-// =============================================================================
 //  METIERS AVANCES du module Gestion des commandes
 //   1) saisie a la voix   2) OCR d'un bon   3) etiquette + code-barres
 //   4) notifications Windows   5) e-mail au client
@@ -487,12 +474,8 @@ class QTimer;
 //  les clients de la table CLIENTS : aucune requete SQL ici, uniquement des
 //  appels aux methodes de la classe Commande / Produit.
 //  Les metiers sont branches dans la fenetre principale (commande.cpp).
-// =============================================================================
 
-
-// #############################################################################
 //  METIER 1 : SAISIE DE LA COMMANDE A LA VOIX
-// #############################################################################
 //  1) ecouter()  : enregistre la voix au micro et la transforme en texte
 //                  (reconnaissance vocale de Windows, sans Internet).
 //  2) analyser() : comprend le texte et en tire le client, les produits,
@@ -537,10 +520,7 @@ private:
     QByteArray m_sortie;                          // ce que l'écoute a écrit
 };
 
-
-// #############################################################################
 //  METIER 2 : COMMANDE A PARTIR D'UNE IMAGE (OCR)
-// #############################################################################
 //  On glisse la photo d'un bon de commande sur la page (ou bouton « Lire un bon »).
 //  L'OCR integre a Windows lit le texte de l'image, sans Internet, puis le texte
 //  est analyse comme une phrase dictee (CommandeVocale::analyser).
@@ -567,10 +547,7 @@ private:
     QProcess *m_process = nullptr;
 };
 
-
-// #############################################################################
 //  METIER 3 : ETIQUETTE D'EXPEDITION + CODE-BARRES
-// #############################################################################
 //  Etiquette a coller sur le colis (10 x 15 cm) : client, adresse, livreur, date,
 //  produits, total, paiement et code-barres du numero (Code 128). Impression ou PDF.
 class EtiquetteCommande : public QDialog
@@ -594,10 +571,7 @@ private:
     bool m_valide = false;
 };
 
-
-// #############################################################################
 //  METIER 4 : NOTIFICATIONS WINDOWS
-// #############################################################################
 //  Icône à côté de l'horloge : les alertes de la cloche s'affichent aussi en notification Windows.
 class NotificationsCommandes : public QObject
 {
@@ -620,10 +594,7 @@ private:
     QSystemTrayIcon *m_tray = nullptr;
 };
 
-
-// #############################################################################
 //  METIER 5 : E-MAIL AU CLIENT QUAND LA LIVRAISON EST PLANIFIEE
-// #############################################################################
 //  A l'enregistrement d'une commande (ou si la date, le livreur, l'adresse ou les
 //  produits changent), le client recoit un e-mail (colonne EMAIL de CLIENTS) :
 //  produits, date de livraison, livreur, adresse, total.
@@ -668,9 +639,7 @@ private:
     QProcess *m_process = nullptr;
 };
 
-// #############################################################################
 //  Métier 6 : SMS au client (Tunisie SMS - API Rest JSON, compte MyStudents)
-// #############################################################################
 //  A l'enregistrement d'une commande et à chaque changement de statut (expédiée,
 //  livrée, annulée), le client reçoit un SMS au numéro de la colonne TEL de CLIENTS.
 //  Envoi : POST https://mystudents.tunisiesms.tn/api/sms (JSON, autorisation Bearer)
@@ -711,13 +680,7 @@ private:
                 const QString &mobile, int essai);   // réessaie 3 fois si le réseau ne répond pas
 };
 
-
-
-
-
-// =============================================================================
 //  CENTRE DE NOTIFICATIONS de l'application (cloche de la barre du haut)
-// =============================================================================
 //  Toutes les notifications viennent de la base Oracle : le centre relit les tables
 //  régulièrement et compare avec ce qu'il a vu la dernière fois.
 //
@@ -735,7 +698,6 @@ private:
 //  ouvre la liste puis qu'on la ferme. Les notifications restent dans la liste ; « × » en retire
 //  une (une situation retirée ne revient pas tant qu'elle dure).
 //  Tout est gardé dans notifications.json (dossier des données de l'application).
-// =============================================================================
 
 struct NotificationApp
 {
@@ -788,13 +750,94 @@ private:
     QHash<QString, QString> m_instantane;   // dernier état lu : "cmd:CMD-001" -> statut, "prd:3" -> stock...
 };
 
-
 // Position GPS de l'adresse de livraison ("lat,lon", colonne COMMANDE.GPS_LIVRAISON) : commande/livraisons.cpp
 QString gpsLivraison(const QString &idCommande);
 bool enregistrerGpsLivraison(const QString &idCommande, const QString &gps);
 
-
 // mot de passe d'application Gmail du compte d'envoi (fichier cle_mail.txt, hors du code)
 QString motDePasseMail();
+
+//  REÇU ANIMÉ des e-mails de paiement
+//    la carte glisse dans le terminal -> traitement -> coche -> le reçu s'imprime et s'enroule.
+//    Un e-mail n'exécute aucun script : l'animation est une image GIF, dessinée pour CHAQUE client
+//    (son nom, sa commande, ses articles, son total), puis affichée dans l'e-mail (« cid:recu »).
+
+class QObject;
+class Commande;
+
+struct DonneesRecu
+{
+    QString client, commande, facture;      // facture vide = pas encore de facture
+    QString paiement;                       // « Payé », « À crédit », « En attente »
+    QString mode;                           // « Espèces », « Chèque »... (vide = inconnu)
+    double total = 0;                       // net à payer TTC
+    QDate date;
+    QList<QPair<QString, QString>> lignes;  // « Robe × 2 », « 240,000 »
+    bool paye() const { return paiement == QStringLiteral("Payé"); }
+};
+
+namespace RecuAnime {
+
+constexpr int LARGEUR = 480, HAUTEUR = 600;
+
+bool ecrireGif(const DonneesRecu &d, const QString &chemin);
+// Fabrique le GIF en arrière-plan (la fenêtre ne se fige pas), puis appelle « pret » avec son chemin ("" = échec)
+void preparer(QObject *parent, const DonneesRecu &d, const std::function<void(const QString &)> &pret);
+// <img cid:recu> avec le texte de remplacement ; lien : page « Glisser pour payer » (bouton sous l'image)
+QString baliseHtml(const DonneesRecu &d, const QString &lien = QString());
+
+// ---- e-mail du LIVREUR : le camion part de l'atelier et arrive chez le client (« cid:trajet ») ----
+struct Trajet { QString commande, client, adresse, montant; bool aEncaisser = true; };
+constexpr int HAUTEUR_TRAJET = 300;
+bool ecrireGifTrajet(const Trajet &d, const QString &chemin);
+void preparerTrajet(QObject *parent, const Trajet &d, const std::function<void(const QString &)> &pret);
+
+} // namespace RecuAnime
+
+DonneesRecu donneesRecu(const Commande &c);                      // commande.cpp : lit la commande enregistrée
+
+//  PAGE « GLISSER POUR PAYER » : ouverte sur le téléphone du client par le bouton de l'e-mail
+//    /p/CMD-001/<jeton>  ->  il choisit son moyen de paiement, glisse le bouton, son reçu s'imprime.
+//    L'application n'encaisse PAS d'argent en ligne : le choix est transmis à la boutique, qui encaisse
+//    puis passe la commande à « Payé ». Aucun numéro de carte n'est demandé.
+
+namespace PagePaiement {
+QString polices(const QString &texte, const QString &titre);       // CSS : polices de l'application, dans la page
+QString signature(const QString &lien);                            // bouton animé : cachet et signature du client
+QStringList modes();                                               // moyens proposés au client
+// annonce : moyen déjà choisi par le client ("" = pas encore)
+QString html(const DonneesRecu &d, const QString &adresse, const QString &annonce, double seuilEspeces);
+// ---- pages du LIVREUR (même style) ----
+QString entete(const QString &titre, const QString &sousTitre);    // bandeau, zellige, polices ; à finir par « </main></body></html> »
+// remise du colis : encaissement, nom de la personne, signature. modePrevu : moyen annoncé par le client
+QString livraison(const DonneesRecu &d, const QString &adresse, const QString &retour, const QStringList &modes,
+                  const QString &modePrevu, double seuilEspeces);
+// vérifie la réponse du client ; "" + texte à enregistrer (« Chèque · 123 BIAT ») si OK, sinon le message
+QString lireChoix(const QByteArray &json, double total, double seuilEspeces, QString *choix);
+}
+
+// Aides de commande.cpp utilisées aussi par commandeinterface.cpp
+QPixmap vignetteCmd(const QString &image, int taille);
+struct FeuilleExcel
+{
+    QString nom;
+    QStringList entetes;
+    QList<int> largeurs;
+    QList<QVariantList> lignes;     // QString, double (montant), int (nombre) ou QDate
+    bool parMois = false;           // feuille « Commandes par mois » : total = SUM(B) et SUM(C)
+};
+FeuilleExcel feuilleCommandes(const QString &nom, const QString &statut);
+QString dtCmd(double v);
+inline constexpr double SEUIL_ESPECES_CMD = 5000.0;   // espèces : au-delà, identité du payeur obligatoire
+DonneesRecu donneesRecu(const Commande &c);
+QString texteModePaiement(const QString &mode, const QString &reference, const QString &identite);
+QString nomEmploye(int idEmploye);
+bool changerLivreur(const QString &idCommande, int idEmploye, const QString &nom, QString *erreur);
+RecuAnime::Trajet trajetLivreur(const Commande &c);
+bool executerCmd(const QString &sql);
+bool existeCmd(const QString &sqlCompte);
+double dejaAvoirHt(const QString &idCommande);
+QMap<int, int> dejaRendus(const QString &idCommande);
+QString nouveauNumeroAvoir();
 
 #endif // COMMANDE_H

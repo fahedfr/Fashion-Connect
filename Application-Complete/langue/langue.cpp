@@ -1,7 +1,6 @@
-// =============================================================================
 //  Module Langue : français / arabe (voir langue.h)
-// =============================================================================
 #include "langue.h"
+#include "parametres.h"
 
 #include <QAbstractItemModel>
 #include <QAbstractItemView>
@@ -15,7 +14,6 @@
 #include <QGroupBox>
 #include <QHash>
 #include <QHeaderView>
-#include <QItemDelegate>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -31,7 +29,6 @@
 #include <QTabBar>
 #include <QTextEdit>
 #include <QTextStream>
-#include <QToolTip>
 #include <QAbstractButton>
 #include <QWidget>
 
@@ -62,9 +59,7 @@ namespace {
 Code g_langue = Francais;
 bool g_initialise = false;
 
-// ---------------------------------------------------------------------------------------------
 //  Dictionnaire
-// ---------------------------------------------------------------------------------------------
 QHash<QString, QString> g_dico;          // dictionnaire de la langue affichée (arabe ou anglais)
 int g_motsMax = 1;                       // nombre de mots de la plus longue clé
 QHash<QString, QString> g_dicoAr, g_dicoEn;   // clé normalisée (minuscules) -> arabe / anglais
@@ -278,7 +273,6 @@ QString isolerNombres(const QString &s)
     return r;
 }
 
-
 // Anglais : même casse que le texte français (TITRE -> TITLE, Titre -> Title, texte -> text)
 // et ponctuation anglaise (pas d'espace avant « ? ! : ; »)
 QString casseAnglaise(const QString &source, QString t)
@@ -286,6 +280,12 @@ QString casseAnglaise(const QString &source, QString t)
     bool lettreSource = false, toutMajSource = true, lettreT = false, toutMajT = true;
     for (QChar c : source) if (c.isLetter()) { lettreSource = true; if (c.isLower()) { toutMajSource = false; break; } }
     for (QChar c : t) if (c.isLetter()) { lettreT = true; if (c.isLower()) { toutMajT = false; break; } }
+    // mot en minuscules au milieu d'une phrase : « en préparation » -> « in preparation » (sauf noms propres anglais)
+    static const QRegularExpression propre(QStringLiteral("^(I|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|"
+        "March|April|May|June|July|August|September|October|November|December|Tunis|French|English|Arabic|Excel|Word|Arduino|"
+        "Google|Oracle|Windows|Gmail|Internet|Bluetooth|WhatsApp)\\b"));
+    if (!source.isEmpty() && source.at(0).isLower() && t.size() > 1 && t.at(0).isUpper() && !t.at(1).isUpper() && !propre.match(t).hasMatch())
+        t[0] = t.at(0).toLower();
     const bool sigle = source.size() <= 4;   // TVA, HT, N° : on garde la traduction telle quelle
     if (lettreSource && toutMajSource && !sigle) return t.toUpper();
     if (lettreT && toutMajT && !(lettreSource && toutMajSource) && t.size() > 4) {
@@ -332,6 +332,48 @@ QString traduireModele(const QString &s)
     return QString();
 }
 
+// « 14 commande(s) livrée(s) » -> « 14 commandes livrées », « 1 article(s) » -> « 1 article » (et pareil en anglais).
+// Le nombre est celui qui précède dans la même partie de phrase ; sans nombre, le texte ne change pas.
+QString accorder(const QString &s, bool anglais)
+{
+    if (!s.contains(QLatin1String("(s)")) && !s.contains(QLatin1String("(x)")) && !s.contains(QLatin1String("(es)"))
+        && !s.contains(QLatin1String("(ies)"))) return s;
+    static const QRegularExpression marque(QStringLiteral("(?<=\\p{L})\\((s|x|es|ies)\\)"));
+    static const QRegularExpression coupe(QStringLiteral("[·•;:?!\\n()]|\\. |, |<br|</p|</td|</li|</div"));
+    static const QRegularExpression nombre(QStringLiteral("(?<![\\p{L}\\d\\-#/.,])\\d+(?:[ \\x{00A0}\\x{202F}]\\d{3})*(?:[.,]\\d+)?(?!\\p{L}|\\d|/\\d)"));
+    static const QRegularExpression rapport(QStringLiteral("/ ?(\\d+)\\s*$|/ ?(\\d+) "));
+    static const QRegularExpression balise(QStringLiteral("<[^>]*>|&[#A-Za-z0-9]+;"));
+    QString r;
+    int pos = 0;
+    double n = -1;
+    auto it = marque.globalMatch(s);
+    while (it.hasNext()) {
+        const auto m = it.next();
+        QString avant = s.mid(pos, m.capturedStart() - pos);
+        r += avant;
+        auto c = coupe.globalMatch(avant);
+        int debut = 0;
+        while (c.hasNext()) { debut = c.next().capturedEnd(); n = -1; }
+        avant = avant.mid(debut).replace(balise, QStringLiteral(" "));
+        auto k = nombre.globalMatch(avant);
+        while (k.hasNext()) {
+            QString v = k.next().captured();
+            v.remove(' ').remove(QChar(0x00A0)).remove(QChar(0x202F)).replace(',', '.');
+            n = v.toDouble();
+        }
+        const auto sur = rapport.match(avant);           // « 0 / 12 pièce(s) » : 12
+        if (sur.hasMatch()) n = (sur.captured(1).isEmpty() ? sur.captured(2) : sur.captured(1)).toDouble();
+        const QString fin = m.captured(1);
+        if (n < 0) r += m.captured();
+        else if (anglais ? n != 1 : n >= 2) {
+            if (fin == QLatin1String("ies") && r.endsWith('y')) r.chop(1);
+            r += fin;
+        }
+        pos = m.capturedEnd();
+    }
+    return r + s.mid(pos);
+}
+
 QString traduireSimple(const QString &s)
 {
     if (s.isEmpty() || s.startsWith(kDebutArabe)) return s;
@@ -359,6 +401,7 @@ QString traduireSimple(const QString &s)
             if (!ar) {   // anglais : pas de marques, majuscule d'origine gardée
                 QString t = casseAnglaise(cur.mid(a, b - a), *it);
                 if (!t.isEmpty() && a < cur.size() && cur.at(a).isUpper()) t[0] = t[0].toUpper();
+                if (t.endsWith('.')) fin.remove(QChar(0x00B0));      // N° -> No.
                 const QString r = ponctuationAnglaise(s.left(d) + cur.left(a) + t + fin + s.mid(f));
                 g_sortiesEn.insert(r);
                 return r;
@@ -566,9 +609,7 @@ bool ressembleHtml(const QString &s)
     return s.contains('<') && s.contains('>') && Qt::mightBeRichText(s);
 }
 
-// ---------------------------------------------------------------------------------------------
 //  Traduction des widgets
-// ---------------------------------------------------------------------------------------------
 struct Memo {
     QString francais;   // dernier texte français donné par le code
     QString affiche;    // texte arabe affiché
@@ -620,11 +661,20 @@ bool estIgnore(const QWidget *w)
 class DelegueTraduction : public QStyledItemDelegate
 {
 public:
-    using QStyledItemDelegate::QStyledItemDelegate;
+    explicit DelegueTraduction(QObject *parent) : QStyledItemDelegate(parent) { setObjectName("traduction"); }
 protected:
     void initStyleOption(QStyleOptionViewItem *option, const QModelIndex &index) const override
     {
         QStyledItemDelegate::initStyleOption(option, index);
+        if (ModeSombre::actif()) {                   // mêmes couleurs que le délégué du mode sombre, qu'il remplace
+            if (index.data(Qt::ForegroundRole).isValid()) {
+                const QColor t = ModeSombre::texte(option->palette.color(QPalette::Text));
+                option->palette.setColor(QPalette::Text, t);
+                option->palette.setColor(QPalette::HighlightedText, t);
+            }
+            if (option->backgroundBrush.style() != Qt::NoBrush)
+                option->backgroundBrush.setColor(ModeSombre::fond(option->backgroundBrush.color()));
+        }
         if (g_langue != Francais && !option->text.isEmpty()) option->text = Langue::tr(option->text);
     }
 };
@@ -757,7 +807,19 @@ void traduireWidget(QWidget *w)
         }
     } else if (auto *sb = qobject_cast<QSpinBox *>(w)) {
         traduirePropriete(sb, PPrefixe, [sb] { return sb->prefix(); }, [sb](const QString &t) { sb->setPrefix(t); });
-        traduirePropriete(sb, PSuffixe, [sb] { return sb->suffix(); }, [sb](const QString &t) { sb->setSuffix(t); });
+        const Memo ancien = g_memo.value(sb).value(PSuffixe);
+        const QString base = !ancien.affiche.isEmpty() && ancien.affiche == sb->suffix() ? ancien.francais : sb->suffix();
+        if (g_langue != Arabe && base.contains(QLatin1String("(s)"))) {   // « 5 paquet(s) » : accordé avec la valeur
+            const QString valeur = QString::number(sb->value());
+            const QString t = accorder(valeur + Langue::tr(base), g_langue == Anglais).mid(valeur.size());
+            if (t != sb->suffix()) {
+                suivre(sb);
+                g_memo[sb][PSuffixe] = Memo{base, t};
+                sb->setSuffix(t);
+            }
+        } else {
+            traduirePropriete(sb, PSuffixe, [sb] { return sb->suffix(); }, [sb](const QString &t) { sb->setSuffix(t); });
+        }
     } else if (auto *ds = qobject_cast<QDoubleSpinBox *>(w)) {
         traduirePropriete(ds, PPrefixe, [ds] { return ds->prefix(); }, [ds](const QString &t) { ds->setPrefix(t); });
         traduirePropriete(ds, PSuffixe, [ds] { return ds->suffix(); }, [ds](const QString &t) { ds->setSuffix(t); });
@@ -765,6 +827,7 @@ void traduireWidget(QWidget *w)
     if (auto *as = qobject_cast<QAbstractSpinBox *>(w))
         traduirePropriete(as, PSpecial, [as] { return as->specialValueText(); },
                           [as](const QString &t) { as->setSpecialValueText(t); });
+    if (g_langue == Francais) return;                // en français : seulement les accords (accorder)
     if (auto *v = qobject_cast<QAbstractItemView *>(w)) installerDelegue(v);
     if (auto *h = qobject_cast<QHeaderView *>(w)) traduireEntetes(h);
     if (auto *cv = qobject_cast<QChartView *>(w)) traduireGraphique(cv);
@@ -859,15 +922,13 @@ void restaurerTout()
     g_delegues.clear();
 }
 
-// ---------------------------------------------------------------------------------------------
 //  Filtre d'événements de toute l'application
-// ---------------------------------------------------------------------------------------------
 class Traducteur : public QObject
 {
 protected:
     bool eventFilter(QObject *o, QEvent *ev) override
     {
-        if (g_langue == Francais) return false;
+        const bool fr = g_langue == Francais;        // en français : seulement les accords « commande(s) »
         switch (ev->type()) {
         case QEvent::Show:
         case QEvent::Paint:
@@ -879,14 +940,14 @@ protected:
                 if (auto *menu = qobject_cast<QMenu *>(w)) traduireMenu(menu);
             }
             // zone d'affichage d'un tableau, d'un en-tête ou d'un graphique
-            if (QWidget *p = w->parentWidget()) {
+            if (QWidget *p = fr ? nullptr : w->parentWidget()) {
                 if (auto *h = qobject_cast<QHeaderView *>(p)) { if (h->viewport() == w) traduireEntetes(h); }
                 else if (auto *cv = qobject_cast<QChartView *>(p)) { if (cv->viewport() == w) traduireGraphique(cv); }
             }
             traduireWidget(w);
             if (ev->type() == QEvent::Paint) {
                 auto *cb = qobject_cast<QComboBox *>(w);
-                if (cb && !cb->isEditable()) {
+                if (cb && !cb->isEditable() && (!fr || cb->currentText().contains(QLatin1String("(s)")))) {
                     dessinerCombo(cb);
                     return true;
                 }
@@ -917,9 +978,7 @@ void appliquerSens()
 
 }   // namespace
 
-// =============================================================================
 //  API
-// =============================================================================
 void initialiser(QApplication &app)
 {
     if (g_initialise) return;
@@ -947,7 +1006,8 @@ void changer(Code langue)
     // (le filtre est coupé pendant ce temps : sinon le titre de la fenêtre est aussitôt retraduit)
     const Code avant = g_langue;
     g_langue = Francais;
-    if (avant != Francais) restaurerTout();
+    Q_UNUSED(avant)
+    restaurerTout();                                 // (en français aussi : les accords)
     g_langue = langue;
     QSettings reglages("DarElSan3aa", "DarElSan3aa");
     reglages.setValue("langue", langue == Arabe ? "ar" : langue == Anglais ? "en" : "fr");
@@ -970,19 +1030,25 @@ void traduireVisibles()
 
 QString tr(const QString &texte)
 {
-    if (g_langue == Francais || texte.isEmpty() || g_dico.isEmpty()) return texte;
+    if (g_langue == Francais) return accorder(texte, false);
+    if (texte.isEmpty() || g_dico.isEmpty()) return texte;
     auto it = g_cache.constFind(texte);
     if (it != g_cache.constEnd()) return *it;
-    const QString r = ressembleHtml(texte) ? traduireHtml(texte) : traduireSimple(texte);
+    QString r = ressembleHtml(texte) ? traduireHtml(texte) : traduireSimple(texte);
     if (g_cache.size() > 50000) g_cache.clear();
+    if (g_langue == Anglais) {
+        const QString accorde = accorder(r, true);
+        if (accorde != r) { r = accorde; g_sortiesEn.insert(r); g_cache.insert(r, r); }
+    }
     g_cache.insert(texte, r);
     return r;
 }
 
 QString html(const QString &texte)
 {
-    if (g_langue == Francais || texte.isEmpty()) return texte;
-    return traduireHtml(texte);
+    if (g_langue == Francais) return accorder(texte, false);
+    if (texte.isEmpty()) return texte;
+    return g_langue == Anglais ? accorder(traduireHtml(texte), true) : traduireHtml(texte);
 }
 
 QString texteOriginal(const QWidget *w)

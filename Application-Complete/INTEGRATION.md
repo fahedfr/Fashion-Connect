@@ -775,3 +775,19 @@ Ses coéquipiers trouvaient l'appli trop sombre (« boutique de luxe ») : même
 - Badges RFID (PointageRfid) : employe.h, employe.cpp, employeinterface.cpp.
 - Chrono de production : fournisseurinterface.cpp (QSerialPort directement).
 - Cadre commun des 3 fenêtres : design/fenetres.h.
+
+## Deux parties par module
+Chaque module a seulement une partie code et une partie interface (les fichiers à part ont été rangés dedans) :
+- `module.h` / `module.cpp` : le code (classes, règles, requêtes SQL) ;
+- `moduleinterface.h` / `moduleinterface.cpp` : l'interface (pages, fenêtres, dessins).
+Modules : accueil, aide, client, commande, design, employe, equipement, fournisseur, parametres, produit, visage.
+`intro` (interface seulement) et `langue` (code seulement) ont une seule partie.
+
+## App liquide = interfaces de l'application complète
+
+- Base : Application-Complete (branche integration-final). Ajouts propres à cette version :
+  - Clients : bouton « Carte » (toutes les boutiques sur la carte) et bouton « Historique » dans la fiche d'une boutique ;
+  - mêmes tailles de tableaux, cartes et colonnes dans tous les modules (constantes de Gabarit, Gabarit::styleTableau) ;
+  - mode sombre seulement après la connexion ; accords « 1 commande / 2 commandes » ;
+  - e-mails : port 465, puis 587 tout seul si le premier est bloqué.
+- « Mes tâches » est remplacé par « Ma liste à faire » (bouton « + »).

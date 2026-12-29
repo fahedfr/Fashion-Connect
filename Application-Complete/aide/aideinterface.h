@@ -1,7 +1,6 @@
 #ifndef AIDEINTERFACE_H
 #define AIDEINTERFACE_H
 
-// =============================================================================
 //  Module Aide : « Darsan3aa chat bot » (partie GRAPHIQUE)
 //
 //  - bouton « Aide » dans la barre du haut (MainWindow) -> petit panneau à droite ;
@@ -11,7 +10,6 @@
 //  - après chaque réponse : « Ai-je répondu à votre question ? » Oui / Non + étoiles ;
 //  - suit la langue de l'application (français, anglais, arabe de droite à gauche).
 //  Aucun minuteur ne tourne quand le panneau est fermé.
-// =============================================================================
 
 #include <QFrame>
 #include <QPointer>

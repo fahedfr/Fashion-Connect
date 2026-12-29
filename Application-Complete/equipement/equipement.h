@@ -21,9 +21,7 @@
 #include <QWidget>
 #include <functional>
 
-// =============================================================================
 // Equipement
-// =============================================================================
 
 // Classe métier : une ligne de la table EQUIPEMENT + les opérations CRUD.
 // Toutes les requêtes sont préparées (prepare + bindValue) et passent par
@@ -94,9 +92,7 @@ private:
     QString m_erreur;
 };
 
-// =============================================================================
 // Cadenas
-// =============================================================================
 
 // Classe métier : cadenas de sécurité posé par un technicien sur une machine
 // (colonnes CADENAS_CODE, CADENAS_RAISON, CADENAS_DATE, CADENAS_TECHNICIEN de EQUIPEMENT).
@@ -140,9 +136,7 @@ private:
     QString m_erreur;
 };
 
-// =============================================================================
 // Piece
-// =============================================================================
 
 // Classe métier : une pièce d'usure d'une machine (colonne PIECES de EQUIPEMENT,
 // texte « nom|durée de vie|O ou N|date de changement » séparé par « ; »).
@@ -200,9 +194,7 @@ private:
     QString m_erreur;
 };
 
-// =============================================================================
 // Modele
-// =============================================================================
 
 // Classe d'aide (pas un métier) : un modèle de machine du catalogue, avec ses pièces.
 // Elle aide le métier « Pièces d'usure » : remplir les pièces toutes seules à la saisie.
@@ -251,9 +243,7 @@ private:
     QString m_erreur;
 };
 
-// =============================================================================
 // Planning
-// =============================================================================
 
 // Classe métier : un entretien prévu pour une machine, un jour donné
 // (colonne DATE_ENTRETIEN_PREVU de EQUIPEMENT ; les entretiens faits = DATE_DERNIERE_MAINTENANCE).
@@ -304,9 +294,7 @@ private:
     QString m_erreur;
 };
 
-// =============================================================================
 // Entretien (historique)
-// =============================================================================
 
 // Un entretien fait sur une machine : qui, quand, ce qui a été réparé, les pièces changées et ce qui a été
 // pris dans le stock (articles du module Stock). Rangé dans la colonne HISTORIQUE_ENTRETIEN de EQUIPEMENT
@@ -340,12 +328,10 @@ public:
     static Entretien depuisTexte(const QString &ligne);
 };
 
-// -----------------------------------------------------------------------------
 // Demande d'entretien : un employé signale qu'une machine a besoin d'un entretien (avec la raison).
 // Elle arrive dans les notifications ; acceptée, l'IA du planning choisit le jour, l'heure et un
 // technicien du bon domaine, libre pendant son service, et l'entretien apparaît dans son planning.
 // Une demande par machine, gardée dans la colonne EQUIPEMENT.DEMANDE_ENTRETIEN (pas de nouvelle table).
-// -----------------------------------------------------------------------------
 class DemandeEntretien
 {
 public:

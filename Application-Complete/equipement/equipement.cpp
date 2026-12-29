@@ -1,16 +1,14 @@
-// =============================================================================
 //  MODULE ÉQUIPEMENTS - partie MÉTIER (code)
 //  Classes Equipement, Cadenas, Piece, Modele, Planning : toutes les requêtes SQL du module.
 //  Tout est rangé dans la table EQUIPEMENT (aucune table en plus) :
 //    MODELE, PIECES, CADENAS_CODE/RAISON/DATE/TECHNICIEN, DATE_ENTRETIEN_PREVU.
 //  La partie graphique est dans equipementinterface.cpp.
-// =============================================================================
 #include "equipement.h"
+#include <QSqlError>
 
 #include <QCryptographicHash>
 #include <QRegularExpression>
 #include <QSqlDatabase>
-#include <QSqlError>
 #include <QSqlQuery>
 #include <QVariant>
 #include <algorithm>
@@ -70,12 +68,9 @@ int indexPiece(const QList<Piece> &pieces, const QString &nom)
     return -1;
 }
 
-
 } // namespace
 
-// =============================================================================
 // equipement
-// =============================================================================
 
 Equipement::Equipement() {}
 
@@ -198,9 +193,7 @@ QList<Equipement> Equipement::lister(QString *erreur)
     return liste;
 }
 
-// =============================================================================
 // cadenas
-// =============================================================================
 
 Cadenas::Cadenas() {}
 
@@ -299,9 +292,7 @@ QList<QPair<int, QString>> Cadenas::techniciens(QString *erreur)
     return liste;
 }
 
-// =============================================================================
 // piece
-// =============================================================================
 
 Piece::Piece() {}
 
@@ -480,9 +471,7 @@ QList<Piece> Piece::lister(int idEquipement, QString *erreur)
     return liste;
 }
 
-// =============================================================================
 // modele
-// =============================================================================
 
 Modele::Modele() {}
 
@@ -624,9 +613,7 @@ bool Modele::creerDepuisMachine(int idEquipement)
     return m_erreur.isEmpty();
 }
 
-// =============================================================================
 // planning
-// =============================================================================
 
 Planning::Planning() {}
 
@@ -842,11 +829,9 @@ QList<Planning> Planning::generer(const QList<Equipement> &machines, const QSet<
     return nouveaux;
 }
 
-// =============================================================================
 // Entretien (historique dans EQUIPEMENT.HISTORIQUE_ENTRETIEN)
 // Une ligne par entretien : date|id technicien|technicien|travaux|pièces (séparées par ,)|articles
 // articles : id:quantité:unité:nom séparés par ;
-// =============================================================================
 
 namespace {
 QString nettoyer(QString t)
@@ -958,10 +943,8 @@ bool Entretien::ajouter(int idEquipement, const Entretien &e, QString *erreur)
     return true;
 }
 
-// =============================================================================
 // DemandeEntretien (colonne EQUIPEMENT.DEMANDE_ENTRETIEN)
 // statut|date demande|id demandeur|demandeur|description|urgente O/N|jour|début|fin|id technicien|technicien|explication
-// =============================================================================
 
 bool DemandeEntretien::preparerBase(QString *erreur)
 {

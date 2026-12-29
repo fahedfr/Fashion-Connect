@@ -1,34 +1,35 @@
-// =============================================================================
 //  MODULE EMPLOYÉS - partie GRAPHIQUE (interface) : classe EmployeInterface
 //  Page Employés (liste, filtres, cartes), pages plein écran (formulaire, emplois du temps,
 //  statistiques), graphiques (anneau, barres) et boîtes de dialogue du module.
 //  Toutes les requêtes SQL sont dans la classe Employe (employe.cpp).
-// =============================================================================
-#include "documentsections.h"
-#include "tableauimprimable.h"
-#include "identifiant.h"
-#include "gabarit.h"
-#include "confirmation.h"
+#include "designinterface.h"
+#include <QDebug>
+#include <QBrush>
+#include <QTextStream>
+#include <QStringConverter>
+#include <QStyle>
+#include <QLinearGradient>
+#include <QTextDocument>
+#include <QDateTime>
+#include <QPrintDialog>
+#include <QSqlError>
+#include "design.h"
 #include "employeinterface.h"
 #include "mainwindow.h"
 #include <QFont>
 #include <QFrame>
 #include <QListWidget>
 #include "commande.h"      // MailLivraison : e-mail du compte au nouvel employé (compte Gmail de l'atelier)
-#include "calendriersemaine.h"
 #include "parametres.h"   // ModeSombre : ce qui est dessiné à la main suit le mode sombre
 #include "equipement.h"
 #include <QPointer>
 #include <QStackedWidget>
 #include <QMenu>
 #include <QSqlQuery>
-#include "fenetres.h"      // fenêtres de message communes (module Design)
 #include "langue.h"   // module Langue : français / arabe
 #include "employe.h"
 #include "ui_mainwindow.h"
 
-#include <QSqlQuery>
-#include <QSqlError>
 #include <QSqlDatabase>
 #include <QHeaderView>
 #include <QHBoxLayout>
@@ -47,21 +48,16 @@
 #include <QLabel>
 #include <QRegularExpressionValidator>
 #include <QRegularExpression>
-#include <QDebug>
 #include <QSet>
 #include <QDate>
 #include <QTime>
 #include <QVariant>
-#include <QBrush>
 #include <QColor>
 #include <QFileDialog>
 #include <QFile>
-#include <QTextStream>
-#include <QStringConverter>
 #include <QTableWidget>
 #include <QTableWidgetItem>
 #include <QIcon>
-#include <QStyle>
 #include <QToolButton>
 #include <QPixmap>
 #include <QPainter>
@@ -69,7 +65,6 @@
 #include <QTextEdit>
 #include <QCalendarWidget>
 #include <QCheckBox>
-#include <QLinearGradient>
 #include <QTextCharFormat>
 #include <QSignalBlocker>
 #include <QLocale>
@@ -85,13 +80,9 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
-#include <QLinearGradient>
 #include <QPageLayout>
 #include <QPageSize>
 #include <QPdfWriter>
-#include <QTextDocument>
-#include <QDateTime>
-#include <QPrintDialog>
 #include <QPrinter>
 #include <QProcess>
 #include <QProcessEnvironment>
@@ -107,9 +98,7 @@
 namespace { QPixmap photoRonde(int id, int d, const QColor &anneau, qreal epaisseur);
             bool copierPhotoEmploye(int id, const QString &src); }
 
-// -----------------------------------------------------------------------------
 // Boîte de dialogue Sombre personnalisée (Fond noir, texte blanc, coins arrondis)
-// -----------------------------------------------------------------------------
 class CustomDarkDialog : public QDialog
 {
 public:
@@ -259,9 +248,7 @@ private:
     QPoint m_dragPosition;
 };
 
-// -----------------------------------------------------------------------------
 // DonutChartWidget : Camembert / Donut moderne avec Hover interactif
-// -----------------------------------------------------------------------------
 DonutChartWidget::DonutChartWidget(QWidget *parent)
     : QWidget(parent)
     , m_hoveredSlice(-1)
@@ -327,7 +314,7 @@ void DonutChartWidget::paintEvent(QPaintEvent *)
     const double innerMargin = (size * (1.0 - innerRatio)) / 2.0;
     const QRectF innerRect = rect.adjusted(innerMargin, innerMargin, -innerMargin, -innerMargin);
     p.setBrush(ModeSombre::fond(Qt::white));
-    p.setPen(QPen(ModeSombre::fond(QColor("#E4EFEA")), 1.5));
+    p.setPen(QPen(ModeSombre::bordure(QColor("#E4EFEA")), 1.5));
     p.drawEllipse(innerRect);
 
     // Texte central — affiche le pourcentage de la tranche survolée ou le texte normal
@@ -345,10 +332,21 @@ void DonutChartWidget::paintEvent(QPaintEvent *)
         p.setFont(QFont("DS Manrope", 9));
         Langue::drawText(p, innerRect.adjusted(0, 14, 0, 0), Qt::AlignCenter, hs.label);
     } else {
+        // nombre + petit mot dessous, comme les anneaux des autres pages
+        const QString txt = m_centerText.isEmpty() ? QString("%1\nemployés").arg(qRound(total)) : m_centerText;
+        const QString mot = Langue::tr(txt.section('\n', 1));
+        QFont f("DS Manrope");
+        f.setBold(true);
+        f.setPixelSize(qBound(13, int(innerRect.height() * 0.32), 24));
         p.setPen(ModeSombre::texte(QColor("#0F6F74")));
-        p.setFont(QFont("DS Manrope", 12, QFont::Bold));
-        const QString txt = m_centerText.isEmpty() ? QString("%1\nEMP").arg(qRound(total)) : m_centerText;
-        Langue::drawText(p, innerRect, Qt::AlignCenter, txt);
+        p.setFont(f);
+        Langue::drawText(p, innerRect.adjusted(0, 0, 0, mot.isEmpty() ? 0 : -innerRect.height() * 0.26), Qt::AlignCenter, txt.section('\n', 0, 0));
+        f.setBold(false);
+        f.setPixelSize(10);
+        while (f.pixelSize() > 7 && QFontMetricsF(f).horizontalAdvance(mot) > innerRect.width() - 8) f.setPixelSize(f.pixelSize() - 1);
+        p.setPen(ModeSombre::texte(QColor("#1DA19F")));
+        p.setFont(f);
+        p.drawText(innerRect.adjusted(0, innerRect.height() * 0.34, 0, 0), Qt::AlignCenter, mot);
     }
 }
 
@@ -428,9 +426,7 @@ void DonutChartWidget::leaveEvent(QEvent *event)
     QWidget::leaveEvent(event);
 }
 
-// -----------------------------------------------------------------------------
 // BarChartWidget : Graphique en barres modernes
-// -----------------------------------------------------------------------------
 BarChartWidget::BarChartWidget(QWidget *parent)
     : QWidget(parent)
 {
@@ -496,9 +492,7 @@ void BarChartWidget::paintEvent(QPaintEvent *)
     }
 }
 
-// -----------------------------------------------------------------------------
 // Helpers de style UI
-// -----------------------------------------------------------------------------
 static void styleCombo(QComboBox *cb)
 {
     if (!cb) return;
@@ -513,9 +507,7 @@ static void styleCombo(QComboBox *cb)
     );
 }
 
-// -----------------------------------------------------------------------------
 // Helpers du design « Commandes » (page Employés + formulaire)
-// -----------------------------------------------------------------------------
 
 // Change la propriété « class » d'un widget (utilisée par les feuilles de style) et le re-stylise
 static void definirClasse(QWidget *w, const char *classe)
@@ -615,9 +607,7 @@ void EmployeInterface::definirUtilisateurConnecte(const QString &login)
     mettreAJourDroitsAdminEmploiTemps();
 }
 
-// -----------------------------------------------------------------------------
 // Composants graphiques de la vue principale Employé
-// -----------------------------------------------------------------------------
 void EmployeInterface::construireComposantsGraphiques()
 {
     if (!ui || !ui->pageEmployes) return;
@@ -776,7 +766,7 @@ void EmployeInterface::construireComposantsGraphiques()
     for (int i = 0; i < 5; ++i) {
         m_lblRecents[i] = new QLabel(m_cardRecents);
         m_lblRecents[i]->setTextFormat(Qt::RichText);
-        m_lblRecents[i]->setStyleSheet("font-size:9px;color:#13878A;background:#FAF6EF;border-radius:4px;padding-left:4px;");
+        m_lblRecents[i]->setStyleSheet("font-size:11px;color:#13878A;background:#FAF6EF;border-radius:6px;padding-left:8px;");
         m_lblRecents[i]->setMouseTracking(true);
         m_lblRecents[i]->setProperty("recentIdx", i);
         m_lblRecents[i]->installEventFilter(this);   // survol = aperçu, clic = ouvrir dans la page
@@ -874,7 +864,7 @@ void EmployeInterface::redimensionner(int contentW, int contentH)
     if (m_bgFond) m_bgFond->setGeometry(0, 0, W, H);
 
     const int droite = W - 24;                 // marge de droite
-    const int colD = 250;                      // colonne de droite (répartition, récents, actions)
+    const int colD = Gabarit::COLONNE;         // colonne de droite (répartition, récents)
     const int xD = droite - colD;
 
     // ---- en-tête + cartes de statistiques ----
@@ -898,7 +888,7 @@ void EmployeInterface::redimensionner(int contentW, int contentH)
     for (int i = 0; i < 4; ++i) {
         CarteStat &c = m_cartes[i];
         if (!c.carte) continue;
-        c.carte->setGeometry(24 + i * (largStat + 14), 96, largStat, 86);
+        c.carte->setGeometry(24 + i * (largStat + 14), Gabarit::Y_STATS, largStat, Gabarit::H_STATS);
         const int largTexte = qMax(60, largStat - 88);
         c.icone->setGeometry(15, 18, 46, 46);
         c.titre->setGeometry(78, 13, largTexte, 18);
@@ -908,37 +898,36 @@ void EmployeInterface::redimensionner(int contentW, int contentH)
 
     // ---- barre de filtres : la recherche prend la place restante ----
     ui->filterSearch->hide();   // la recherche est celle de la barre du haut
-    Gabarit::rangerFiltres({ui->filterPoste, m_filterCategorie}, 24, 198);
+    Gabarit::rangerFiltres({ui->filterPoste, m_filterCategorie}, 24, Gabarit::Y_FILTRES);
 
     // ---- tableau des employés ----
-    const int lT = xD - 16 - 24, hT = H - 242 - 48;
-    ui->tableCard->setGeometry(24, 242, lT, hT);
+    const int yC = Gabarit::Y_CONTENU;
+    const int lT = xD - Gabarit::ECART - 24, hT = H - yC - Gabarit::MARGE;
+    ui->tableCard->setGeometry(24, yC, lT, hT);
     ui->sectionTitle->setGeometry(42, 12, 274, 25);
     if (m_iconeListe) m_iconeListe->setGeometry(16, 15, 18, 18);
-    ui->employeesTable->setGeometry(12, 48, lT - 24, hT - 100);
+    ui->employeesTable->setGeometry(12, 48, lT - 24, hT - 48 - 40);
     ajusterColonnesTableau();
-    ui->emptyLabel->setGeometry(16, hT - 50, 350, 20);
+    ui->emptyLabel->setGeometry(16, hT - 30, 350, 20);
 
     // ---- colonne de droite ----
-    const int yActions = H - 48 + 10;          // plus de carte « Actions rapides » : les récents vont jusqu'en bas
-
     if (m_cardRepartition) {
-        m_cardRepartition->setGeometry(xD, 242, colD, 145);
+        m_cardRepartition->setGeometry(xD, yC, colD, Gabarit::H_REPARTITION);
         m_iconeRepart->setGeometry(14, 13, 18, 18);
         m_titreRepart->setGeometry(40, 10, 188, 24);
-        m_donut->move(14, 38);
-        m_repartLegend->setGeometry(118, 40, 126, 96);
+        m_donut->setFixedSize(118, 118);
+        m_donut->move(12, 46);
+        m_repartLegend->setGeometry(140, 46, colD - 148, 118);
     }
 
     if (m_cardRecents) {
-        const int hR = yActions - 10 - 397;
-        m_cardRecents->setGeometry(xD, 397, colD, hR);
+        const int yR = yC + Gabarit::H_REPARTITION + 10;
+        const int hR = H - Gabarit::MARGE - yR;
+        m_cardRecents->setGeometry(xD, yR, colD, hR);
         m_iconeRecents->setGeometry(14, 13, 18, 18);
         m_titreRecents->setGeometry(40, 10, 140, 24);
-        const int hLigne = 24;
-        const int pas = qBound(hLigne + 2, (hR - 42 - hLigne - 8) / 4, 33);
         for (int i = 0; i < 5; ++i)
-            m_lblRecents[i]->setGeometry(14, 42 + i * pas, 222, hLigne);
+            m_lblRecents[i]->setGeometry(14, 44 + i * 36, colD - 28, 30);
     }
 
     if (m_cardActions) m_cardActions->hide();   // ses boutons sont en haut de la page
@@ -988,9 +977,7 @@ void EmployeInterface::appliquerRecherche(const QString &texte)
     }
 }
 
-// -----------------------------------------------------------------------------
 // Configuration du Tableau Employé
-// -----------------------------------------------------------------------------
 void EmployeInterface::configurerTableau()
 {
     if (!ui || !ui->employeesTable) return;
@@ -1005,8 +992,8 @@ void EmployeInterface::configurerTableau()
 
     // Le style (fond, lignes, en-tête) vient de la feuille de la page : c'est celui du tableau des commandes
     t->setStyleSheet(QString());
+    Gabarit::styleTableau(t);
     t->verticalHeader()->setVisible(false);
-    t->verticalHeader()->setDefaultSectionSize(46);   // 46 px : la photo ronde de l'employé tient dans la ligne
     t->setIconSize(QSize(34, 34));
     t->setShowGrid(false);
     t->setFocusPolicy(Qt::NoFocus);
@@ -1018,12 +1005,10 @@ void EmployeInterface::configurerTableau()
 
     QHeaderView *h = t->horizontalHeader();
     h->setHighlightSections(false);
-    h->setFixedHeight(36);
-    h->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     h->setMinimumSectionSize(40);
     h->setStretchLastSection(false);
     // N°, Employé (s'adapte), CIN, Poste, Catégorie, Téléphone, Email, Adresse, Salaire, Actions
-    const int largeurs[] = {70, 120, 76, 118, 100, 78, 150, 120, 92, 94};
+    const int largeurs[] = {76, 120, 96, 122, 104, 86, 150, 120, 104, 94};
     for (int c = 0; c < 10; ++c) {
         h->setSectionResizeMode(c, QHeaderView::Fixed);
         t->setColumnWidth(c, largeurs[c]);
@@ -1033,9 +1018,7 @@ void EmployeInterface::configurerTableau()
     t->setColumnHidden(7, true);
 }
 
-// -----------------------------------------------------------------------------
 // READ : Chargement du tableau principal avec badges capsules (Style Image 5)
-// -----------------------------------------------------------------------------
 void EmployeInterface::actualiserTableau()
 {
     if (!ui || !ui->employeesTable) return;
@@ -1200,7 +1183,7 @@ void EmployeInterface::actualiserTableau()
             {"Vente", double(countVenteLog), QColor("#5AA29B")},
             {"Autres", double(countAutres), QColor("#B4432F")}
         };
-        m_donut->setData(parts, QString("%1\nemp.").arg(countTotal));
+        m_donut->setData(parts, QString("%1\nemployés").arg(countTotal));
         QStringList lignes;
         for (const SliceData &part : parts) {
             const int pct = countTotal > 0 ? qRound(100.0 * part.value / countTotal) : 0;
@@ -1340,9 +1323,7 @@ void EmployeInterface::filtrer()
     }
 }
 
-// -----------------------------------------------------------------------------
 // Boîtes de dialogue sombres harmonisées (Fond noir, texte blanc, coins arrondis)
-// -----------------------------------------------------------------------------
 void EmployeInterface::afficherSucces(QWidget *parent, const QString &titre, const QString &message)
 {
     CustomDarkDialog dlg(parent, CustomDarkDialog::Success, titre, message);
@@ -1373,9 +1354,7 @@ void EmployeInterface::afficherInformation(QWidget *parent, const QString &titre
     dlg.exec();
 }
 
-// -----------------------------------------------------------------------------
 // Formulaires Ajouter et Modifier en PLEIN ÉCRAN (Page complète)
-// -----------------------------------------------------------------------------
 QWidget *EmployeInterface::creerPageFormulaire(QWidget *parent)
 {
     // Même design que le formulaire « Nouvelle commande » : bandeau dégradé, cartes blanches, pied avec boutons
@@ -1945,9 +1924,7 @@ QString EmployeInterface::mailCompte(const QString &prenom, const QString &poste
            "Dar el San3aa · atelier de confection</p></div></div>";
 }
 
-// -----------------------------------------------------------------------------
 // Helpers SMTP & Badges pour le module Emplois du temps
-// -----------------------------------------------------------------------------
 QString motDePasseMail();   // commande/commande.cpp : mot de passe Gmail lu dans cle_mail.txt
 namespace {
 
@@ -2299,10 +2276,8 @@ QString construireEmailEmploiTexte(const ResumeEmployeSemaine &emp, const QDate 
 
 } // namespace
 
-// -----------------------------------------------------------------------------
 // Emplois du temps : composants visuels (mix « grille par employé » + « calendrier à cartes colorées »)
 // Palette = page de connexion : teal #0F6F74 / #0F6F74 / #1DA19F / #1DA19F et orange #E2712B
-// -----------------------------------------------------------------------------
 namespace {
 
 // En-tête des jours : petite carte avec le nom du jour et un grand numéro ; aujourd'hui = dégradé teal
@@ -2333,7 +2308,7 @@ protected:
             p->fillPath(chemin, QColor("#E4EFEA"));
         }
 
-        QFont f(QStringLiteral("Segoe UI"));
+        QFont f(QStringLiteral("DS Manrope"));
         f.setPixelSize(11);
         f.setWeight(QFont::DemiBold);
         p->setFont(f);
@@ -2471,9 +2446,7 @@ QWidget *creerCelluleEmploye(int idEmploye, const QString &nom, const QString &p
 
 } // namespace
 
-// -----------------------------------------------------------------------------
 // Module Emplois du temps en PLEIN ÉCRAN (Design épuré type « Ajouter un employé »)
-// -----------------------------------------------------------------------------
 QWidget *EmployeInterface::creerPageEmploiTemps(QWidget *parent)
 {
     auto *racine = new QFrame(parent);
@@ -2952,7 +2925,6 @@ QWidget *EmployeInterface::creerPageEmploiTemps(QWidget *parent)
         layEntete->addWidget(b, 0, Qt::AlignVCenter);
     }
 
-    
     connect(btnSemPrec, &QPushButton::clicked, this, [this]() {
         if (m_edtSemaineEdit) m_edtSemaineEdit->setDate(m_edtSemaineEdit->date().addDays(-7));
     });
@@ -3273,12 +3245,10 @@ void EmployeInterface::filtrerEmploiTemps()
     mettreAJourBarreActionsEmploiTemps();
 }
 
-// -----------------------------------------------------------------------------
 // Vue « Semaine » : le planning de tous les employés (ou d'un seul), heure par heure.
 //  - créneaux de l'emploi du temps, regroupés quand plusieurs personnes du même service ont les mêmes heures
 //  - livraisons de la semaine (COMMANDE + LIVRER), sur le livreur
 //  - entretiens des machines : ceux confiés à un technicien (demandes acceptées) et ceux du planning d'entretien
-// -----------------------------------------------------------------------------
 namespace {
 QPair<QString, QColor> familleDuPoste(const QString &poste)
 {
@@ -3977,12 +3947,8 @@ void EmployeInterface::lancerProchainEmail()
     });
 }
 
-// -----------------------------------------------------------------------------
 // Dashboard & Statistiques complètes en PLEIN ÉCRAN (Page complète)
-// -----------------------------------------------------------------------------
-// -----------------------------------------------------------------------------
 // Courbe en aires lissées (statistiques) : chaque série est tracée sur sa propre échelle (0 → son maximum)
-// -----------------------------------------------------------------------------
 AreaChartWidget::AreaChartWidget(QWidget *parent) : QWidget(parent)
 {
     setMinimumHeight(150);
@@ -4000,7 +3966,7 @@ void AreaChartWidget::paintEvent(QPaintEvent *)
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, true);
     p.setRenderHint(QPainter::TextAntialiasing, true);
-    QFont f(QStringLiteral("Segoe UI"));
+    QFont f(QStringLiteral("DS Manrope"));
     f.setPixelSize(10);
     p.setFont(f);
     const QFontMetrics fm(f);
@@ -4087,10 +4053,8 @@ void AreaChartWidget::paintEvent(QPaintEvent *)
     }
 }
 
-// -----------------------------------------------------------------------------
 // Statistiques des employés : bandeau + pied identiques à « Ajouter un employé »,
 // corps façon tableau de bord (cartes en dégradé, courbe, anneau, activités récentes)
-// -----------------------------------------------------------------------------
 QWidget *EmployeInterface::creerPageDashboard(QWidget *parent)
 {
     auto *racine = new QFrame(parent);
@@ -4580,9 +4544,7 @@ void EmployeInterface::changerSemaineDashboard(int jours)
     rafraichirPageDashboard();
 }
 
-// -----------------------------------------------------------------------------
 // Employés récents : survol = aperçu dans la page, clic = employé affiché dans le tableau
-// -----------------------------------------------------------------------------
 bool EmployeInterface::eventFilter(QObject *obj, QEvent *event)
 {
     if (obj == m_edtMiniCal && event->type() == QEvent::ApplicationPaletteChange)
@@ -4591,8 +4553,8 @@ bool EmployeInterface::eventFilter(QObject *obj, QEvent *event)
     if (lbl && lbl->property("recentIdx").isValid()) {
         const int idx = lbl->property("recentIdx").toInt();
         const bool actif = idx >= 0 && idx < 5 && m_recentIds[idx] >= 0;
-        const QString normal = "font-size:9px;color:#13878A;background:#FAF6EF;border-radius:4px;padding-left:4px;";
-        const QString survol = "font-size:9px;color:#13878A;background:#F3EDE3;border-radius:4px;padding-left:4px;";
+        const QString normal = "font-size:11px;color:#13878A;background:#FAF6EF;border-radius:6px;padding-left:8px;";
+        const QString survol = "font-size:11px;color:#13878A;background:#F3EDE3;border-radius:6px;padding-left:8px;";
         switch (event->type()) {
         case QEvent::Enter:
             if (actif) {
@@ -4678,9 +4640,7 @@ void EmployeInterface::ouvrirRecentDansPage(int id)
     }
 }
 
-// -----------------------------------------------------------------------------
 // Slots publics appelés par MainWindow
-// -----------------------------------------------------------------------------
 void EmployeInterface::ajouterEmploye()
 {
     emit demandeAjout();
@@ -4732,12 +4692,10 @@ void EmployeInterface::supprimerEmploye(int id)
     }
 }
 
-// =============================================================================
 //  PHOTOS DES EMPLOYÉS + EXPORT « CATALOGUE » (même présentation que le PDF du module Produit)
 //  Tout est dans ce fichier : aucun nouveau .cpp / .h.
 //  Les photos sont de simples fichiers : dossier « photos_employes » (voir README_PHOTOS.txt),
 //  un fichier par employé nommé EMP-001.png, EMP-002.jpg ... ; « defaut.png » sert quand il n'y en a pas.
-// =============================================================================
 namespace {
 
 const QColor E_TEAL("#0F6F74");
@@ -4751,7 +4709,7 @@ constexpr int E_PAR_PAGE = 9;     // 3 x 3 fiches par page
 
 QFont policeE(int taillePx, bool gras = false)
 {
-    QFont f("Segoe UI");
+    QFont f("DS Manrope");
     f.setPixelSize(taillePx);
     f.setBold(gras);
     return f;
@@ -5395,10 +5353,8 @@ void EmployeInterface::afficherEmploye(int id)
     dlg.exec();
 }
 
-// =============================================================================
 //  EXPORT PDF DES EMPLOIS DU TEMPS : même page d'export que « Exporter les employés »
 //  (aperçu des feuilles A4, réglages, exemplaires) mais uniquement au format PDF.
-// =============================================================================
 namespace {
 
 QColor couleurCategorieEdt(const QString &cat)
@@ -6087,44 +6043,18 @@ void EmployeInterface::exporterEmployes()
                           {ProduitInterface::creerChamp("Contenu", contenu)}, creer, "employes_dar_el_san3aa");
 }
 
-// =============================================================================
 //  Pointage RFID (Arduino) : partie GRAPHIQUE
 //    - bouton « Badges RFID » dans la barre du haut (à gauche de la cloche)
 //    - fenêtre : connexion au lecteur, badge -> employé, journal des passages, essai sans Arduino
 //    - après chaque passage : page Présences relue (module Employés), notification (cloche)
 //  La partie métier (QSerialPort + SQL) est dans employe.h / employe.cpp (classe PointageRfid).
-// =============================================================================
-
-
-// Bouton d'une page (Produits, Commandes, Employés) : même style que « Imprimer », pastille d'état à gauche
-static const char *STYLE_BOUTON_ARDUINO =
-    "QPushButton{background:white;color:#13878A;border:1px solid #DCD2C1;border-radius:10px;"
-    "font-family:'DS Manrope';font-size:13px;font-weight:bold;padding:0 14px;}"
-    "QPushButton:hover{background:#F3EDE3;border-color:#13878A;}";
-
-static QIcon pastilleEtat(bool connecte)
-{
-    QPixmap px(QSize(20, 20) * 2);
-    px.setDevicePixelRatio(2);
-    px.fill(Qt::transparent);
-    QPainter p(&px);
-    p.setRenderHint(QPainter::Antialiasing);
-    p.setPen(Qt::NoPen);
-    if (connecte) {
-        p.setBrush(QColor(46, 158, 91, 60));
-        p.drawEllipse(QPointF(10, 10), 8, 8);
-    }
-    p.setBrush(connecte ? QColor("#2E9E5B") : QColor("#C9C0B2"));
-    p.drawEllipse(QPointF(10, 10), 4.5, 4.5);
-    return QIcon(px);
-}
 
 // Texte du bouton : « Badges RFID » + point vert / gris selon la connexion
 static void majBoutonRfid(QPushButton *b, bool connecte)
 {
     if (!b) return;
     b->setText("  Badges RFID");
-    b->setIcon(pastilleEtat(connecte));
+    b->setIcon(FenetreArduino::pastilleEtat(connecte));
     b->setIconSize(QSize(20, 20));
     b->setToolTip(connecte ? "Lecteur RFID connecté : badges des employés, journal des passages"
                            : "Lecteur RFID non connecté : cliquer pour le connecter");
@@ -6140,7 +6070,7 @@ void MainWindow::integrerPointageRfid()
 
     m_btnRfid = new QPushButton(ui->pageEmployes);   // page Employés, en haut à droite (placé par placerElementsEmployes)
     m_btnRfid->setCursor(Qt::PointingHandCursor);
-    m_btnRfid->setStyleSheet(STYLE_BOUTON_ARDUINO);
+    m_btnRfid->setStyleSheet(FenetreArduino::STYLE_BOUTON_ARDUINO);
     m_btnRfid->resize(150, 38);
     majBoutonRfid(m_btnRfid, false);
     m_btnRfid->show();
@@ -6183,9 +6113,7 @@ void MainWindow::apresPointageRfid(const PointageRfid::Passage &p)
     m_centreNotifs->ajouter(n);
 }
 
-// =============================================================================
 //  Fenêtre « Badges RFID »
-// =============================================================================
 void MainWindow::ouvrirPointageRfid()
 {
     QDialog fenetre(this);
@@ -6323,7 +6251,6 @@ void MainWindow::ouvrirPointageRfid()
         if (!uid.isEmpty())
             m_rfid->traiterBadge(uid);
     });
-
 
     fenetre.exec();
 }

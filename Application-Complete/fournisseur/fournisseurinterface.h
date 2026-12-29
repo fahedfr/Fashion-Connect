@@ -1,18 +1,16 @@
 #ifndef FOURNISSEURINTERFACE_H
 #define FOURNISSEURINTERFACE_H
 
-// MODULE FOURNISSEURS - partie GRAPHIQUE (interface) : StarRating (étoiles) et la page
-// Fournisseurs (widget promu dans mainwindow.ui). La partie métier (SQL) est dans fournisseur.h.
-
 #include "fournisseur.h"
-#include "produitinterface.h"   // documents A4 (aperçu, PDF, imprimante), cachet, icônes, e-mails
-
+#include "produitinterface.h"
 #include <QPixmap>
 #include <QWidget>
 #include <QVector>
 #include <QString>
-
 #include <functional>
+
+// MODULE FOURNISSEURS - partie GRAPHIQUE (interface) : StarRating (étoiles) et la page
+// Fournisseurs (widget promu dans mainwindow.ui). La partie métier (SQL) est dans fournisseur.h.
 
 class QCheckBox;
 class QLabel;

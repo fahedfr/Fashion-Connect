@@ -1,34 +1,15 @@
-// =============================================================================
-//  MODULE FOURNISSEURS - partie GRAPHIQUE (interface)
-//  Étoiles, page Fournisseurs, formulaire, statistiques, activité récente.
-//  Toutes les requêtes SQL sont dans la partie métier : fournisseur.h / fournisseur.cpp.
-// =============================================================================
-#include "droits.h"   // droits d'accès selon le poste (module Paramètres)
-#include "animations.h"   // v46 : onglets qui glissent, pages qui montent
-#include "identifiant.h"
-#include "pdfmaison.h"
-#include "tableauimprimable.h"
-#include "design.h"
-#include "gabarit.h"
-#include "confirmation.h"
 #include "fournisseurinterface.h"
-#ifdef AVEC_EMPLOYE
-#include "employe.h"   // PointageRfid : port du lecteur RFID, à laisser de côté
-#else
-namespace PointageRfid { inline bool portReserve(const QString &) { return false; } }   // pas de lecteur RFID
-#endif
+#include "parametres.h"
+#include "designinterface.h"
+#include "design.h"
+#include "langue.h"
+#include "fournisseur.h"
+#include "ui_mainwindow.h"
+#include "commande.h"
 #include <QElapsedTimer>
 #include <QSerialPortInfo>
 #include <QSerialPort>
-#include "survolanneau.h"
-#include "parametres/parametres.h"
 #include <QToolTip>
-#include "cartegps.h"
-#include "fenetres.h"      // fenêtres de message communes (module Design)
-#include "langue.h"   // module Langue : français / arabe
-#include "fournisseur.h"
-#include "ui_mainwindow.h"
-
 #include <QResizeEvent>
 #include <QTableWidgetItem>
 #include <QCheckBox>
@@ -43,8 +24,6 @@ namespace PointageRfid { inline bool portReserve(const QString &) { return false
 #include <QDialog>
 #include <QFrame>
 #include <QGridLayout>
-#include <QFormLayout>
-#include <QDialogButtonBox>
 #include <QPushButton>
 #include <QTableWidget>
 #include <QMap>
@@ -55,35 +34,43 @@ namespace PointageRfid { inline bool portReserve(const QString &) { return false
 #include <QDate>
 #include <QSignalBlocker>
 #include <QComboBox>
-#include <QMessageBox>
 #include <functional>
 #include <cmath>
 #include <cstring>
 #include <QFontMetrics>
-#include <QDebug>
 #include <QStandardPaths>
 #include <QSaveFile>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonObject>
 #include <QJsonDocument>
-#include <QFileDialog>
 #include <QFileInfo>
 #include <QDir>
 #include <QDesktopServices>
 #include <QUrl>
-#include <QPrinter>
-#include <QPageSize>
-#include <QPageLayout>
-#include <QTextDocument>
 #include <QDateTime>
 #include <QSet>
 #include <QRegularExpression>
 #include <QRegularExpressionValidator>
+#include <QDateEdit>
+#include <QDoubleSpinBox>
+#include <QHash>
+#include <QLocale>
+#include <QScrollArea>
+#include <QTextEdit>
+#include <QTimer>
+#include <memory>
+#ifdef AVEC_EMPLOYE
+#include "employe.h"   // PointageRfid : port du lecteur RFID, à laisser de côté
+#else
+namespace PointageRfid { inline bool portReserve(const QString &) { return false; } }   // pas de lecteur RFID
+#endif
 
-// ---------------------------------------------------------------------------
+//  MODULE FOURNISSEURS - partie GRAPHIQUE (interface)
+//  Étoiles, page Fournisseurs, formulaire, statistiques, activité récente.
+//  Toutes les requêtes SQL sont dans la partie métier : fournisseur.h / fournisseur.cpp.
+
 // Star rating widget (declared in fournisseurinterface.h)
-// ---------------------------------------------------------------------------
 StarRating::StarRating(int rating, QWidget *parent)
     : QWidget(parent)
 {
@@ -207,9 +194,7 @@ void StarRating::leaveEvent(QEvent *)
     update();
 }
 
-// ---------------------------------------------------------------------------
 // Small donut chart used by the "Répartition par type" card.
-// ---------------------------------------------------------------------------
 namespace {
 
 class DonutWidget : public QWidget
@@ -345,6 +330,8 @@ protected:
             ? QString("%1 · %2%").arg(m_parts[m_hover].label).arg(qRound(m_parts[m_hover].value / total * 100))
             : (m_centrePetit.isEmpty() ? QString("fournisseurs") : m_centrePetit);
         const QRectF subRect(r.left() + 8, height() / 2.0, r.width() - 16, 16);
+        while (f.pixelSize() > 8 && QFontMetrics(f).horizontalAdvance(Langue::tr(sub)) > subRect.width() - 12) f.setPixelSize(f.pixelSize() - 1);
+        p.setFont(f);                              // le mot ne touche pas l'anneau
         Langue::drawText(p, subRect, Qt::AlignHCenter | Qt::AlignTop,
                    QFontMetrics(f).elidedText(sub, Qt::ElideRight, int(subRect.width())));
     }
@@ -374,9 +361,7 @@ QWidget *cell(QWidget *content, Qt::Alignment align = Qt::AlignLeft | Qt::AlignV
 
 } // namespace
 
-// ---------------------------------------------------------------------------
 // Supplier data + "Voir les statistiques" dashboard.
-// ---------------------------------------------------------------------------
 namespace {
 
 QVector<SupplierData> gSuppliers;   // rempli depuis Oracle (Fournisseur::lister)
@@ -398,11 +383,9 @@ QColor colorForType(const QString &type)
     return QColor("#5AA29B");
 }
 
-// ---------------------------------------------------------------------------
 // "Activité récente" : every add / edit / delete is logged in memory (gActivity) and in a small text
 // file (activite_fournisseurs.json, last 5 actions), so the history is still there after the
 // application is closed, and can be undone.
-// ---------------------------------------------------------------------------
 enum class ActKind { Added, Updated, Deleted };
 
 struct ActivityEntry
@@ -639,7 +622,6 @@ const QString kFormStyle =
     "QComboBox::down-arrow { image:url(:/images/ic_chev_down.png); width:14px; height:14px; }"
     "QComboBox QAbstractItemView { background:#FFFDF8; color:#16363A; border:1px solid #EAE2D5;"
     " selection-background-color:#F3EDE3; selection-color:#13878A; outline:0; }";
-
 
 struct ChartItem
 {
@@ -1022,10 +1004,8 @@ void Fournisseurs::init(Ui::MainWindow *interfaceCommune)
     fillSupplierTable();
     fillActivity();
 
-    // ------------------------------------------------------------------
     // Functional filters/search.
     // The search of the shared top bar (MainWindow) calls setSearchText().
-    // ------------------------------------------------------------------
     connect(ui->searchFournisseur, &QLineEdit::textChanged, this,
             [this](const QString &) { refreshSupplierTable(); });
 
@@ -1063,16 +1043,13 @@ void Fournisseurs::init(Ui::MainWindow *interfaceCommune)
     setupAddSupplierPage();
 }
 
-
 // "Ajouter un fournisseur" opens a full-page form on top of the list, exactly like
 // "Nouvelle commande" on the Commandes page : gradient header with the code badge, white cards
 // with 4 fields per row, and a footer bar with "Annuler" / "Enregistrer".
-// =============================================================================
 //  FORMULAIRE FOURNISSEUR (ajout ET modification) : une page entière, comme « Nouvel article »
 //   - Société : nom, type, pays, statut
 //   - Contact : e-mail (obligatoire) + autant de numéros que l'on veut (mobile, fixe, fax...)
 //   - Localisation : adresse + carte GPS (clic sur la carte ou « Chercher sur la carte »)
-// =============================================================================
 namespace {
 const QStringList kTypesTel = {"Mobile", "Fixe", "Fax", "WhatsApp"};
 
@@ -1632,9 +1609,7 @@ void Fournisseurs::exportPdf()
 // Chrono Arduino (à la fin de ce fichier) : accès à la liste chargée depuis Oracle
 QVector<SupplierData> &fournisseursCharges() { return gSuppliers; }
 
-// =============================================================================
 //  FICHE FOURNISSEUR (œil) : coordonnées, carte GPS + Google Maps, historique des achats
-// =============================================================================
 namespace {
 QString montantFiche(double v) { return QLocale(QLocale::French).toString(v, 'f', 3) + " DT"; }
 
@@ -2004,10 +1979,7 @@ void Fournisseurs::fillSupplierTable()
 
     // Table/header configuration.
     table->setColumnCount(9);
-    const int rowH = 58, headH = 40;   // e-mail et numéros sur deux lignes : des lignes plus hautes, plus aérées
-    table->verticalHeader()->setDefaultSectionSize(rowH);
-    table->horizontalHeader()->setFixedHeight(headH);
-    table->horizontalHeader()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    if (table->styleSheet().isEmpty()) Gabarit::styleTableau(table);
     table->setMinimumWidth(0);   // the table follows the window (no horizontal scrolling)
     table->setFocusPolicy(Qt::NoFocus);
 
@@ -2022,8 +1994,10 @@ void Fournisseurs::fillSupplierTable()
         const bool serre = l < 1200;
         if (table->columnWidth(4) == voulu) return;
         table->setColumnWidth(4, voulu);
-        table->setColumnWidth(3, serre ? 128 : 140);
-        table->setColumnWidth(5, serre ? 88 : 110);
+        table->setColumnWidth(1, serre ? 78 : 96);
+        table->setColumnWidth(3, serre ? 114 : 140);
+        table->setColumnWidth(5, serre ? 78 : 110);
+        table->setColumnWidth(6, serre ? 90 : 100);
     };
     connect(header, &QHeaderView::geometriesChanged, table, largeurContact);
     QTimer::singleShot(0, table, largeurContact);
@@ -2524,9 +2498,7 @@ void Fournisseurs::undoActivity(int entryId)
     fillActivity();
 }
 
-// ---------------------------------------------------------------------------
 // Filters, statistics cards and "Répartition par type"
-// ---------------------------------------------------------------------------
 void Fournisseurs::setupFilters()
 {
     // Buttons removed from the page ("Ajouter un fournisseur" stays on the filter row, like "Nouvelle commande").
@@ -2719,10 +2691,10 @@ void Fournisseurs::applyCommandeLook()
 
     // ---- vertical rhythm of the page : header | 10 | stats | 15 | filters | 11 | table ----
     ui->page1Layout->setSpacing(0);
-    ui->page1Layout->insertSpacing(3, 11);
-    ui->page1Layout->insertSpacing(2, 15);
-    ui->page1Layout->insertSpacing(1, 10);
-    ui->scrollLayout->setContentsMargins(24, 4, 24, 10);
+    ui->page1Layout->insertSpacing(3, 12);       // mêmes hauteurs que Gabarit::Y_STATS, Y_FILTRES, Y_CONTENU
+    ui->page1Layout->insertSpacing(2, 14);
+    ui->page1Layout->insertSpacing(1, 18);
+    ui->scrollLayout->setContentsMargins(24, 14, 24, Gabarit::MARGE);   // titre à la même hauteur que les autres pages
 
     // ---- header ----
     ui->truckIcon->hide();
@@ -2794,17 +2766,21 @@ void Fournisseurs::applyCommandeLook()
     // ---- right column : répartition, activité récente, actions (same order as Commandes) ----
     ui->mainRow->setDirection(QBoxLayout::LeftToRight);
     ui->rightColumn->setDirection(QBoxLayout::TopToBottom);
-    ui->rightColumnWidget->setFixedWidth(250);
+    ui->rightColumnWidget->setFixedWidth(Gabarit::COLONNE);
     ui->rightColumn->setSpacing(10);
     ui->rightColumn->removeWidget(ui->quickActionsCard);
     ui->rightColumn->insertWidget(2, ui->quickActionsCard);
     ui->rightColumn->setStretchFactor(ui->recentCard, 1);
+    ui->recentCard->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);   // jusqu'en bas, comme les autres modules
+    ui->mainRow->setAlignment(ui->rightColumnWidget, Qt::Alignment());               // (le .ui la collait en haut)
+    ui->sp_right->changeSize(0, 0, QSizePolicy::Minimum, QSizePolicy::Fixed);
+    ui->recentLayout->addStretch(1);
 
     ui->distributionIcon->setFixedSize(18, 18);
     ui->recentIcon->setFixedSize(18, 18);
     ui->quickIcon->setFixedSize(18, 18);
 
-    ui->distributionCard->setFixedHeight(145);
+    ui->distributionCard->setFixedHeight(Gabarit::H_REPARTITION);
     ui->distLayout->setContentsMargins(14, 10, 8, 7);
     ui->donutHolder->setFixedSize(100, 100);
     ui->typeLegend->setMinimumWidth(120);
@@ -2841,6 +2817,10 @@ void Fournisseurs::applyCommandeLook()
     connect(btnChrono, &QPushButton::clicked, this, [this] { ouvrirChrono(); });
     QWidget *barre = Gabarit::barreActions(ui->bannerLabel->parentWidget(), {btnChrono, ui->quickStats, ui->quickExport},
                                            ui->btnAjouterFournisseur);
+    if (auto *h = qobject_cast<QHBoxLayout *>(barre->layout())) {
+        h->setContentsMargins(0, 4, 0, 0);       // boutons à la même hauteur que les autres pages
+        h->insertStretch(0);                     // onglet Achats (sans « Ajouter ») : les boutons gardent leur taille
+    }
     ui->headerLayout->addWidget(barre, 0, Qt::AlignTop);
     ui->headerLayout->setStretch(1, 1);   // titre + phrase : la place libre (sinon le titre disparaît derrière le ressort)
     ui->headerLayout->setStretch(3, 0);
@@ -2888,9 +2868,7 @@ bool Fournisseurs::eventFilter(QObject *obj, QEvent *event)
     return QWidget::eventFilter(obj, event);
 }
 
-// ============================================================================
 // Integration helpers (used by the shared MainWindow)
-// ============================================================================
 
 // Reads the table FOURNISSEUR again and keeps the list in memory in sync.
 void Fournisseurs::reloadFromDb()
@@ -2931,27 +2909,9 @@ Fournisseurs::~Fournisseurs()
     // ui appartient à MainWindow : rien à supprimer ici
 }
 
-// #############################################################################
 //  ACHATS AUX FOURNISSEURS : onglet « Achats », documents, e-mails
 //   Même parcours que les ventes (page Commandes, onglet Ventes), dans l'autre sens :
 //   Demande d'achat -> Bon de commande -> Réceptionner / Bon de réception -> Facture (à payer / payée)
-// #############################################################################
-#include "dialogue.h"   // fenêtres de message communes (design/dialogue.h)
-#include "commande.h"           // MailLivraison::envoyerMessage, ServeurSuivi (lien Accepter / Refuser), QrCode
-
-#include <QApplication>
-#include <QCheckBox>
-#include <QDateEdit>
-#include <QDoubleSpinBox>
-#include <QFileInfo>
-#include <QHash>
-#include <QLocale>
-#include <QScrollArea>
-#include <QSpinBox>
-#include <QTextEdit>
-#include <QTimer>
-
-#include <memory>
 
 using namespace ProduitInterface;
 
@@ -3061,9 +3021,7 @@ QString corpsAchat(const QString &type, const DemandeAchat &d, const QString &nu
 
 } // namespace
 
-// =============================================================================
 //  DOCUMENTS A4 D'UN ACHAT (même présentation que le devis : bandeau, cadres, tableau, cachet)
-// =============================================================================
 QString AchatImprimable::titreType(const QString &type)
 {
     if (type == "bc") return "Bon de commande";
@@ -3238,9 +3196,7 @@ void AchatImprimable::dessinerPage(QPainter &p, int) const
     p.restore();
 }
 
-// =============================================================================
 //  ONGLET « ACHATS »
-// =============================================================================
 void Fournisseurs::annoncer(const QString &cle, const QString &titre, const QString &message, const QString &categorie)
 {
     if (notifier) notifier(cle, titre, message, categorie);
@@ -3265,38 +3221,32 @@ void Fournisseurs::initialiserAchats()
     m_pageAchats->setObjectName("pageAchats");
     m_pageAchats->setMinimumHeight(472);
     m_pageAchats->setStyleSheet(
-        "QFrame#pageAchats{background:white;border:1px solid #EAE2D5;border-radius:12px;}"
-        "QTableWidget#tableAchats{background:white;border:none;color:#16363A;font-size:12px;}"
-        "QTableWidget#tableAchats::item{border-bottom:1px solid #EAE2D5;padding:2px 6px;}"
-        "QTableWidget#tableAchats QHeaderView::section{background:#F3EDE3;color:#13878A;font-weight:bold;font-size:12px;"
-        "border:none;padding:8px;}"
+        "QFrame#pageAchats{background:rgba(255,255,255,0.82);border:1px solid rgba(255,255,255,0.95);border-radius:14px;}"
         "QPushButton#nouvelleDemande{color:white;border:none;border-radius:10px;padding:0 16px;font-size:13px;font-weight:bold;"
         "background:#13878A;}"
         "QPushButton#nouvelleDemande:hover{background:#13878A;}");
     auto *col = new QVBoxLayout(m_pageAchats);
-    col->setContentsMargins(12, 10, 12, 12);
-    col->setSpacing(8);
-    auto *haut = new QHBoxLayout;
-    // (v48 : les onglets restent dans la rangée des filtres, au-dessus des deux pages)
+    col->setContentsMargins(12, 9, 12, 6);
+    col->setSpacing(0);
     m_infoAchats = new QLabel;
     m_infoAchats->setStyleSheet("color:#4B6461;font-size:12px;background:transparent;border:none;");
     m_infoAchats->setTextFormat(Qt::RichText);
-    haut->addWidget(m_infoAchats, 1);
+    m_infoAchats->setFixedHeight(34);
     auto *nouvelle = new QPushButton("  Nouvelle demande d'achat");
     nouvelle->setObjectName("nouvelleDemande");
     nouvelle->setIcon(DevisUi::iconeQt("doc", "#FFFDF8"));
-    nouvelle->setFixedHeight(34);
+    nouvelle->setFixedHeight(30);
     nouvelle->setCursor(Qt::PointingHandCursor);
     connect(nouvelle, &QPushButton::clicked, this, [this] { editerDemandeAchat(); afficherAchats(); });
-    haut->addWidget(nouvelle);
-    col->addLayout(haut);
+    // même panneau que Ventes et Livraisons : titre, tableau à 48 px, résumé en bas
+    col->addWidget(Gabarit::titrePanneau("Liste des achats", "panier", {nouvelle}));
+    col->addSpacing(9);
 
     m_tableAchats = new QTableWidget(0, 4);
     m_tableAchats->setObjectName("tableAchats");
     m_tableAchats->setHorizontalHeaderLabels({"Achat", "Fournisseur", "Étapes (cliquez pour ouvrir, imprimer ou envoyer)", "Total"});
     m_tableAchats->verticalHeader()->setVisible(false);
-    m_tableAchats->verticalHeader()->setDefaultSectionSize(58);
-    m_tableAchats->setShowGrid(false);
+    Gabarit::styleTableau(m_tableAchats);
     m_tableAchats->setSelectionMode(QAbstractItemView::NoSelection);
     m_tableAchats->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_tableAchats->setFocusPolicy(Qt::NoFocus);
@@ -3306,10 +3256,11 @@ void Fournisseurs::initialiserAchats()
     h->setSectionResizeMode(1, QHeaderView::Fixed);
     h->setSectionResizeMode(2, QHeaderView::Stretch);
     h->setSectionResizeMode(3, QHeaderView::Fixed);
-    m_tableAchats->setColumnWidth(0, 175);
-    m_tableAchats->setColumnWidth(1, 160);
-    m_tableAchats->setColumnWidth(3, 200);
+    m_tableAchats->setColumnWidth(0, 196);     // mêmes colonnes que Ventes et Livraisons
+    m_tableAchats->setColumnWidth(1, 190);
+    m_tableAchats->setColumnWidth(3, 170);
     col->addWidget(m_tableAchats, 1);
+    col->addWidget(m_infoAchats);
     connect(m_tableAchats, &QTableWidget::cellDoubleClicked, this, [this](int r, int) {
         const QString num = m_tableAchats->item(r, 0) ? m_tableAchats->item(r, 0)->data(Qt::UserRole).toString() : QString();
         if (!num.isEmpty()) imprimerDemandeAchat(num);
@@ -3328,7 +3279,7 @@ void Fournisseurs::basculerAchats(bool achats)
         Gabarit::choisirOnglet(achats ? m_ongletAchats[i] : m_ongletFournisseurs[i]);
     }
     ui->supplierTableCard->setVisible(!achats);
-    ui->rightColumnWidget->setVisible(!achats);
+    ui->rightColumnWidget->setVisible(!achats || width() >= Gabarit::LARGEUR_CONFORT);
     m_pageAchats->setVisible(achats);
     for (QWidget *w : {static_cast<QWidget *>(ui->filterType), static_cast<QWidget *>(ui->filterPays),
                        static_cast<QWidget *>(ui->filterDate), static_cast<QWidget *>(ui->btnAjouterFournisseur)})
@@ -3462,9 +3413,7 @@ void Fournisseurs::afficherAchats()
                               .arg(attente).arg(aRecevoir).arg(aPayer).arg(DevisUi::montant(resteAPayer), DevisUi::montant(depense)));
 }
 
-// -----------------------------------------------------------------------------
 //  Fenêtre de la demande d'achat : fournisseur (e-mail rempli tout seul), articles, remise -> total
-// -----------------------------------------------------------------------------
 void Fournisseurs::editerDemandeAchat(const QString &numero)
 {
     auto demande = std::make_shared<DemandeAchat>();
@@ -3767,9 +3716,7 @@ void Fournisseurs::editerDemandeAchat(const QString &numero)
     if (imprimer && !enregistre.isEmpty()) imprimerDemandeAchat(enregistre);
 }
 
-// -----------------------------------------------------------------------------
 //  Demande d'achat : aperçu, impression, e-mail, réponse du fournisseur
-// -----------------------------------------------------------------------------
 void Fournisseurs::imprimerDemandeAchat(const QString &numero)
 {
     DemandeAchat d;
@@ -3920,9 +3867,7 @@ void Fournisseurs::reponseAchatRecue(const QString &numero, const QString &evene
     if (m_modeAchats) afficherAchats();
 }
 
-// -----------------------------------------------------------------------------
 //  Bon de commande, bon de réception, facture : aperçu, impression, e-mail + l'action de l'étape
-// -----------------------------------------------------------------------------
 void Fournisseurs::ouvrirDocumentAchat(const QString &type, const QString &numero)
 {
     DemandeAchat d;
@@ -4050,10 +3995,8 @@ void Fournisseurs::payerAchat(const QString &numero)
     if (m_modeAchats) afficherAchats();
 }
 
-// =============================================================================
 //  Imprimer (page des achats) : l'utilisateur choisit l'achat puis l'étape à imprimer
 //  (demande d'achat, bon de commande, bon de réception, facture), ou la liste de tous les achats.
-// =============================================================================
 void Fournisseurs::imprimerAchats()
 {
     const QList<DemandeAchat> liste = DemandeAchat::lister();
@@ -4128,14 +4071,11 @@ void Fournisseurs::imprimerAchats()
                           creer, "achats_dar_el_san3aa");
 }
 
-// =============================================================================
 //  ARDUINO : CHRONO DE PRODUCTION (branche arduino-akrem-ali) - partie GRAPHIQUE
 //  Page Fournisseurs, bouton « Chrono » : l'Arduino chronomètre la production d'un
 //  fournisseur et envoie des lignes terminées par \n : READY, START, STOP,MM:SS.
 //  Au STOP, le temps est enregistré dans Oracle (FOURNISSEUR.TEMPS_PROD).
 //  La liaison série (QSerialPort) est ouverte dans la fenêtre.
-// =============================================================================
-
 
 // Arduino officiel / clone CH340 / FTDI
 static bool ressembleArduinoChrono(const QSerialPortInfo &info)
@@ -4146,7 +4086,6 @@ static bool ressembleArduinoChrono(const QSerialPortInfo &info)
            || d.contains("arduino") || d.contains("ch340") || d.contains("usb-serial")
            || d.contains("usb serial") || d.contains("ftdi");
 }
-
 
 void Fournisseurs::ouvrirChrono()
 {

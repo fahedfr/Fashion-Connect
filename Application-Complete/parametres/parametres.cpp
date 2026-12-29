@@ -1,12 +1,7 @@
-// =============================================================================
-//  MODULE PARAMÈTRES - partie MÉTIER : réglages par utilisateur, sons, mode sombre
-// =============================================================================
 #include "parametres.h"
-#ifdef AVEC_EMPLOYE
-#include "employe.h"
-#endif
+#include <QSqlError>
 #include "langue.h"
-
+#include "designinterface.h"
 #include <QAbstractItemView>
 #include <QCalendarWidget>
 #include <QProxyStyle>
@@ -22,7 +17,6 @@
 #include <QPointer>
 #include <QRegularExpression>
 #include <QSettings>
-#include <QApplication>
 #include <QWidget>
 #include <QWindow>
 #include <QTimer>
@@ -34,25 +28,23 @@
 #include <QScreen>
 #include <QGuiApplication>
 #include <cmath>
-#include <QtGui/private/qhighdpiscaling_p.h>   // facteur global de taille (QT += gui-private)
+#include <QtGui/private/qhighdpiscaling_p.h>
 #include <qpa/qplatformwindow.h>
 #include <qpa/qwindowsysteminterface.h>
 #include <QSoundEffect>
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include <QStyledItemDelegate>
-#include <QTextDocument>
 #include <QUrl>
 #include <QVariant>
-#include <QWidget>
-
 #include <QtCharts/QAbstractAxis>
 #include <QtCharts/QChart>
 #include <QtCharts/QChartView>
-#include <QtCharts/QLegend>
 #include <QtCharts/QPieSeries>
 #include <QtCharts/QPieSlice>
-
+#ifdef AVEC_EMPLOYE
+#include "employe.h"
+#endif
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -60,6 +52,8 @@
 #include <windows.h>
 #include <dwmapi.h>
 #endif
+
+//  MODULE PARAMÈTRES - partie MÉTIER : réglages par utilisateur, sons, mode sombre
 
 namespace {
 
@@ -79,9 +73,7 @@ QString cleUtilisateur(const QString &login, const QString &cle)
 
 } // namespace
 
-// #############################################################################
 //  PROFIL
-// #############################################################################
 QString ProfilUtilisateur::nomComplet() const
 {
     const QString n = (prenom + " " + nom).trimmed();
@@ -144,17 +136,18 @@ ProfilUtilisateur Parametres::profil(const QString &login)
     return p;
 }
 
-// #############################################################################
 //  RÉGLAGES
-// #############################################################################
 void Parametres::initialiser(QApplication &app)
 {
     ModeSombre::initialiser(app);
     // avant la connexion : les derniers réglages utilisés sur ce poste
     QSettings s(ORGANISATION, APPLICATION);
     g_sons = s.value("sons", true).toBool();
+#ifndef AVEC_CONNEXION
     if (s.value("theme", "clair").toString() == "sombre")
         ModeSombre::appliquer(true);
+#endif
+    // avec la page de connexion : elle reste toujours claire, le mode sombre commence dans l'application (appliquerTheme)
 }
 
 void Parametres::ouvrirSession(const QString &login)
@@ -173,10 +166,23 @@ void Parametres::ouvrirSession(const QString &login)
         Langue::changer(langue);
     }
     g_sons = sonsActifs;
-    if (sombre != ModeSombre::actif()) ModeSombre::appliquer(sombre);
     // derniers réglages du poste (intro et page de connexion au prochain démarrage)
     s.setValue("sons", g_sons);
     s.setValue("theme", sombre ? "sombre" : "clair");
+}
+
+// Quand l'application apparaît (connexion terminée) : le thème choisi par cet utilisateur
+void Parametres::appliquerTheme()
+{
+    const bool sombre = QSettings(ORGANISATION, APPLICATION)
+                            .value(cleUtilisateur(g_utilisateur, "theme"), "clair").toString() == "sombre";
+    if (sombre != ModeSombre::actif()) ModeSombre::appliquer(sombre);
+}
+
+// Retour à la page de connexion : toujours claire (le choix de l'utilisateur reste enregistré)
+void Parametres::themeConnexion()
+{
+    if (ModeSombre::actif()) ModeSombre::appliquer(false);
 }
 
 QString Parametres::utilisateur() { return g_utilisateur; }
@@ -191,8 +197,6 @@ void Parametres::enregistrer(const QString &cle, const QVariant &valeur)
 }
 
 bool Parametres::arabe() { return Langue::arabe(); }
-
-void Parametres::setArabe(bool arabe) { setLangue(arabe ? Langue::Arabe : Langue::Francais); }
 
 int Parametres::langue() { return Langue::courante(); }
 
@@ -224,9 +228,7 @@ void Parametres::setSombre(bool sombre)
     enregistrer("theme", sombre ? "sombre" : "clair");
 }
 
-// #############################################################################
 //  SONS
-// #############################################################################
 namespace {
 qint64 g_finFete = 0;   // pendant la fête, pas de son de notification par-dessus
 
@@ -271,12 +273,10 @@ void Sons::jouer(Son son)
     e->play();
 }
 
-// #############################################################################
 //  MODE SOMBRE
 //  Les feuilles de style des modules restent claires dans le code. À l'affichage, chaque
 //  couleur est convertie selon son rôle : fond, texte ou bordure. Les couleurs vives
 //  (boutons, sidebar, badges) gardent leur teinte : seul ce qui est clair devient foncé.
-// #############################################################################
 namespace {
 
 bool g_sombre = false;
@@ -699,7 +699,7 @@ void convertirWidget(QWidget *w)
     traiterIcone(w);
     if (auto *v = qobject_cast<QAbstractItemView *>(w)) {
         QAbstractItemDelegate *d = v->itemDelegate();
-        if (d && !v->property(P_DELEGUE).toBool()
+        if (d && !v->property(P_DELEGUE).toBool() && d->objectName() != "traduction"
             && qstrcmp(d->metaObject()->className(), "QStyledItemDelegate") == 0) {
             v->setProperty(P_DELEGUE, true);
             v->setItemDelegate(new DelegueSombre(v));
@@ -886,6 +886,8 @@ QString ModeSombre::style(const QString &feuille)
         pos = x.capturedEnd(3);
     }
     res += feuille.mid(pos);
+    static const QRegularExpression fleche(R"(((?:chevron|ic_chev)_(?:bas|haut|down|up|left|right))\.png)");
+    res.replace(fleche, "\\1_clair.png");           // flèches des listes : invisibles sur fond foncé sinon
     if (cache.size() > 20000) cache.clear();
     cache.insert(feuille, res);
     return res;
@@ -934,11 +936,6 @@ QString ModeSombre::html(const QString &texte)
     return res;
 }
 
-QPixmap ModeSombre::photoFond()
-{
-    return g_sombre && !photoSombre().isNull() ? photoSombre() : photoClaire();
-}
-
 void ModeSombre::barreTitre(QWidget *fenetre)
 {
 #ifdef Q_OS_WIN
@@ -951,9 +948,7 @@ void ModeSombre::barreTitre(QWidget *fenetre)
 #endif
 }
 
-// =============================================================================
 //  TAILLE DE L'APPLICATION (zoom) : appliquée au démarrage, puis changée en direct
-// =============================================================================
 namespace {
 // même réglage qu'avant (« zoomApp », en pourcent) : la taille déjà choisie sur cet ordinateur est gardée
 QSettings reglagesPoste() { return QSettings(ORGANISATION, APPLICATION); }
@@ -1144,3 +1139,110 @@ double &Parametres::zoomApplique()
     static double z = 1.0;   // QHighDpiScaling : facteur global de départ
     return z;
 }
+
+// Module Paramètres : droits d'accès selon le poste (voir droits.h)
+
+namespace {
+bool g_ouverte = false;
+bool g_admin = false;
+bool g_livreur = false;
+int g_id = 0;
+QString g_poste;
+QString g_login;
+QHash<QString, Droits::Niveau> g_droits;
+
+QHash<QString, Droits::Niveau> droitsDuPoste(const QString &poste)
+{
+    using namespace Droits;
+    const QString p = poste.toLower();
+    QHash<QString, Niveau> d = {{"employe", Voir}};                // tout le monde : le planning, en lecture
+    if (p.contains("vendeu")) {
+        d["produit"] = Voir;
+        d["commande"] = Modifier;
+        d["client"] = Modifier;
+    } else if (p.contains("magasinier")) {
+        d["produit"] = Modifier;
+        d["fournisseur"] = Modifier;
+    } else if (p.contains("coutur")) {
+        d["produit"] = Voir;
+        d["equipement"] = Voir;
+    } else if (p.contains("livreu")) {
+        d["commande"] = Voir;
+    } else {
+        d["produit"] = Voir;                                       // poste inconnu : le minimum
+    }
+    return d;
+}
+}
+
+namespace Droits {
+
+void ouvrirSession(const QString &login)
+{
+    g_ouverte = true;
+    g_admin = g_livreur = false;
+    g_id = 0;
+    g_poste.clear();
+    g_login = login.trimmed();
+
+    QSqlQuery q;
+    q.prepare("SELECT ID_EMPLOYE, POSTE FROM EMPLOYE "
+              "WHERE (UPPER(LOGIN) = UPPER(:login) "
+              "       OR (UPPER(:login) = 'ADMIN' AND UPPER(LOGIN) = 'ADMINN') "
+              "       OR (UPPER(:login) = 'ADMINN' AND UPPER(LOGIN) = 'ADMIN'))");
+    q.bindValue(":login", login.trimmed());
+    if (q.exec() && q.next()) {
+        g_id = q.value(0).toInt();
+        g_poste = q.value(1).toString().trimmed();
+        g_admin = g_poste.contains("admin", Qt::CaseInsensitive);
+        g_livreur = !g_admin && g_poste.contains("livreu", Qt::CaseInsensitive);
+    } else {
+        qWarning("Droits : poste introuvable (%s)", qPrintable(q.lastError().text()));
+#ifndef AVEC_CONNEXION
+        g_admin = true;   // module seul, sans page de connexion : tout est ouvert
+#endif
+    }
+    g_droits = droitsDuPoste(g_poste);
+}
+
+bool sessionOuverte() { return g_ouverte; }
+bool admin() { return !g_ouverte || g_admin; }   // avant la connexion : l'application se construit
+bool livreur() { return g_ouverte && g_livreur; }
+int idEmploye() { return g_id; }
+
+bool peut(const QString &module, Niveau niveau)
+{
+    return admin() || g_droits.value(module, Aucun) >= niveau;
+}
+
+bool exiger(QWidget *parent, const QString &module, Niveau niveau)
+{
+    if (peut(module, niveau)) return true;
+    Fenetre::information(parent, "Accès réservé", "Votre poste ne permet pas cette action. Demandez à un administrateur.");
+    return false;
+}
+
+bool saLivraison(const QString &idCommande)
+{
+    QSqlQuery q;
+    q.prepare("SELECT COUNT(*) FROM LIVRER WHERE ID_COMMANDE = :id AND ID_EMPLOYE = :emp");
+    q.bindValue(":id", idCommande);
+    q.bindValue(":emp", g_id);
+    return q.exec() && q.next() && q.value(0).toInt() > 0;
+}
+
+bool notification(const QString &m, const QString &cible)
+{
+    if (m == "rappels") return cible.compare(g_login, Qt::CaseInsensitive) == 0;   // seulement à la personne qui l'a demandé
+    if (admin()) return true;
+    if (m == "commandes" || m.isEmpty())
+        return peut("commande", Voir) && (!g_livreur || saLivraison(cible));
+    if (m == "devis" || m == "fabriquer" || m == "corbeille") return peut("commande", Modifier);
+    if (m == "clients") return peut("client", Voir);
+    if (m == "produits") return peut("produit", Voir);
+    if (m == "achats" || m == "fournisseurs") return peut("fournisseur", Voir);
+    if (m == "equipements" || m == "entretiens") return peut("equipement", Voir);
+    return false;   // employés, production : administrateur
+}
+
+} // namespace Droits
