@@ -1,0 +1,7 @@
+Décodeur WebP (libwebp 1.3.1, Google, licence BSD : voir COPYING et PATENTS).
+Seule la partie « lecture » est incluse (src/dec, src/dsp, src/utils), sans rien modifier.
+
+Pourquoi : les IA d'essayage gratuites (Hugging Face) renvoient leurs photos au format WebP,
+et Qt ne sait lire le WebP que si le module optionnel « Qt Image Formats » est installé.
+Avec ce décodeur, l'application lit ces photos sur tous les PC, sans rien installer.
+Utilisé par produit/clientgradio.cpp (fonction lireImage).
