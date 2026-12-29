@@ -1,0 +1,430 @@
+#ifndef PRODUIT_H
+#define PRODUIT_H
+
+#include <QColor>
+#include <QDate>
+#include <QDateTime>
+#include <QStringList>
+#include <QImage>
+#include <QList>
+#include <QMap>
+#include <QPair>
+#include <QString>
+#include <QSqlQuery>
+#include <QSqlQueryModel>
+
+/* Classe Produit (Modèle) : un produit = un PAQUET de grossiste, toutes tailles.
+ *
+ *   PRODUIT(ID_PRODUIT, NOM, CATEGORIE, MATIERE, COULEUR, TAILLE, PRIX, QUANTITE,
+ *           IMAGE, #ID_FOURNISSEUR, DESCRIPTION [, TYPE_TISSU, SAISON])
+ *
+ *   - PRIX      = prix d'UNE pièce ; le prix du paquet = PRIX x nombre de pièces du paquet
+ *   - QUANTITE  = nombre de paquets en stock
+ *   - TAILLE    = composition du paquet, une taille et son nombre de pièces : "XS:5;S:5;M:5;L:5;XL:5;XXL:5"
+ *   - COULEUR   = nom + code hexadécimal : "Bordeaux #B4432F"
+ *   - ID_FOURNISSEUR = clé étrangère vers FOURNISSEUR (NULL = aucun fournisseur)
+ *   - COULEURS_DISPO = autres couleurs disponibles du même article : "Gris #8C918A;Jaune #C2861E"
+ *                 (COULEUR reste la couleur de l'article SUR LA PHOTO ; les autres couleurs n'ont pas
+ *                 de photo : l'IA de recoloration les fabrique à partir de cette photo).
+ *                 Colonne créée par sql/darsan3a_base.sql (sans elle : une seule couleur).
+ *   - STOCK_COULEURS = stock de CHAQUE couleur : paquets en stock, prix d'une pièce et composition du paquet,
+ *                 ex : "#16363A=3|6.000|XS:5,S:5,M:5;#8C918A=2|6.500|XS:4,S:4,M:4"
+ *                 (la couleur de la photo en premier). Les colonnes communes restent remplies pour les
+ *                 autres modules : QUANTITE = total des paquets de toutes les couleurs, PRIX et TAILLE =
+ *                 ceux de la couleur de la photo. Colonne créée par sql/maj_sans_perte.sql
+ *                 (sans elle : un seul stock, un seul prix et une seule composition pour toutes les couleurs).
+ *   - TYPE_TISSU, SAISON : 2 colonnes créées par sql/darsan3a_base.sql.
+ *                 SAISON = saison proposée par l'IA (predireSaison), modifiable par l'utilisateur.
+ *                 Sans ces 2 colonnes l'application marche aussi : la saison est recalculée par l'IA
+ *                 à chaque lecture, mais le type de tissu et une saison forcée ne sont pas gardés.
+ *
+ * Organisation du module Produits (dossier produit/) :
+ *   - produit.h / produit.cpp                   : tout le "métier" (SQL, IA saison, IA de recoloration,
+ *                                                 tendances, stock par couleur, facture pro forma,
+ *                                                 demande de production envoyée en notification)
+ *   - produitinterface.h / produitinterface.cpp : toute la partie graphique (cartes, formulaire,
+ *                                                 couleurs disponibles, dessin et impression)
+ *
+ * Toutes les requêtes SQL de l'application sont ici (architecture Modèle-Vue).
+ * Les requêtes sont préparées (prepare + addBindValue) et passent par la connexion
+ * unique ouverte par le Singleton Connection.
+ */
+class Produit;
+
+/* Résultat de l'IA qui détecte la saison (Produit::predireSaison).
+ *
+ * L'IA combine deux sources :
+ *  1) Connaissances textiles (système expert) : chaque caractéristique donne un "indice de chaleur"
+ *     de 0 (très léger) à 10 (très chaud) : matière 45 %, type de tissu 30 %, coupe 15 %, couleur 10 %.
+ *     L'indice est comparé au centre de chaque saison (Été 2, Printemps 4, Automne 6, Hiver 8.5) :
+ *     plus il est proche, plus la saison est probable (courbe en cloche, puis pourcentages).
+ *  2) Apprentissage (k plus proches voisins) : les paquets déjà enregistrés avec la même matière,
+ *     le même tissu ou la même catégorie votent pour leur saison (jusqu'à 40 % du résultat).
+ */
+struct PredictionSaison
+{
+    QString saison;                       // "Printemps", "Ete", "Automne", "Hiver" ("" si rien n'est connu)
+    QMap<QString, double> pourcentages;   // saison -> 0..100
+    double confiance = 0;                 // pourcentage de la saison choisie
+    double indiceChaleur = -1;            // 0..10 (-1 = inconnu)
+    int voisins = 0;                      // articles similaires trouvés dans la base
+    QStringList raisons;                  // explications lisibles
+};
+
+/* Photo préparée pour l'IA de recoloration (Produit::preparerPhoto puis Produit::recolorer).
+ *
+ * On n'enregistre qu'UNE photo par article. Pour montrer l'article dans une autre couleur :
+ *  1) Segmentation (vision par ordinateur) : le fond est trouvé par "croissance de région" à partir
+ *     des bords de la photo (pixels proches de la couleur du fond, de proche en proche) ; les zones
+ *     transparentes d'un PNG détouré comptent aussi comme fond. Tout le reste = l'article.
+ *     Le masque est adouci sur les contours pour que la nouvelle couleur ne "bave" pas.
+ *  2) Transfert de couleur : chaque pixel de l'article prend la teinte et la saturation de la couleur
+ *     choisie ; sa luminosité garde l'écart du pixel par rapport à la luminosité moyenne de l'article
+ *     (plis, ombres, texture du tissu, coutures). La moyenne de l'article = exactement la couleur choisie.
+ * La préparation (masque, statistiques) est faite une seule fois ; chaque couleur est ensuite rapide.
+ */
+struct PhotoIa
+{
+    QImage image;                    // photo (réduite si elle est très grande), format ARGB32
+    QVector<float> masque;           // un nombre par pixel : 1 = article, 0 = fond (contours adoucis)
+    double luminanceMoyenne = 0.5;   // luminosité moyenne de l'article (0..1)
+    double luminanceEcart = 0.1;     // écart-type de la luminosité (contraste des plis)
+    double partArticle = 0;          // part de la photo occupée par l'article (0..1)
+    QColor couleurDetectee;          // couleur dominante de l'article sur la photo
+    bool estValide() const { return !image.isNull(); }
+};
+
+class Produit
+{
+public:
+    using Couleur = QPair<QString, QString>;   // (nom, code hexadécimal), ex : ("Gris", "#8C918A")
+    Produit() = default;
+    Produit(int id, const QString &nom, const QString &categorie, const QString &matiere,
+            const QString &couleur, const QString &couleurCode, double prixPiece, int stockPaquets,
+            const QString &image, int idFournisseur, const QString &description,
+            const QMap<QString, int> &composition, const QString &typeTissu = QString(),
+            const QString &saison = QString());
+
+    // Getters
+    int id() const { return m_id; }
+    QString nom() const { return m_nom; }
+    QString categorie() const { return m_categorie; }
+    QString matiere() const { return m_matiere; }
+    QString couleur() const { return m_couleur; }          // nom de la couleur (ex : "Bordeaux")
+    QString couleurCode() const { return m_couleurCode; }  // code hexadécimal (ex : "#B4432F"), peut être vide
+    double prixPiece() const { return m_prixPiece; }
+    int stockPaquets() const { return m_stockPaquets; }
+    void setStockDepart(int paquets) { m_stockDepart = paquets; }   // les ventes faites pendant la saisie restent comptées
+    QString image() const { return m_image; }
+    int idFournisseur() const { return m_idFournisseur; }  // 0 = aucun fournisseur
+    QString description() const { return m_description; }
+    QMap<QString, int> composition() const { return m_composition; }   // taille -> nombre de pièces
+    QString typeTissu() const { return m_typeTissu; }      // ex : "Maille", "Toile"
+    QString saison() const { return m_saison; }            // "Printemps", "Ete", "Automne", "Hiver" ou ""
+    bool saisonCalculee() const { return m_saisonCalculee; }   // true = pas en base, recalculée par l'IA
+    // Genre : "Femme", "Homme", "Mixte" ou "Enfant" (colonne GENRE, sql/maj_genre_produit.sql).
+    // Sans la colonne (ou vide) : déduit de la catégorie (Robe, Jupe -> Femme ; Costume -> Homme ; sinon Mixte).
+    QString genre() const { return m_genre; }
+    bool genreCalcule() const { return m_genreCalcule; }   // true = pas en base, déduit de la catégorie
+    void setGenre(const QString &genre) { m_genre = genre; m_genreCalcule = false; }
+    static const QStringList GENRES;                       // Femme, Homme, Mixte, Enfant
+    static QString deduireGenre(const QString &categorie, const QString &nom = QString());
+
+    static QMap<QString, int> lireComposition(const QString &texte);   // "XS:2;S:4" (colonne TAILLE)
+    int totalPieces() const;                                   // pièces dans un paquet
+    double prixPaquet() const { return m_prixPiece * totalPieces(); }
+
+    // Couleurs disponibles : la couleur de la photo (COULEUR) + les autres (COULEURS_DISPO)
+    QList<Couleur> autresCouleurs() const { return m_autresCouleurs; }
+    QList<Couleur> couleursDisponibles() const;   // couleur de la photo en premier, puis les autres
+    static constexpr int MAX_AUTRES_COULEURS = 7; // COULEURS_DISPO = VARCHAR2(250)
+
+    // ---------- Stock par couleur ----------
+    // Chaque couleur a ses propres paquets en stock, son prix d'une pièce et la composition de son paquet.
+    struct StockCouleur {
+        QString code;                     // code hexadécimal de la couleur (clé), ex : "#16363A"
+        int paquets = 0;                  // paquets en stock dans cette couleur
+        double prixPiece = 0;             // prix d'une pièce dans cette couleur
+        QMap<QString, int> composition;   // taille -> nombre de pièces dans un paquet
+        int totalPieces() const;
+        double prixPaquet() const { return prixPiece * totalPieces(); }
+    };
+    bool stockParCouleur() const { return !m_stocks.isEmpty(); }   // false = ancienne donnée : un seul stock
+    QList<StockCouleur> stocksCouleurs() const { return m_stocks; }
+    StockCouleur stockCouleur(const QString &code) const;   // stock d'une couleur (celui du paquet si inconnu)
+    // Remplace les stocks (couleur de la photo en premier) : met aussi à jour PRIX, TAILLE et QUANTITE (total)
+    void setStocksCouleurs(const QList<StockCouleur> &stocks);
+    Produit pourCouleur(const Couleur &couleur) const;   // le même paquet dans cette couleur (détail, pro forma)
+    QString nomDeCouleur(const QString &code) const;     // "#16363A" -> "Noir" (couleurs de l'article)
+    static bool baseAvecStockCouleurs();                 // la colonne STOCK_COULEURS existe-t-elle ?
+    static constexpr int MAX_STOCK_COULEURS = 1000;      // STOCK_COULEURS = VARCHAR2(1000)
+
+    // Setters
+    void setId(int id) { m_id = id; }
+    void setSaison(const QString &saison) { m_saison = saison; }
+    void setAutresCouleurs(const QList<Couleur> &couleurs) { m_autresCouleurs = couleurs; }
+
+    // Fonctionnalités de base relatives à l'entité Produit (CRUD)
+    bool ajouter(QString *erreur = nullptr);             // Create
+    QSqlQueryModel *afficher();                          // Read : modèle pour un QTableView
+    bool modifier(QString *erreur = nullptr);            // Update
+    bool supprimer(int id, QString *erreur = nullptr);   // Delete
+    static QList<Produit> lister(QString *erreur = nullptr);   // Read : tous les paquets (cartes)
+    bool charger(int id, QString *erreur = nullptr);     // Read : un seul paquet (détail, formulaire)
+    static int prochainId();                             // identifiant du prochain paquet (affiché "PRD-0007")
+
+    // Divers
+    static QList<QPair<int, QString>> listerFournisseurs();   // (ID_FOURNISSEUR, nom) pour la liste déroulante
+    static QString nomFournisseur(int idFournisseur);
+    static QMap<int, int> ventesParProduit();   // ID_PRODUIT -> pièces vendues (table CONTENIR)
+    static QStringList listerCategories();   // catégories déjà enregistrées dans PRODUIT
+    static QStringList listerMatieres();     // matières déjà enregistrées dans PRODUIT
+    static QStringList listerTypesTissu();   // types de tissu déjà enregistrés dans PRODUIT
+    QString verifier() const;   // contrôle de saisie : "" si tout est correct, sinon le message d'erreur
+
+    // Statistiques de ventes (métier "Tendances") : lignes de commande CONTENIR + PRODUIT
+    struct Stat { QString nom; int ventes = 0; QString couleur; };
+    struct Tendances {
+        QList<Stat> articles;   // "Robe · Lin"   (catégorie · matière)
+        QList<Stat> matieres;   // "Lin"
+        QList<Stat> couleurs;   // "Blanc"  (+ code hexadécimal pour la pastille)
+        int totalPieces = 0;    // quantités vendues au total
+        int commandes = 0;      // nombre de commandes prises en compte
+        QString source;         // "CONTENIR" ou "COMMANDE" (colonne PRODUITS)
+        QString erreur;
+    };
+    static Tendances tendances();
+
+    // ---------- Métier innovant : IA qui détecte la saison ----------
+    static const QStringList SAISONS;   // Printemps, Ete, Automne, Hiver (valeurs de la colonne SAISON)
+    // historique = paquets déjà enregistrés (exemples) ; idIgnore = article en cours de modification
+    static PredictionSaison predireSaison(const QString &matiere, const QString &typeTissu,
+                                          const QString &categorie, const QString &couleurHex,
+                                          const QList<Produit> &historique = {}, int idIgnore = 0);
+    static QString nomSaison(const QString &code);   // "Ete" -> "Été"
+    static QStringList tissusConnus();              // types de tissu proposés dans le formulaire
+    static void trierParSaison(QList<Produit> &liste);   // Printemps, Été, Automne, Hiver, puis à définir
+
+    // ---------- Métier innovant : IA qui recolore la photo (une seule photo pour toutes les couleurs) ----------
+    static PhotoIa preparerPhoto(const QImage &photo, int tailleMax = 900);   // segmentation + statistiques
+    static QImage recolorer(const PhotoIa &photo, const QColor &cible);        // article dans la couleur cible
+    static bool baseAvecCouleurs();   // la colonne COULEURS_DISPO existe-t-elle ?
+
+    static constexpr double TAUX_TVA = 0.19;         // TVA, taux normal
+    static constexpr double TIMBRE_FISCAL = 1.000;   // DT
+    static const QStringList TAILLES;   // XS, S, M, L, XL, XXL
+    static const QList<QPair<QString, QString>> COULEURS;   // couleurs proposées (nom, code hexadécimal)
+    static QString codeCouleur(const QString &nom);         // code connu d'une couleur, sinon gris
+    QString codeAffiche() const { return m_couleurCode.isEmpty() ? codeCouleur(m_couleur) : m_couleurCode; }
+
+private:
+    int m_id = 0;
+    QString m_nom, m_categorie, m_matiere, m_couleur, m_couleurCode, m_image, m_description, m_saison;
+    QString m_typeTissu;
+    bool m_saisonCalculee = false;
+    QString m_genre;
+    bool m_genreCalcule = true;
+    double m_prixPiece = 0;
+    int m_stockPaquets = 0;
+    int m_stockDepart = -1;         // stock lu dans la base avant la modification (-1 = inconnu)
+    int m_idFournisseur = 0;
+    QMap<QString, int> m_composition;
+    QList<Couleur> m_autresCouleurs;
+    QList<StockCouleur> m_stocks;   // stock de chaque couleur (vide = ancienne donnée sans STOCK_COULEURS)
+
+    QString couleurPourBase() const;              // "Nom #RRGGBB" -> colonne COULEUR
+    QString autresCouleursPourBase() const;       // "Gris #8C918A;Jaune #C2861E" -> colonne COULEURS_DISPO
+    void lireAutresCouleurs(const QString &texte);
+    QString stocksPourBase() const;               // -> colonne STOCK_COULEURS
+    void reporterEcart(int ecart);                // écart de paquets réparti sur les couleurs
+    void lireStocks(const QString &texte);        // colonne STOCK_COULEURS -> m_stocks (+ accord avec QUANTITE)
+    void lireCouleurDeBase(const QString &texte); // colonne COULEUR -> nom + code
+    void lireLigne(const QSqlQuery &q);           // remplit l'objet à partir d'un SELECT complet
+    QString compositionPourBase() const;                          // composition -> colonne TAILLE
+};
+
+
+#ifdef AVEC_COMMANDE   // devis -> commande : seulement avec le module Commande
+// #############################################################################
+//  DEVIS (remplace la facture pro forma) : métier du devis, des ventes et de la fabrication
+// #############################################################################
+
+// =============================================================================
+//  MODULE PRODUIT - DEVIS (partie MÉTIER)
+//
+//  Le devis remplace la facture pro forma. Cycle complet :
+//
+//   1) DEVIS (page Produits) : on choisit le client (son e-mail, son téléphone et son adresse se
+//      remplissent seuls), les articles (produit + couleur + paquets), une remise (% ou DT) : le total
+//      se recalcule. « Imprimer / envoyer » : PDF avec le cachet de Dar el San3aa, la date et l'heure,
+//      envoyé par e-mail au client avec deux boutons : Confirmer / Refuser (page web du serveur de suivi).
+//                                                                  -> table DEVIS
+//   2) CONFIRMATION : par le lien (le client clique), ou dans l'application (« Confirmé par téléphone »,
+//      « Confirmé par e-mail »). Le devis devient une COMMANDE (page Commandes) :
+//      client, articles, remise du devis, adresse, livreur choisi automatiquement.
+//   3) VÉRIFICATION DU STOCK (couleur par couleur) : ex. 10 robes demandées, 9 en stock.
+//      Ce qui manque est noté dans COMMANDE.A_FABRIQUER ; la commande affiche « Fabriquer »
+//      (tableau + détail) et une notification arrive dans la cloche.
+//   4) FABRIQUER : un ORDRE DE FABRICATION par couleur part à l'Atelier (table DEMANDE_PRODUCTION,
+//      numéro OF-CMD-006, ID_COMMANDE = la commande). Quand l'atelier le marque « Prête », les paquets
+//      vont directement dans la commande (pas dans le stock) : la commande est complète.
+//   5) BON DE LIVRAISON : dès que la commande est complète, « Imprimer le bon de livraison ».
+//   6) FACTURE : quand le client confirme la réception (lien de suivi + signature avec le doigt),
+//      la facture est faite avec sa signature et le cachet, puis envoyée par e-mail.
+//
+//  Stock : à la confirmation, la commande prend tout ce qui est en stock. Les paquets qui manquent
+//  sont « réservés d'avance » (QUANTITE est augmentée du manque juste avant que la commande les retire) :
+//  le stock reste à 0, jamais négatif. Si la commande est annulée ou supprimée avant la fabrication,
+//  ces paquets qui n'existent pas encore sont retirés (Fabrication::retirerStockAvance).
+//
+//  La partie graphique (fenêtre du devis, liste, PDF, fenêtre « Fabriquer », facture) est dans
+//  devisinterface.h / devisinterface.cpp.
+// =============================================================================
+
+
+struct Vente;
+
+// ---------------------------------------------------------------------------
+//  Une ligne du devis : un produit dans UNE couleur
+// ---------------------------------------------------------------------------
+struct LigneDevis
+{
+    int idProduit = 0;
+    QString couleurNom;               // « Blanc »
+    QString couleurCode;              // « #FFFDF8 »
+    int paquets = 0;
+    double prixPiece = 0;             // prix d'une pièce dans cette couleur
+    QMap<QString, int> composition;   // pièces par taille dans un paquet
+
+    // lus dans PRODUIT (affichage, PDF) : pas enregistrés dans le devis
+    QString produit, categorie, matiere, typeTissu, saison, image;
+    int stock = 0;                    // paquets en stock dans cette couleur (au moment de la lecture)
+
+    int piecesParPaquet() const;
+    double prixPaquet() const { return prixPiece * piecesParPaquet(); }
+    double montant() const { return prixPaquet() * paquets; }
+    int manque() const { return qMax(0, paquets - stock); }
+};
+
+// Un client de la table CLIENTS (coordonnées remplies toutes seules)
+struct ClientDevis
+{
+    QString id, nom, email, tel, ville;
+};
+
+class Devis
+{
+public:
+    static const QStringList STATUTS;            // Brouillon, Envoyé, Confirmé, Refusé
+    static constexpr int JOURS_VALIDITE = 15;
+
+    QString numero;                              // DV-001
+    QString idClient, client, email, tel, adresse;
+    QDateTime date;                              // date et heure du devis (cachet)
+    QDate validite;                              // valable jusqu'au
+    QDate dateLivraison;                         // livraison souhaitée
+    QList<LigneDevis> lignes;
+    double remise = 0;                           // valeur saisie
+    bool remiseEnPourcent = true;                // true : %, false : DT
+    QString note;
+    QString statut = "Brouillon";
+    QString canal;                               // réponse : Lien, E-mail, Téléphone
+    QDateTime dateReponse;
+    QString idCommande;                          // commande créée à la confirmation
+
+    // calculs
+    double sousTotal() const;
+    double montantRemise() const;                // en DT, jamais plus que le sous-total
+    double remisePourcent() const;               // remise exprimée en %
+    double total() const;                        // à payer
+    int totalPaquets() const;
+    int totalPieces() const;
+    bool expire() const { return statut == "Envoyé" && validite.isValid() && validite < QDate::currentDate(); }
+    QString statutAffiche() const { return expire() ? QString("Expiré") : statut; }
+    QString verifier() const;                    // "" si le devis peut être enregistré
+    QString resumeArticles() const;              // « Robe brodée (Blanc) ×3, Kaftan ×1 »
+
+    // CRUD (table DEVIS)
+    static bool preparerBase(QString *erreur = nullptr);   // table DEVIS + COMMANDE.A_FABRIQUER
+    static QString prochainNumero();
+    bool enregistrer(QString *erreur = nullptr);            // ajout ou mise à jour
+    bool charger(const QString &numero);
+    static QList<Devis> lister();                           // les plus récents d'abord
+    static bool supprimer(const QString &numero, QString *erreur = nullptr);
+    void completerLignes();                                 // nom, photo, stock... lus dans PRODUIT
+
+    // clients
+    static QList<ClientDevis> clients();
+    static ClientDevis infosClient(const QString &id);
+
+    // réponse du client
+    //  confirmer : le devis devient une commande (*idCommande) ; le stock est vérifié couleur par couleur
+    static bool confirmer(const QString &numero, const QString &canal, QString *idCommande, QString *erreur);
+    static bool refuser(const QString &numero, const QString &canal, QString *erreur = nullptr);
+    static bool marquerEnvoye(const QString &numero);
+    static QString devisDeCommande(const QString &idCommande);   // numéro du devis d'une commande ("" sinon)
+    static QList<Vente> ventes();                                // devis + commandes, les plus récents d'abord
+
+    // page web ouverte par le lien de l'e-mail (serveur de suivi, adresse /d/DV-001/<jeton>)
+    static QString pageWeb(const Devis &d, const QString &lienAction, const QString &message);
+    static QString texteLignes(const QList<LigneDevis> &l);       // -> colonne LIGNES
+    static QList<LigneDevis> lireLignes(const QString &texte);
+};
+
+// ---------------------------------------------------------------------------
+//  VENTE (onglet « Ventes » de la page Commandes) : un devis et / ou sa commande, avec les étapes
+//    Devis -> (Fabriquer) -> Bon de commande -> Bon de livraison -> Facture
+// ---------------------------------------------------------------------------
+struct Vente
+{
+    QString devis, statutDevis, canal;   // devis vide = commande passée sans devis
+    QDateTime dateDevis;
+    QString idCommande, idClient, client, statutCommande, paiement;
+    QDate dateCommande;
+    QString fabrication;                 // "" rien à fabriquer, "A" à fabriquer, "F" à l'atelier, "P" fabriqué
+    double brut = 0, montantRemise = 0, total = 0;
+    QString remise;                      // « 5 % », « 50,000 DT » ("" = pas de remise)
+    QStringList calcul;                  // « Robe brodée (Blanc) : 10 × 2 268,000 = 22 680,000 DT »
+    QDateTime date() const { return dateDevis.isValid() ? dateDevis : QDateTime(dateCommande, QTime(0, 0)); }
+};
+
+// ---------------------------------------------------------------------------
+//  FABRICATION : ce qui manque dans le stock pour une commande (COMMANDE.A_FABRIQUER)
+// ---------------------------------------------------------------------------
+struct ArticleAFabriquer
+{
+    int idProduit = 0;
+    QString produit;
+    QString couleurNom, couleurCode;
+    int paquets = 0;
+    QMap<QString, int> composition;
+    QString etat = "A";               // A = à fabriquer, F = ordre envoyé à l'atelier, P = fabriqué
+    int idDemande = 0;                // ordre de fabrication (DEMANDE_PRODUCTION)
+
+    int pieces() const;
+};
+
+class Fabrication
+{
+public:
+    static QList<ArticleAFabriquer> articles(const QString &idCommande);
+    static bool enregistrer(const QString &idCommande, const QList<ArticleAFabriquer> &articles);
+    static QString texte(const QString &idCommande);                                 // la liste telle qu'elle est en base (corbeille)
+    static bool enregistrerTexte(const QString &idCommande, const QString &texte);
+    static void preparerColonne(const QString &texte);                              // agrandit A_FABRIQUER si la liste est longue
+    // "" : rien à fabriquer (ou tout est fabriqué) ; "A" : bouton « Fabriquer » ; "F" : en fabrication
+    static QString etat(const QString &idCommande);
+    static QMap<QString, QString> etats();       // toutes les commandes qui attendent (tableau des commandes)
+    static bool attend(const QString &idCommande) { return !etat(idCommande).isEmpty(); }
+    static QString resume(const QList<ArticleAFabriquer> &articles, bool seulementAFaire = true);
+
+    // « Fabriquer » : la boutique fabrique ce qui manque ; les paquets sont marqués fabriqués
+    static bool lancer(const QString &idCommande, QString *erreur);
+    // commande annulée / supprimée : les paquets réservés d'avance (pas encore fabriqués) sont retirés
+    static void retirerStockAvance(const QList<ArticleAFabriquer> &articles);
+    static void commandeAnnulee(const QString &idCommande);
+};
+
+
+#endif // AVEC_COMMANDE
+#endif // PRODUIT_H
