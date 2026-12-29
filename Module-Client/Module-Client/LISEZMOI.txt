@@ -1,0 +1,17 @@
+MODULE CLIENT - Dar el san3aa
+
+Pour l'exécuter : ouvrir Module-Client.pro dans Qt Creator (kit Desktop Qt 6.7.3 MinGW 64-bit), puis Exécuter.
+Le module s'ouvre directement, sans page de connexion (compte administrateur).
+Base Oracle : la même que l'application complète (ODBC DS_Projet2A).
+
+Le module
+  client/client.cpp, .h             le code : clients, crédit, tarifs, dépôt-vente, suivi
+  client/clientinterface.cpp, .h    l'interface : liste, fiche, formulaire, carte, historique, statistiques
+
+Ce dont il a besoin
+  commande/ produit/    les achats de chaque client
+  design/               le style commun, la carte, les documents PDF
+  langue/ parametres/   les langues, le profil, les sons, le mode sombre
+  mainwindow.*          la fenêtre        connection.*  la base Oracle        sql/  les scripts Oracle
+
+Mails et SMS : ils demandent cle_mail.txt et cle_sms.txt dans ce dossier. Ne jamais les mettre sur GitHub.
