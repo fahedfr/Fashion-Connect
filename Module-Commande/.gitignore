@@ -1,9 +1,0 @@
-# clé Tunisie SMS : reste sur ce PC
-cle_sms.txt
-build/
-*.user
-
-# secret des liens de suivi (QR code) : reste sur ce PC
-suivi_secret.txt
-signatures/
-cle_mail.txt
