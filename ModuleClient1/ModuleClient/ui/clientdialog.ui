@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ClientDialog</class>
+ <widget class="QDialog" name="ClientDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>430</width><height>480</height></rect></property>
+  <property name="windowTitle"><string>Client</string></property>
+  <property name="styleSheet"><string notr="true">
+QDialog{background:#F4FAFA;font-family:"Segoe UI";}
+QLabel{color:#164F55;font-size:12px;background:transparent;}
+QLineEdit,QComboBox,QDateEdit,QDoubleSpinBox{background:white;border:1px solid #D6E9EB;border-radius:6px;min-height:28px;padding-left:8px;color:#164F55;}
+QLineEdit:read-only{background:#EAF3F3;color:#57858A;}
+QDialogButtonBox QPushButton{background:#008B88;color:white;border:none;border-radius:7px;font-weight:bold;padding:8px 20px;}
+QDialogButtonBox QPushButton:hover{background:#006F70;}
+</string></property>
+  <layout class="QVBoxLayout" name="v">
+   <item><layout class="QFormLayout" name="form">
+    <property name="verticalSpacing"><number>10</number></property>
+    <item row="0" column="0"><widget class="QLabel"><property name="text"><string>ID</string></property></widget></item>
+    <item row="0" column="1"><widget class="QLineEdit" name="leId"/></item>
+    <item row="1" column="0"><widget class="QLabel"><property name="text"><string>Nom complet</string></property></widget></item>
+    <item row="1" column="1"><widget class="QLineEdit" name="leNom"/></item>
+    <item row="2" column="0"><widget class="QLabel"><property name="text"><string>Email</string></property></widget></item>
+    <item row="2" column="1"><widget class="QLineEdit" name="leEmail"/></item>
+    <item row="3" column="0"><widget class="QLabel"><property name="text"><string>Téléphone</string></property></widget></item>
+    <item row="3" column="1"><widget class="QLineEdit" name="leTel"/></item>
+    <item row="4" column="0"><widget class="QLabel"><property name="text"><string>Ville</string></property></widget></item>
+    <item row="4" column="1"><widget class="QLineEdit" name="leVille"/></item>
+    <item row="5" column="0"><widget class="QLabel"><property name="text"><string>Statut</string></property></widget></item>
+    <item row="5" column="1"><widget class="QComboBox" name="cbStatut">
+      <item><property name="text"><string>Actif</string></property></item>
+      <item><property name="text"><string>Inactif</string></property></item></widget></item>
+    <item row="6" column="0"><widget class="QLabel"><property name="text"><string>Naissance</string></property></widget></item>
+    <item row="6" column="1"><widget class="QDateEdit" name="deNaissance"><property name="calendarPopup"><bool>true</bool></property></widget></item>
+    <item row="7" column="0"><widget class="QLabel"><property name="text"><string>Plafond (DT)</string></property></widget></item>
+    <item row="7" column="1"><widget class="QDoubleSpinBox" name="sbPlafond"><property name="maximum"><double>10000000</double></property></widget></item>
+    <item row="8" column="0"><widget class="QLabel"><property name="text"><string>Crédit utilisé</string></property></widget></item>
+    <item row="8" column="1"><widget class="QDoubleSpinBox" name="sbCredit"><property name="maximum"><double>10000000</double></property></widget></item>
+   </layout></item>
+   <item><widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property></widget></item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection><sender>buttonBox</sender><signal>accepted()</signal><receiver>ClientDialog</receiver><slot>accept()</slot></connection>
+  <connection><sender>buttonBox</sender><signal>rejected()</signal><receiver>ClientDialog</receiver><slot>reject()</slot></connection>
+ </connections>
+</ui>

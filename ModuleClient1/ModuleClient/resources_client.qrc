@@ -1,0 +1,35 @@
+<RCC>
+    <!-- Memes prefixes que le projet principal : ":/icons/..." et ":/images/..." -->
+    <qresource prefix="/icons">
+        <file alias="a_edit.png">icones/a_edit.png</file>
+        <file alias="a_trash.png">icones/a_trash.png</file>
+        <file alias="compte_teal.png">icones/compte_teal.png</file>
+        <file alias="fond.png">icones/fond.png</file>
+        <file alias="logo_blanc.png">icones/logo_blanc.png</file>
+        <file alias="n_accueil.png">icones/n_accueil.png</file>
+        <file alias="n_clients.png">icones/n_clients.png</file>
+        <file alias="n_commandes.png">icones/n_commandes.png</file>
+        <file alias="n_employes.png">icones/n_employes.png</file>
+        <file alias="n_equipements.png">icones/n_equipements.png</file>
+        <file alias="n_fournisseurs.png">icones/n_fournisseurs.png</file>
+        <file alias="n_produits.png">icones/n_produits.png</file>
+        <file alias="notification.png">icones/notification.png</file>
+        <file alias="vague.png">icones/vague.png</file>
+    </qresource>
+    <qresource prefix="/images">
+        <file alias="a_edit.png">icones/a_edit.png</file>
+        <file alias="a_trash.png">icones/a_trash.png</file>
+        <file alias="compte_teal.png">icones/compte_teal.png</file>
+        <file alias="fond.png">icones/fond.png</file>
+        <file alias="logo_blanc.png">icones/logo_blanc.png</file>
+        <file alias="n_accueil.png">icones/n_accueil.png</file>
+        <file alias="n_clients.png">icones/n_clients.png</file>
+        <file alias="n_commandes.png">icones/n_commandes.png</file>
+        <file alias="n_employes.png">icones/n_employes.png</file>
+        <file alias="n_equipements.png">icones/n_equipements.png</file>
+        <file alias="n_fournisseurs.png">icones/n_fournisseurs.png</file>
+        <file alias="n_produits.png">icones/n_produits.png</file>
+        <file alias="notification.png">icones/notification.png</file>
+        <file alias="vague.png">icones/vague.png</file>
+    </qresource>
+</RCC>
